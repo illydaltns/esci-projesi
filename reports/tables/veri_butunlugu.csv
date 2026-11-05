@@ -1,0 +1,9 @@
+﻿kontrol,deger,aciklama
+global_urun_sayisi,1814924,Global ürün katalog satırı
+global_benzersiz_product_id,1802772,Global benzersiz product_id
+birden_fazla_pazarda_gecen_benzersiz_product_id,11567,product_locale.nunique() > 1 olan benzersiz product_id sayısı
+pazarlar_arasi_tekrar_fazlasi_satir,12152,"duplicated(""product_id"").sum() ilk kayıt dışındaki tekrar fazlası satır sayısı"
+tum_example_id_tekrari,0,example_id tekrar fazlası
+us_id_cift_tekrari,0,US query_id + product_id + locale çift tekrarı
+us_metin_cift_tekrari,0,US query_metin + product_id çift tekrarı
+us_celiskili_etiket_grubu,0,Aynı çifte farklı etiket atanmış grup sayısı

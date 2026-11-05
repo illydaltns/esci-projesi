@@ -1,0 +1,11 @@
+﻿query_id,sorgu_metni,toplam_eslesme,benzersiz_urun,split_dagilimi,small_version_dagilimi
+105870,tv,198,198,{'train': np.int64(198)},{0: np.int64(198)}
+7534,airpods,188,188,{'train': np.int64(188)},{1: np.int64(188)}
+59894,laptop,167,167,{'train': np.int64(167)},{0: np.int64(167)}
+92730,shoes,158,158,{'train': np.int64(158)},{0: np.int64(158)}
+83411,printer,136,136,{'train': np.int64(136)},{1: np.int64(136)}
+33279,dildo,126,126,{'test': np.int64(126)},{0: np.int64(126)}
+9811,apple watch,122,122,{'train': np.int64(122)},{0: np.int64(122)}
+53764,ipad,122,122,{'train': np.int64(122)},{0: np.int64(122)}
+112157,wireless earbuds,120,120,{'train': np.int64(120)},{0: np.int64(120)}
+26130,chromebook,113,113,{'test': np.int64(113)},{0: np.int64(113)}

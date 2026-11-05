@@ -1,0 +1,15 @@
+﻿alan,tablo,tanim
+example_id,examples,Her sorgu–ürün eşleşmesi için benzersiz tamsayı kimliği; analiz birimidir.
+query_id,examples,Arama sorgusunun benzersiz kimliği.
+query,examples,Kullanıcının girdiği ham arama metni.
+product_id,examples / products,Amazon standart ürün kimliği (ASIN); pazarla birlikte değerlendirilir.
+product_locale,examples / products,"Pazar kodu (us, jp, es); arama yapılan ülkeyi gösterir."
+esci_label,examples,"Hedef sınıf etiketi: E (Exact), S (Substitute), C (Complement), I (Irrelevant)."
+small_version,examples,ESCI Görev 1 (Task 1) küçük sürümüne üyelik işareti (0 veya 1).
+large_version,examples,ESCI Görev 2/3 (Task 2/3) büyük sürümüne üyelik işareti (0 veya 1).
+split,examples,Resmî bölümleme etiketi (train veya test).
+product_title,products,Ürün başlık metni (Deney 1-4 girdisi).
+product_brand,products,Ürün marka bilgisi (Deney 2-4 girdisi).
+product_description,products,Ürün ayrıntılı açıklama metni (Deney 3-4 girdisi).
+product_bullet_point,products,Ürün madde madde öne çıkan özellikleri (Deney 4 girdisi).
+product_color,products,Ürün renk bilgisi; önerilen 4 deneyde kullanılmaz.

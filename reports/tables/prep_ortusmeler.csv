@@ -1,0 +1,10 @@
+﻿anahtar,sol,sag,kesisim
+query_id,train,validation,0
+query_id,train,test,1
+query_id,validation,test,0
+query_normalized,train,validation,0
+query_normalized,train,test,1
+query_normalized,validation,test,0
+query_group,train,validation,0
+query_group,train,test,1
+query_group,validation,test,0

@@ -1,0 +1,9 @@
+﻿paket,onceki,guncel,ayni
+python,3.12.1,3.12.1,True
+numpy,2.5.4,2.5.4,True
+pandas,3.1.0,3.1.0,True
+scipy,1.18.1,1.18.1,True
+scikit-learn,1.9.1,1.9.1,True
+psutil,7.2.2,7.2.2,True
+threadpoolctl,3.7.0,3.7.0,True
+matplotlib,3.11.2,3.11.2,True

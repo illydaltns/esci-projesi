@@ -1,0 +1,22 @@
+﻿ham,beklenen,temiz,basarili
+,,,True
+   ,,,True
+A&amp;B,A&B,A&B,True
+5 < 10 and 20 > 3; X-123 >= 2,5 < 10 and 20 > 3; X-123 >= 2,5 < 10 and 20 > 3; X-123 >= 2,True
+"USB 3.0; RTX 3060, 12 GB; X-123: 5 mm / 2.5 kg (±0.1)!","USB 3.0; RTX 3060, 12 GB; X-123: 5 mm / 2.5 kg (±0.1)!","USB 3.0; RTX 3060, 12 GB; X-123: 5 mm / 2.5 kg (±0.1)!",True
+<b>USB</b><i>3.0</i>,USB 3.0,USB 3.0,True
+&lt;b&gt;RTX 3060&lt;/b&gt;&nbsp;12 GB,RTX 3060 12 GB,RTX 3060 12 GB,True
+"<p data-size=""999"">RTX 3060</p><p>12 GB</p>",RTX 3060 12 GB,RTX 3060 12 GB,True
+<model> X-123,<model> X-123,<model> X-123,True
+<br>,,,True
+Before<script>var x=999; if (x < 1000) x++;</script>USB 3.0,Before USB 3.0,Before USB 3.0,True
+<style>.x {width:999px}</style>12 GB,12 GB,12 GB,True
+&lt;script&gt;var hidden=999;&lt;/script&gt;RTX 3060,RTX 3060,RTX 3060,True
+&lt;style&gt;.x{width:999px}&lt;/style&gt;X-123,X-123,X-123,True
+"A<script>""<style>not CSS</style>"";</script>B",A B,A B,True
+A<style>/* <script>nested</script> */</style>B,A B,A B,True
+A<script>unclosed 999 <b>tail</b>,A,A,True
+A<style>unclosed 999,A,A,True
+A<script/>B<style/>C,A B C,A B C,True
+A<ScRiPt>x=999</sCrIpT>B,A B,A B,True
+<p>5 &lt; 10; &gt;= 2; 12 GB</p>,5 < 10; >= 2; 12 GB,5 < 10; >= 2; 12 GB,True

@@ -1,0 +1,4 @@
+﻿analysis_split,eslesme,sorgu_grubu,query_id,urun
+test,425762,22458,22458,360873
+train,1253047,67399,67399,901890
+validation,140016,7489,7489,130305

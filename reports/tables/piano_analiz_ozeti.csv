@@ -1,0 +1,7 @@
+﻿ozellik,deger
+toplam_kayit,34
+test_kayit_sayisi,31
+train_kayit_sayisi,3
+test_small_version_dagilimi,{1: np.int64(31)}
+train_small_version_dagilimi,{0: np.int64(3)}
+train_ve_test_ortak_urun_sayisi,0

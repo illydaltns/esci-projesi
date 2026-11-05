@@ -1,0 +1,4 @@
+﻿split,toplam_satir,benzersiz_sorgu_id,benzersiz_sorgu_metni,benzersiz_urun_anahtari,benzersiz_cift
+genel,1818825,97345,97345,1215851,1818825
+train,1393063,74888,74888,982641,1393063
+test,425762,22458,22458,360873,425762

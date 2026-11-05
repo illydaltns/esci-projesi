@@ -1,0 +1,19 @@
+﻿ayar,deger
+text_fields,"[""query"", ""product_title_clean""]"
+label_order,"[""E"", ""S"", ""C"", ""I""]"
+sampling,"""same saved pilot; no resampling"""
+train_rows,92928
+validation_rows,140016
+train_row_order_sha256,"""c8d027c2ec2651f5ef87bd21c192caf1b3c3e30b5e984ea6d48f5f39645a1790"""
+train_label_order_sha256,"""8a7bf85ba4316dac9a196efe238fafa6b6348b9a8abcfa59f67f0f2a47a59a7b"""
+split_sha256,"""89bebc8f1c76d53264666a73dd01d8e0402fc133f5f92dcc723da9f2d1510488"""
+tfidf_A,"{""analyzer"": ""word"", ""binary"": false, ""decode_error"": ""strict"", ""dtype"": ""float32"", ""encoding"": ""utf-8"", ""input"": ""content"", ""lowercase"": true, ""max_df"": 1.0, ""max_features"": 50000, ""min_df"": 2, ""ngram_range"": [1, 2], ""norm"": ""l2"", ""preprocessor"": null, ""smooth_idf"": true, ""stop_words"": null, ""strip_accents"": null, ""sublinear_tf"": true, ""token_pattern"": ""(?u)\\b\\w\\w+\\b"", ""tokenizer"": null, ""use_idf"": true, ""vocabulary"": null}"
+tfidf_B,"{""analyzer"": ""word"", ""binary"": false, ""decode_error"": ""strict"", ""dtype"": ""float32"", ""encoding"": ""utf-8"", ""input"": ""content"", ""lowercase"": true, ""max_df"": 1.0, ""max_features"": 50000, ""min_df"": 2, ""ngram_range"": [1, 2], ""norm"": ""l2"", ""preprocessor"": null, ""smooth_idf"": true, ""stop_words"": null, ""strip_accents"": null, ""sublinear_tf"": true, ""token_pattern"": ""(?u)\\b\\w+\\b"", ""tokenizer"": null, ""use_idf"": true, ""vocabulary"": null}"
+sgd_both,"{""alpha"": 1e-05, ""average"": false, ""class_weight"": ""balanced"", ""early_stopping"": false, ""epsilon"": 0.1, ""eta0"": 0.01, ""fit_intercept"": true, ""l1_ratio"": 0.15, ""learning_rate"": ""optimal"", ""loss"": ""log_loss"", ""max_iter"": 30, ""n_iter_no_change"": 5, ""n_jobs"": 1, ""penalty"": ""l2"", ""power_t"": 0.5, ""random_state"": 42, ""shuffle"": true, ""tol"": 0.001, ""validation_fraction"": 0.1, ""verbose"": 0, ""warm_start"": false}"
+numeric_thread_limit,4
+fit_documents_per_condition,185856
+fit_calls_per_condition,1
+fit_source,"""pilot train query/title only; same repeated documents as 04"""
+feature_blocks,"[""Q"", ""T"", ""elementwise_Q*T"", ""abs(Q-T)""]"
+packages,"{""python"": ""3.12.1"", ""numpy"": ""2.5.4"", ""pandas"": ""3.1.0"", ""scipy"": ""1.18.1"", ""scikit-learn"": ""1.9.1"", ""psutil"": ""7.2.2"", ""threadpoolctl"": ""3.7.0"", ""matplotlib"": ""3.11.2""}"
+test_evaluated,false

@@ -1,0 +1,13 @@
+﻿product_locale,split,small_version,large_version,satir
+es,test,0,1,27464
+es,test,1,1,65883
+es,train,0,1,110172
+es,train,1,1,152891
+jp,test,0,1,30118
+jp,test,1,1,88789
+jp,train,0,1,118052
+jp,train,1,1,209094
+us,test,0,1,244061
+us,test,1,1,181701
+us,train,0,1,973410
+us,train,1,1,419653
