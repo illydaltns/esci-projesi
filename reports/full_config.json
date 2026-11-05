@@ -1,0 +1,75 @@
+{
+  "purpose": "RQ1 tam veri baseline deneyi",
+  "research_question": "RQ1: Egitim veri miktari TF-IDF+SGD basarisini nasil etkiler?",
+  "hypothesis": "H1: Tam train Macro-F1 pilot modelden yuksek olmalidir",
+  "train_rows": 1253047,
+  "validation_rows": 140016,
+  "train_groups": 67399,
+  "validation_groups": 7489,
+  "text_fields": [
+    "query",
+    "product_title_clean"
+  ],
+  "tfidf_params": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 50000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "dtype": "float32",
+    "lowercase": true,
+    "strip_accents": null,
+    "stop_words": null,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "max_df": 1.0
+  },
+  "vocabulary_sha256": "d01859e99c159ea49d01b1fc8d28135804aa182813137839352ef1e0d49449f8",
+  "sgd_params": {
+    "loss": "log_loss",
+    "penalty": "l2",
+    "alpha": 1e-05,
+    "max_iter": 30,
+    "tol": 0.001,
+    "random_state": 42,
+    "early_stopping": false,
+    "class_weight": "balanced",
+    "n_jobs": 1
+  },
+  "class_weights": {
+    "E": 0.35874609058729084,
+    "S": 1.2713545048701298,
+    "C": 12.023556843478929,
+    "I": 2.917319333209164
+  },
+  "metrics_full": {
+    "model": "tam_veri_balanced",
+    "accuracy": 0.6551608387612844,
+    "macro_f1": 0.3978390895818796,
+    "complement_recall": 0.32085909534656687,
+    "complement_precision": 0.1678012253233492,
+    "complement_f1": 0.22035981673930047,
+    "c_to_e": 0.5281483891962252,
+    "c_to_s": 0.07094044907256752,
+    "c_to_i": 0.08005206638464042,
+    "e_to_c": 0.03348557171871295,
+    "exact_recall": 0.837211460148252,
+    "exact_precision": 0.7604790979922086,
+    "exact_f1": 0.7970026646252595
+  },
+  "versions": {
+    "python": "3.12.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0",
+    "matplotlib": "3.11.2"
+  }
+}
