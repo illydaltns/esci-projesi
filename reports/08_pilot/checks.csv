@@ -1,0 +1,35 @@
+﻿check,passed
+"Archived split, pilot groups, IDs, labels, order, weights and catalog join",True
+title train feature IDs,True
+title validation feature IDs,True
+title transforms preserve vocabulary and IDF,True
+Reference vocabulary and IDF match,True
+Reference train and validation CSR match,True
+PILOT-EXP1 row and label order,True
+PILOT-EXP1 archived SGD parameters,True
+PILOT-EXP1 prediction count,True
+Archived Balanced/A prediction mismatches = 0,True
+brand train feature IDs,True
+brand validation feature IDs,True
+brand transforms preserve vocabulary and IDF,True
+description train feature IDs,True
+description validation feature IDs,True
+description transforms preserve vocabulary and IDF,True
+bullet train feature IDs,True
+bullet validation feature IDs,True
+bullet transforms preserve vocabulary and IDF,True
+PILOT-EXP2 row and label order,True
+PILOT-EXP2 archived SGD parameters,True
+PILOT-EXP2 prediction count,True
+PILOT-EXP3 row and label order,True
+PILOT-EXP3 archived SGD parameters,True
+PILOT-EXP3 prediction count,True
+PILOT-EXP5 row and label order,True
+PILOT-EXP5 archived SGD parameters,True
+PILOT-EXP5 prediction count,True
+PILOT-EXP8 row and label order,True
+PILOT-EXP8 archived SGD parameters,True
+PILOT-EXP8 prediction count,True
+Common title matrices remain byte-identical,True
+Saved predictions and identity round-trip,True
+All 164 protected inputs and outputs unchanged,True
