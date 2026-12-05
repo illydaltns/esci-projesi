@@ -2,6 +2,8 @@
 
 Bu rapor `notebooks/06_tam_veri_baseline.ipynb` tarafından hesaplanan gerçek validation sonuçlarından üretilmiştir.
 
+Aşama 07'de E→C geçişlerinin tanımları ve çıkarımlar, kayıtlı tahminler üzerinden düzeltildi. Notebook yeniden çalıştırılırsa ürettiği rapor bu açıklamaların üzerine yazabilir. Bu rapordaki RQ1/H1 eğitim ölçeği ön deneyine aittir. Ana araştırma soruları [deney protokolünde](../docs/deney_protokolu.md) tanımlıdır.
+
 ## 1. Araştırma Sorusu, Hipotez ve Kapsam
 - **Araştırma Sorusu (RQ1):** Eğitim veri miktarı, TF-IDF + SGD modelinin dört sınıflı sınıflandırma başarısını ve özellikle Complement sınıfındaki hatalarını nasıl etkiler?
 - **Hipotez (H1):** Tam train üzerinde eğitilen modelin Macro-F1 değerinin pilot modele göre daha yüksek olması beklenmektedir. (Bu bir hipotezdir; kanıtlarla test edilmiştir).
@@ -62,7 +64,9 @@ Bu rapor `notebooks/06_tam_veri_baseline.ipynb` tarafından hesaplanan gerçek v
 - **Doğruyken Yanlış Olan Kayıtlar:** 12,580 adet (Validation kümesinin %8.98 kadarı).
 - **Pilot C->E iken Tam Veride Doğru C Olanlar:** 631 adet.
 - **Pilot C->E iken Tam Veride Başka Yanlışa Düşenler (C->S veya C->I):** 266 adet.
-- **Gerçek E iken Tam Veride Yanlış C Tahmin Edilenler (E->C Yanlış Pozitif):** 2,822 adet.
+- **Pilot modelin toplam E→C hatası:** 1.016.
+- **Tam veri modelinin toplam E→C hatası:** 3.248. Bunun 2.822'si yeni hata, 426'sı pilotta da görülen ve devam eden hatadır.
+- **Pilot E→C olup tam veride doğru E tahmin edilenler:** 499. Kalan 91 örnekte C tahmini S (49) veya I (42) hatasına dönüşmüştür. Böylece 590 örnekte E→C geçişi ortadan kalkmış, 499'unda doğru sınıfa dönülmüştür.
 
 ## 6. Süre ve Bellek Gözlemleri
 - **Toplam Veri Okuma ve Birleştirme:** 14.27 saniye.
@@ -78,12 +82,12 @@ Bu rapor `notebooks/06_tam_veri_baseline.ipynb` tarafından hesaplanan gerçek v
 
 ### 1. Tam veri kullanımı Macro-F1 üzerinde nasıl bir etki yarattı?
 - Pilot modelin Macro-F1 değeri **0.3270** iken, tam veri modelinde **0.3978** olarak gerçekleşmiştir (Fark: **+0.0708**, +7.08 yüzde puan).
-- Veri miktarının 13.48 kat artması, sabit TF-IDF + SGD mimarisinde Macro-F1 üzerinde belirgin bir artış sağlamıştır (+0.0708 puan, +%7.08). Bu artışın ana itici gücü, azınlık sınıflarının (özellikle Complement ve Substitute) F1 skorlarındaki sıçramadır.
+- Eğitim kapsamı 13,48 kat genişletilen uçtan uca boru hattı, bu validation setinde Macro-F1'da +0,0708 fark göstermiştir. Sözlük, IDF ve sınıf ağırlıkları ilgili eğitim verisinden yeniden öğrenilmiştir. Sınıf bazında en büyük F1 artışları Complement, Irrelevant ve Substitute sınıflarında gözlenmiştir.
 
 ### 2. Complement sınıfında iyileşme oldu mu?
 - Pilot modelde Complement Recall **%7.35**, Precision **%13.36**, F1 **0.0949** idi.
 - Tam veri modelinde Complement Recall **%32.09** (+24.73 pp), Precision **%16.78** (+3.42 pp), F1 **0.2204** (+0.1255) olmuştur.
-- Eğitimdeki gerçek Complement sayısının 2.007'den 26.054'e çıkması, Complement Recall değerini %7.35'ten %32.09'a (+24.73 yüzde puan) taşımış ve F1 skorunu 0.0949'dan 0.2204'e yükseltmiştir.
+- Eğitimdeki Complement örneği sayısı da 2.007'den 26.054'e çıkmıştır. Sonuç, tam eğitim hattının tek pilot örneklemle karşılaştırmasını yansıtır.
 
 ### 3. Complement -> Exact hatası azaldı mı?
 - Pilot modelde gerçek Complement kayıtlarının %74.45 kadarı hatalı biçimde Exact olarak tahmin ediliyordu.
@@ -100,15 +104,15 @@ Bu rapor `notebooks/06_tam_veri_baseline.ipynb` tarafından hesaplanan gerçek v
 - Seyrek CSR veri yapısı dense yapılmadığı için bellek kullanımı kontrol altında kalmıştır (Train matrisi 472.4 MiB). Bu bulgu, CPU kaynaklarının tam ölçekli doğrusal deneyler için elverişli olduğunu göstermektedir.
 
 ### 6. RQ1/H1 için hangi bulgular elde edildi ve hangi sınırlılıklar var?
-- **Hipotez (H1) Doğrulandı:** Tam train üzerinde eğitilen modelin Macro-F1 değeri (0.3978), pilot modelin (0.3270) belirgin şekilde üzerindedir (+0.0708 puan).
+- **Bu validation karşılaştırması eğitim ölçeği hipotezini destekliyor.** Tam train Macro-F1 değeri (0.3978), kayıtlı pilot modelden (0.3270) 0.0708 yüksek.
 - **Sınırlılıklar:** Karşılaştırma tek bir pilot örneklemi ve tek bir rastgele tohum (`seed=42`) üzerinden yapılmıştır. Ayrıca model hâlâ yalnızca sorgu ve başlık alanlarını kullanmakta, marka, özellik ve açıklama alanlarını içermemektedir.
 
 ### 7. Sonraki alan katkısı deneylerine geçmek için teknik bir engel var mı?
-- **Teknik Engel Yoktur:** Tam veri eğitim protokolü, veri okuma, sparse matris birleştirme ve validasyon değerlendirme süreçleri sıfır hata ve sıfır sızıntı ile başarıyla doğrulanmıştır.
-- Bir sonraki aşamada kontrollü deney matrisi (EXP 1-8: Marka, Madde İmleri ve Açıklama alanlarının katkısı) aynı tam train omurgası üzerinde güvenle yürütülebilir.
+- Train ile validation arasında ortak sorgu kimliği, normalize sorgu veya sorgu grubu yoktur. Bu iki bölümde 49.554 ortak ürün kimliği vardır. Mevcut katalogda yeni sorguları sınıflandırma senaryosunda ürün örtüşmesi kendi başına veri sızıntısı kanıtı oluşturmaz. Yeni ürünlere genelleme görülmemiş ürünlerde ayrıca ölçülmelidir.
+- Resmî train ve test arasında `piano` (`query_id=79706`) ortaktır. Resmî test atamaları korunur. EXP 1–8, ayrı alan blokları kesinleştirildikten sonra planlanan ana deney matrisidir.
 
 ## 8. Bütünlük ve Tekrar Üretilebilirlik
 - Toplam **18** bütünlük kontrolünün tamamı başarılı olmuştur.
 - Önceki veri, split, EDA ve pilot raporlarının SHA-256 özetleri değişmemiştir.
-- Test kümesinde hiçbir işlem yapılmamıştır.
+- Test daha önce EDA ve veri hazırlama denetimlerinde incelenmiştir. Bu model deneyinde test tahmini veya performans ölçümü yapılmamıştır.
 - Ayrıntılı kontrol ve metrik tabloları `reports/tables/full_*.csv` ve görsel `reports/figures/full_karisiklik.png` altında saklanmıştır.

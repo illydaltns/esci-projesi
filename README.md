@@ -1,115 +1,93 @@
 # Amazon ESCI Veri Madenciliği Projesi
 
-Bu proje, e-ticaret arama motorlarında kullanıcı sorguları ile ürünler arasındaki anlamsal ilgililik ilişkisini dört sınıflı (**Exact, Substitute, Complement, Irrelevant**) bir yapıda modellemeyi amaçlayan veri madenciliği araştırmasıdır.
+**E-Ticaret Aramalarında Ürün Bilgilerinin İlgililik Sınıflandırmasına ve Exact–Complement Ayrımına Etkisi**
 
-Mevcut aşama **veri keşfi ve hazırlama sonrasında sorgu + başlık kullanan ilk CPU temel model pilotudur**. Pilot yalnızca mevcut train içinden seçilmiş sorgu gruplarıyla eğitilir ve mevcut validation üzerinde değerlendirilir; test değerlendirmesi ve hiperparametre araması yapılmaz.
+Amazon Shopping Queries Dataset (ESCI) ile sorgu–ürün eşleşmelerini Exact (E), Substitute (S), Complement (C) ve Irrelevant (I) olarak sınıflandırıyoruz. Modeller ve ana deneyler ABD pazarındaki büyük sürümü kullanıyor. Veri kaynağı [Amazon Science ESCI veri deposu](https://github.com/amazon-science/esci-data).
 
----
+## Güncel durum
 
-## 1. Projenin Amacı ve Araştırma Tasarımı
+Veri keşfi, veri hazırlama, Dummy/SGD pilotu, sınıf ağırlığı ve tokenizasyon kontrolleri ile tam train sorgu+başlık baseline'ı tamamlandı. Aşama 07'de [deney protokolü](docs/deney_protokolu.md) ve hamdan veri hazırlama script'i eklendi. Ana özellik deneyleri, alternatif modeller ve nihai test değerlendirmesi ileriki aşamalarda yapılacak.
 
-Amazon ESCI (Shopping Queries Dataset) veri kümesi üzerinde sorgu–ürün eşleşmelerinin sınıflandırılması hedeflenmektedir:
-- **E / Exact (Doğrudan Karşılık):** Kullanıcının arama niyetini tam olarak karşılayan ürün.
-- **S / Substitute (Alternatif / İkame):** Aranan ürünün yerine geçebilecek işlevsel alternatif ürün.
-- **C / Complement (Tamamlayıcı):** Aranan ürünle birlikte kullanılan aksesuar veya ek ürün.
-- **I / Irrelevant (İlgisiz):** Arama amacıyla anlamsal olarak örtüşmeyen ürün.
+### Araştırma soruları
 
-İleride aynı model omurgası ve sabit veri bölünmeleri üzerinde şu **dört kademeli girdi deneyi** karşılaştırılacaktır:
-1. `Sorgu + Başlık`
-2. `Sorgu + Başlık + Marka`
-3. `Sorgu + Başlık + Marka + Açıklama`
-4. `Sorgu + Başlık + Marka + Açıklama + Madde Madde Özellikler`
+1. Ek ürün bilgileri genel sınıflandırma performansını artırıyor mu?
+2. Marka, açıklama ve madde madde özelliklerden hangisi daha fazla katkı sağlıyor?
+3. Ek alanlar Exact–Complement karışıklıklarını azaltıyor mu?
+4. Farklı model algoritmaları sınıflandırma performansını nasıl değiştiriyor?
 
-> **Metodolojik Not:** Bu kademeli tasarım, eklenen her alanın önceki alanlar mevcutken sağladığı kümülatif katkıyı ölçer; alanların bağımsız tekil katkısını kanıtlamaz. Genel dört sınıflı başarının (Macro-F1) yanı sıra, özellikle e-ticaret arama deneyiminde kritik olan **Complement $\rightarrow$ Exact** hatasına odaklanılacaktır.
+Notebook 06'daki eğitim kapsamı karşılaştırması ayrı bir ön deneydir. Hipotezler, deney ayarları ve değerlendirme kuralları [deney protokolünde](docs/deney_protokolu.md) yer alır.
 
----
+### Tam train referansı
 
-## 2. Proje Dosya Yapısı
+Sorgu+başlık, TF-IDF A ve sınıf ağırlıklı SGD. Train 1.253.047 satır, validation 140.016 satır. Kayıtlı validation sonuçları Accuracy **0,6552**, Macro-F1 **0,3978**, E/S/C/I F1 sırasıyla **0,7970 / 0,2750 / 0,2204 / 0,2990**, C Recall **0,3209**, C→E **0,5281** ve E→C **0,0335**. [Tam veri raporu](reports/tam_veri_baseline_raporu.md)
 
-Proje, gereksiz betik ve yedeklerden arındırılmış sade bir mimariye sahiptir:
+### Planlanan ana deneyler
+
+Sorgu ve başlık tüm koşullarda kullanılır. Üç ek alan, sekiz koşullu tam faktöriyel tasarımı oluşturur.
+
+| Koşul | Marka | Açıklama | Özellikler |
+|---|---|---|---|
+| EXP 1 | Yok | Yok | Yok |
+| EXP 2 | Var | Yok | Yok |
+| EXP 3 | Yok | Var | Yok |
+| EXP 4 | Var | Var | Yok |
+| EXP 5 | Yok | Yok | Var |
+| EXP 6 | Var | Yok | Var |
+| EXP 7 | Yok | Var | Var |
+| EXP 8 | Var | Var | Var |
+
+## Klasör yapısı
 
 ```text
 esci-projesi/
-├── data/                                             # Ham Parquet veri dosyaları (Git dışında)
-│   ├── shopping_queries_dataset_examples.parquet     # Eşleşme tablosu (2,62M satır)
-│   └── shopping_queries_dataset_products.parquet     # Ürün katalog tablosu (1,81M satır)
-├── notebooks/
-│   └── 01_veri_inceleme.ipynb                        # Açıklamalı veri keşfi notebook’u
+├── data/                         # Ham Parquet dosyaları, Git dışında
+│   └── processed/                # Kabul edilen iki Parquet ve hazırlama config'i
+├── docs/deney_protokolu.md
+├── notebooks/                    # 01–06, kayıtlı hücre çıktılarıyla
+├── scripts/prepare_data.py
 ├── reports/
-│   ├── veri_inceleme_raporu.md                       # Notebook tarafından otomatik üretilen rapor
-│   ├── tables/                                       # 25 adet sayısal analiz tablosu (CSV)
-│   └── figures/                                      # Sınıf ve eksiklik grafikleri (PNG)
-├── .gitignore                                        # Veri, ortam ve geçici dosya kuralları
-├── README.md                                         # Proje kılavuzu ve dokümantasyon
-└── requirements.txt                                  # Doğrudan proje bağımlılıkları
+│   ├── 07_deney_altyapisi_hazirlik_raporu.md
+│   ├── 01–06 aşama raporları ve deney config'leri
+│   ├── tables/                   # Kontroller, metrikler ve tahminler
+│   └── figures/                  # EDA ve karışıklık matrisleri
+├── requirements.txt
+└── README.md
 ```
 
-> ⚠️ **Önemli Kural:** `reports/veri_inceleme_raporu.md` raporu ve `reports/tables/*.csv` dosyaları doğrudan `01_veri_inceleme.ipynb` notebook'u tarafından otomatik olarak üretilmektedir. Notebook baştan sona çalıştırıldığında bu çıktılar yenilenir. **Rapor dosyasını elle düzenlemeyiniz.**
+| Notebook | Görev |
+|---|---|
+| [01 — Veri inceleme](notebooks/01_veri_inceleme.ipynb) | Pazar, sınıf, eksiklik, birleşim ve resmî split incelemesi |
+| [02 — Veri hazırlama](notebooks/02_veri_hazirlama.ipynb) | Hazır dosyalarla temizlik güncellemesi ve hazırlama kontrolleri |
+| [03 — Baseline pilot](notebooks/03_baseline_pilot.ipynb) | Sabit sorgu grubu örneklemiyle Dummy ve ağırlıksız SGD |
+| [04 — Sınıf ağırlığı](notebooks/04_sinif_agirligi_karsilastirma.ipynb) | Aynı pilot ve özellik matrisiyle None/Balanced |
+| [05 — Tokenizasyon](notebooks/05_tokenizasyon_kontrolu.ipynb) | Aynı ağırlıklı pilotta iki token kalıbının karşılaştırılması |
+| [06 — Tam veri](notebooks/06_tam_veri_baseline.ipynb) | Tam train sorgu+başlık referansı ve kayıtlı pilotla karşılaştırma |
 
----
+## Kurulum ve çalışma sırası
 
-## 3. Ortam Kurulumu ve Çalıştırma (PowerShell)
-
-Proje klasöründe Python 3.12 ile:
+Proje kökünde Python 3.12 ile PowerShell:
 
 ```powershell
-# 1. Sanal ortamı etkinleştirin (mevcut .venv varsa yeniden oluşturmayın)
-.\.venv\Scripts\Activate.ps1
-
-# 2. Gerekli doğrudan paketleri kurun
-python -m pip install -r requirements.txt
-
-# 3. İsteğe bağlı: Jupyter kernelspec'i kaydedin
-python -m ipykernel install --user --name esci_venv --display-name "Python (ESCI .venv)"
+python -m venv .venv
+./.venv/Scripts/python.exe -m pip install -r requirements.txt
 ```
 
-### Notebook'u Çalıştırma:
-- **VS Code Arayüzünde:** `notebooks/01_veri_inceleme.ipynb` dosyasını açıp sağ üst köşeden `Python (ESCI .venv)` veya `.venv/Scripts/python.exe` çekirdeğini seçerek **Run All** (Tümünü Çalıştır) butonuna basabilirsiniz.
-- **Komut Satırından:**
-  ```powershell
-  .\.venv\Scripts\python.exe -m nbclient notebooks/01_veri_inceleme.ipynb
-  ```
+Mevcut sanal ortam kullanılabiliyorsa yeniden oluşturmak gerekmez. İki ham Parquet dosyasını, kaynak dosya adlarıyla `data/` altına yerleştirin. Hamdan hazırlama için yeni bir çıktı dizini kullanın. Kabul edilmiş dosyalar mevcutsa `--reference-dir` ile tüm Parquet değerlerini ayrıca karşılaştırın:
 
-Çalıştırma sırasında ham Parquet dosyaları yalnızca salt-okunur (read-only) açılır; hiçbir ham kayıt silinmez veya değiştirilmez. Hesaplamalar birkaç dakika sürer ve tamamlandığında `reports/` altındaki rapor, tablolar ve grafikler otomatik olarak güncellenir.
+```powershell
+$esciOutput = Join-Path ([System.IO.Path]::GetTempPath()) ("esci-rebuild-" + [guid]::NewGuid().ToString("N"))
+./.venv/Scripts/python.exe -B scripts/prepare_data.py --output-dir $esciOutput --reference-dir data/processed
+```
 
----
+Temiz klonda kabul edilmiş dosyalar bulunmuyorsa `--reference-dir data/processed` bölümünü çıkarın. Script aday olarak `us_matches_split.parquet`, `us_products_prepared.parquet` ve `preparation_config.json` üretir. Referanslı çalıştırmada uyuşmazlıklar hata olarak raporlanır. Script kabul edilmiş dosyaları otomatik değiştirmez.
 
-## 4. Kaynaklar ve Veri Lisansı
+Tarihsel notebook akışını yeniden çalıştırmak gerektiğinde, proje `.venv` çekirdeğini seçin ve önce 01'i kullanın. 02'nin çalışması için kabul edilmiş hazır Parquet'ler ve hazırlama config'i gerekir. Ardından 03 ve 04 pilot çıktılarını üretir, 05 tokenizasyonu karşılaştırır, 06 tam veri modelini eğitir. Bu notebook'lar kayıtlı raporları yenileyebildiğinden yeniden üretim için ayrı çalışma kopyası kullanın. Mevcut sonuçları incelemek için notebook'ları yeniden çalıştırmanız gerekmez.
 
-- Veri Seti: [Amazon Science ESCI Dataset](https://github.com/amazon-science/esci-data) (Apache 2.0 Lisansı).
+## Metodolojik sınırlar
 
+- Train ve validation sorgu kimliği, normalize sorgu ve sorgu grubu bakımından ayrık. Ortak 49.554 ürün var. Katalog içindeki yeni sorgular ile yeni ürünlere genelleme ayrı değerlendirilir.
+- Resmî train ve testte ortak `piano` sorgusu var. Resmî bölünme korunuyor. Test etiketleri EDA ve hazırlama kontrollerinde incelendi. Model değerlendirmesi model seçimi sonrasına ayrıldı.
+- Eğitim ölçeği sonucu tek bir pilot örneklemine dayanıyor. Tam veri koşulunda sözlük, IDF ve sınıf ağırlıkları yeniden öğrenildi.
+- Açıklama ve diğer alanların doluluğu değişiyor. Ana koşullarda aynı örnek kimlikleri tutulacak. Doluluk ve görülmemiş ürün sonuçları ayrıca raporlanacak.
 
-## Veri hazırlama aşaması
-
-`notebooks/02_veri_hazirlama.ipynb` ABD büyük sürümünü hazırlar. Yalnızca resmî train içinden sorgu kimliği ve normalize metnin ortak bağlı bileşenleriyle yaklaşık %10 validation ayrılır (random_state=42). Resmî test korunur. Eksik ürün alanları kayıt eleme sebebi değildir.
-
-Notebook’u `.venv/Scripts/python.exe` çekirdeğiyle temiz kernelde **Run All** ile çalıştırın. Mevcut EDA notebook’u ve çıktıları değiştirilmez. Yeni rapor `reports/veri_hazirlama_raporu.md`, kontrol tabloları `reports/tables/prep_*.csv` yollarına yazılır.
-
-Hazırlanan veri `data/processed/` altındadır:
-- `us_products_prepared.parquet`: ürün/pazar anahtarı, ham/temiz metinler ve başlangıç bulunabilirlik işaretleri.
-- `us_matches_split.parquet`: sorgu, kimlik, etiket, sürüm, original_split, analysis_split ve query_group.
-- `preparation_config.json`: deney alanları, hazırlama politikası, ortam sürümleri ve veri SHA-256 özetleri. Config dosyasının özeti `prep_sha256.csv` içindedir.
-
-Tablolar `product_id + product_locale` ile many-to-one birleştirilir. Dört ayrı birleşik uzun metin üretilmez. Bu aşamada eğitim, TF-IDF öğrenimi, tokenizer indirme veya tokenizasyon yapılmaz. HTML için standart Python `html.parser.HTMLParser` kullanıldığından ek bağımlılık gerekmez. Model, alan sırası/ayırıcı ve token bütçesi pilot aşamada kararlaştırılacaktır.
-
-
-## Sorgu + başlık temel model pilotu
-
-`notebooks/03_baseline_pilot.ipynb` dosyasını proje `.venv/Scripts/python.exe` çekirdeğiyle temiz kernelde **Run All** ile çalıştırın. Paketler `requirements.txt` içinde sabit sürümlerle kayıtlıdır.
-
-Pilot, sıralanmış mevcut train gruplarından random_state=42 ile 5.000 grup seçer; grupların tüm eşleşmelerini ve validation'ın tamamını kullanır. Yalnızca `query` ve `product_title_clean` metinleri modele girer. Pilot train üzerinde öğrenilen ortak TF-IDF sözlüğüyle seyrek `[Q, T, Q*T, |Q-T|]` blokları kurulur. Dummy ve tek başlangıç ayarlı SGD karşılaştırılır; test örnekleri modelleme için okunmaz, test tahmini/metriği hesaplanmaz.
-
-Çıktılar:
-- `reports/baseline_pilot_raporu.md`: gerçek validation sonuçları, hata örnekleri ve süre/bellek yorumu.
-- `reports/pilot_config.json`: örneklem, veri hashleri, temsil/model ayarları ve paket sürümleri.
-- `reports/tables/pilot_*.csv`: seçilen kimlikler/gruplar, sınıf dağılımları, metrikler, tahminler, matris/süre/bellek ve bütünlük kontrolleri.
-- `reports/figures/pilot_*.png`: ham ve satır normalize validation karışıklık matrisleri.
-
-Pilot kendi çıktılarını yeniler; mevcut EDA, hazırlama çıktıları ve veri dosyaları değiştirilmez. Bu çalışma tam train eğitimi veya dört alan karşılaştırması değildir. RSS ölçümleri aşama sınırlarında anlıktır; gerçek tepe RAM diye yorumlanmamalıdır.
-
-
-## Sınıf ağırlığı kontrollü karşılaştırması
-
-`notebooks/04_sinif_agirligi_karsilastirma.ipynb` önceki pilotun kaydedilmiş example_id/query_group listelerini kullanır; yeniden örnekleme yapmaz. Aynı sorgu + başlık metinleriyle önceki config'ten alınan TF-IDF bir kez fit edilir ve sözlük/IDF özetleri karşılaştırılır. Aynı seyrek özellikler ve satır sırası üzerinde yalnızca SGD `class_weight=None` / `class_weight="balanced"` farkı incelenir.
-
-Proje `.venv/Scripts/python.exe` çekirdeğiyle temiz kernelde **Run All** kullanın. Önceki pilot tahminleri example_id üzerinden yeniden üretim kontrolüne alınır. Çıktılar `reports/sinif_agirligi_raporu.md`, `reports/weight_config.json`, `reports/tables/weight_*.csv` ve `reports/figures/weight_*.png` yollarına yazılır. Önceki dosyalar ve split atamaları korunur; test değerlendirilmez. Complement kazanımları precision, Exact Recall ve diğer sınıfların değişimleriyle birlikte yorumlanır; nihai sınıf ağırlığı politikası otomatik seçilmez.
+[Aşama 07 hazırlık raporu](reports/07_deney_altyapisi_hazirlik_raporu.md)
