@@ -83,6 +83,31 @@ Temiz klonda kabul edilmiş dosyalar bulunmuyorsa `--reference-dir data/processe
 
 Tarihsel notebook akışını yeniden çalıştırmak gerektiğinde, proje `.venv` çekirdeğini seçin ve önce 01'i kullanın. 02'nin çalışması için kabul edilmiş hazır Parquet'ler ve hazırlama config'i gerekir. Ardından 03 ve 04 pilot çıktılarını üretir, 05 tokenizasyonu karşılaştırır, 06 tam veri modelini eğitir. Bu notebook'lar kayıtlı raporları yenileyebildiğinden yeniden üretim için ayrı çalışma kopyası kullanın. Mevcut sonuçları incelemek için notebook'ları yeniden çalıştırmanız gerekmez.
 
+### Aşama 09: tam veri alan deneyleri
+
+Sonuçlar [Aşama 09 raporunda](reports/09_tam_veri_alan_deneyleri_raporu.md) ve `reports/09_full/` altında kayıtlıdır: metrikler, tahminler, bootstrap aralıkları, sözlükler ve modeller. Sonuçları incelemek için hiçbir şey çalıştırmanız gerekmez.
+
+Yeniden üretmek için `data/processed/` hazır olmalı ve sistemde en az ~6 GB boş RAM bulunmalıdır. Komutları proje kökünden şu sırayla çalıştırın:
+
+```powershell
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py init
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py blocks --field title
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py condition --name FULL-EXP1
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py reference
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py blocks --field brand
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py condition --name FULL-EXP2
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py blocks --field bullet
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py condition --name FULL-EXP5
+./.venv/Scripts/python.exe -B scripts/run_full_experiments.py evaluate
+```
+
+- `blocks` komutları TF-IDF matrislerini `data/cache_09/` altına yazar (~2,9 GB). Bu klasör Git dışındadır; silinirse aynı komutlarla yeniden oluşur.
+- `condition`, diskteki blokları kullanarak modeli eğitir. `evaluate` ise sonuçları `reports/09_full/` altına yazar ve mevcut dosyaların üzerine yazabilir. Yeniden üretimi ayrı bir çalışma kopyasında yapın.
+- Bu bilgisayarda toplam süre yaklaşık 25 dakikadır. En uzun adımlar bullet blokları (~13 dk) ve FULL-EXP5 eğitimidir (~4 dk). Adım süreleri `reports/09_full/timings.csv` dosyasındadır.
+- Betik süreç belleğini izler. Kullanılabilir RAM 1,5 GB'ın altına düşerse kendini durdurur.
+- `regress` ve `subset-check` komutları, kendi TF-IDF fit uygulamasının sklearn ile aynı sözlüğü ve IDF'yi ürettiğini doğrulayan isteğe bağlı kontrollerdir.
+- Başlık, marka ve bullet alanları Python 3.12 ile 3.13 arasında aynı sonucu verir. Açıklama alanı içeren koşullar (EXP3, EXP4, EXP7, EXP8) için Python 3.12.1 kullanılmalıdır.
+
 ## Metodolojik sınırlar
 
 - Train ve validation sorgu kimliği, normalize sorgu ve sorgu grubu bakımından ayrık. Ortak 49.554 ürün var. Katalog içindeki yeni sorgular ile yeni ürünlere genelleme ayrı değerlendirilir.
