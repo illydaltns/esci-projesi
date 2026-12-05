@@ -1,0 +1,228 @@
+{
+  "extra": {
+    "command": "blocks_bullet",
+    "python": "3.13.7",
+    "products_read": 982641,
+    "exact_fit": {
+      "field": "bullet",
+      "unique_documents": 723264,
+      "n_samples": 2506094,
+      "records_written": 25052007,
+      "unique_terms": 8093880,
+      "terms_with_min_df": 4753620,
+      "max_term_frequency": 4649605,
+      "cutoff_term_frequency": 698,
+      "terms_above_cutoff": 29989,
+      "terms_at_cutoff": 40,
+      "tie_straddles_cutoff": true,
+      "vocabulary_size": 30000
+    },
+    "vocabulary": {
+      "field": "product_bullet_point_clean",
+      "max_features": 30000,
+      "size": 30000,
+      "vocabulary_sha256": "1c13bf3838840e5aa01f50d5d6ba7349839f941e5c992d96c33fbf9718c89997",
+      "idf_sha256": "f3193916c4bc9408ca33da403ebd708e53df6f7da9ac4e2786dda4f8c59444e4"
+    },
+    "train_block": {
+      "shape": [
+        1253047,
+        90001
+      ],
+      "nnz": 262178179,
+      "index_dtype": "int32",
+      "csr_bytes": 2102437624,
+      "sha256": "7410582f0d7546e8bd03bf7680d79f0510c0d1db012f1cb4308ac49498b511c0"
+    },
+    "train_missing_rows": 147388,
+    "validation_block": {
+      "shape": [
+        140016,
+        90001
+      ],
+      "nnz": 29235688,
+      "index_dtype": "int32",
+      "csr_bytes": 234445572,
+      "sha256": "1347b5b4612c6687cfd60718a38742baf4445a2bad57cca16ed06fe1c1b1b06e"
+    },
+    "validation_missing_rows": 16397,
+    "status": "ok",
+    "os_peak_working_set_mib": 4896.80859375,
+    "sampled_peak_rss_mib": 4882.48046875,
+    "min_system_available_mib": 2465.4921875,
+    "seconds_total": 811.2609542000001
+  },
+  "timings": [
+    {
+      "command": "blocks_bullet",
+      "stage": "read_rows",
+      "seconds": 2.3279415000000654,
+      "rss_before_mib": 161.09375,
+      "rss_after_mib": 808.41796875,
+      "sampled_peak_rss_mib": 809.4765625,
+      "min_system_available_mib": 6522.9453125
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "read_field",
+      "seconds": 4.604331200000047,
+      "rss_before_mib": 808.41796875,
+      "rss_after_mib": 1241.73046875,
+      "sampled_peak_rss_mib": 2007.2890625,
+      "min_system_available_mib": 5295.8671875
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "weighted_documents",
+      "seconds": 4.616829899999971,
+      "rss_before_mib": 1241.73046875,
+      "rss_after_mib": 3865.421875,
+      "sampled_peak_rss_mib": 3884.8125,
+      "min_system_available_mib": 3505.37109375
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "bullet_exact_fit_count",
+      "seconds": 221.8657614,
+      "rss_before_mib": 3865.57421875,
+      "rss_after_mib": 4089.57421875,
+      "sampled_peak_rss_mib": 4243.45703125,
+      "min_system_available_mib": 2493.79296875
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "bullet_exact_fit_reduce",
+      "seconds": 5.824516399999993,
+      "rss_before_mib": 4089.57421875,
+      "rss_after_mib": 4247.1484375,
+      "sampled_peak_rss_mib": 4283.4609375,
+      "min_system_available_mib": 3605.44140625
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "bullet_exact_fit_recover_all_min_df_terms",
+      "seconds": 236.51923250000004,
+      "rss_before_mib": 4392.34765625,
+      "rss_after_mib": 4678.6484375,
+      "sampled_peak_rss_mib": 4882.48046875,
+      "min_system_available_mib": 2465.4921875
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "bullet_exact_fit_alphabetical_argsort",
+      "seconds": 7.381079200000158,
+      "rss_before_mib": 4593.53515625,
+      "rss_after_mib": 4557.32421875,
+      "sampled_peak_rss_mib": 4629.8125,
+      "min_system_available_mib": 2687.18359375
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "transform_train",
+      "seconds": 287.3136045000001,
+      "rss_before_mib": 3450.8359375,
+      "rss_after_mib": 2074.9609375,
+      "sampled_peak_rss_mib": 3450.8359375,
+      "min_system_available_mib": 3862.21484375
+    },
+    {
+      "command": "blocks_bullet",
+      "stage": "transform_validation",
+      "seconds": 39.60547919999999,
+      "rss_before_mib": 2075.0390625,
+      "rss_after_mib": 2210.84375,
+      "sampled_peak_rss_mib": 2479.20703125,
+      "min_system_available_mib": 4939.2890625
+    }
+  ],
+  "checks": [
+    {
+      "command": "blocks_bullet",
+      "check": "Train/validation assignments equal archived split hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "Full train rows = 1,253,047",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "Validation rows = 140,016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "No train/validation overlap in query_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "No train/validation overlap in query_group",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "No train/validation overlap in query_normalized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "bullet: all term frequencies exact in float32 (max < 2^24)",
+      "passed": true,
+      "detail": "4649605"
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "bullet: first 64-bit key unique among 4,753,620 terms",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "bullet: every required term recovered (4,753,620)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "bullet: selected vocabulary terms are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_bullet",
+      "check": "bullet: transform kept vocabulary and IDF",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": [
+    {
+      "command": "blocks_bullet",
+      "name": "bullet",
+      "split": "train",
+      "rows": 1253047,
+      "features": 90001,
+      "nnz": 262178179,
+      "sparsity": 0.997675220075176,
+      "csr_mib": 2005.0407638549805
+    },
+    {
+      "command": "blocks_bullet",
+      "name": "bullet",
+      "split": "validation",
+      "rows": 140016,
+      "features": 90001,
+      "nnz": 29235688,
+      "sparsity": 0.9976799982253908,
+      "csr_mib": 223.58472061157227
+    }
+  ]
+}

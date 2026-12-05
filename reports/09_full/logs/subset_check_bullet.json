@@ -1,0 +1,161 @@
+{
+  "extra": {
+    "command": "subset_check_bullet",
+    "python": "3.13.7",
+    "rows": 250609,
+    "fraction": 0.2,
+    "exact_fit": {
+      "field": "bullet",
+      "unique_documents": 181860,
+      "n_samples": 501218,
+      "records_written": 6705711,
+      "unique_terms": 3367314,
+      "terms_with_min_df": 1693628,
+      "max_term_frequency": 953140,
+      "cutoff_term_frequency": 147,
+      "terms_above_cutoff": 29827,
+      "terms_at_cutoff": 189,
+      "tie_straddles_cutoff": true,
+      "vocabulary_size": 30000
+    },
+    "status": "ok",
+    "os_peak_working_set_mib": 2927.50390625,
+    "sampled_peak_rss_mib": 2867.91796875,
+    "min_system_available_mib": 3609.6875,
+    "seconds_total": 141.1944427999988
+  },
+  "timings": [
+    {
+      "command": "subset_check_bullet",
+      "stage": "read_rows",
+      "seconds": 2.2988751999946544,
+      "rss_before_mib": 162.98828125,
+      "rss_after_mib": 789.18359375,
+      "sampled_peak_rss_mib": 790.23046875,
+      "min_system_available_mib": 5913.62890625
+    },
+    {
+      "command": "subset_check_bullet",
+      "stage": "read_field",
+      "seconds": 0.7866906999988714,
+      "rss_before_mib": 789.18359375,
+      "rss_after_mib": 1386.9453125,
+      "sampled_peak_rss_mib": 1429.828125,
+      "min_system_available_mib": 5251.91796875
+    },
+    {
+      "command": "subset_check_bullet",
+      "stage": "bullet_exact_fit_count",
+      "seconds": 42.74546769999142,
+      "rss_before_mib": 1551.01953125,
+      "rss_after_mib": 1769.4765625,
+      "sampled_peak_rss_mib": 1931.4765625,
+      "min_system_available_mib": 4720.359375
+    },
+    {
+      "command": "subset_check_bullet",
+      "stage": "bullet_exact_fit_reduce",
+      "seconds": 1.3236208000016632,
+      "rss_before_mib": 1769.4765625,
+      "rss_after_mib": 1814.85546875,
+      "sampled_peak_rss_mib": 1815.484375,
+      "min_system_available_mib": 4871.015625
+    },
+    {
+      "command": "subset_check_bullet",
+      "stage": "bullet_exact_fit_recover_all_min_df_terms",
+      "seconds": 47.373372799993376,
+      "rss_before_mib": 1868.05859375,
+      "rss_after_mib": 1956.50390625,
+      "sampled_peak_rss_mib": 2144.8359375,
+      "min_system_available_mib": 4536.125
+    },
+    {
+      "command": "subset_check_bullet",
+      "stage": "bullet_exact_fit_alphabetical_argsort",
+      "seconds": 1.8832551000086823,
+      "rss_before_mib": 1924.8046875,
+      "rss_after_mib": 1911.94921875,
+      "sampled_peak_rss_mib": 1937.734375,
+      "min_system_available_mib": 4732.4453125
+    },
+    {
+      "command": "subset_check_bullet",
+      "stage": "sklearn_fit",
+      "seconds": 43.52877040000749,
+      "rss_before_mib": 1562.90625,
+      "rss_after_mib": 1709.1328125,
+      "sampled_peak_rss_mib": 2867.91796875,
+      "min_system_available_mib": 3609.6875
+    }
+  ],
+  "checks": [
+    {
+      "command": "subset_check_bullet",
+      "check": "Train/validation assignments equal archived split hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "Full train rows = 1,253,047",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "Validation rows = 140,016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "No train/validation overlap in query_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "No train/validation overlap in query_group",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "No train/validation overlap in query_normalized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "bullet: all term frequencies exact in float32 (max < 2^24)",
+      "passed": true,
+      "detail": "953140"
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "bullet: first 64-bit key unique among 1,693,628 terms",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "bullet: every required term recovered (1,693,628)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "bullet: selected vocabulary terms are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_bullet",
+      "check": "bullet 20% full-train prefix (250,609 rows): exact fit equals scikit-learn",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": []
+}

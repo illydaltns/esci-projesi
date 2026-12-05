@@ -1,0 +1,99 @@
+{
+  "stage": "09 full-train field experiments",
+  "conditions": {
+    "FULL-EXP1-NB06": [
+      "title"
+    ],
+    "FULL-EXP1": [
+      "title"
+    ],
+    "FULL-EXP2": [
+      "title",
+      "brand"
+    ],
+    "FULL-EXP5": [
+      "title",
+      "bullet"
+    ]
+  },
+  "reference_condition": "FULL-EXP1 re-produced with the new flow (notebook 06 equivalence could not be proven: title vocabulary differs); FULL-EXP1-NB06 = archived notebook 06 predictions",
+  "train_rows": 1253047,
+  "validation_rows": 140016,
+  "fit_split": "train",
+  "tfidf_base": {
+    "analyzer": "word",
+    "binary": false,
+    "decode_error": "strict",
+    "dtype": "float32",
+    "encoding": "utf-8",
+    "input": "content",
+    "lowercase": true,
+    "max_df": 1.0,
+    "max_features": 50000,
+    "min_df": 2,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "norm": "l2",
+    "preprocessor": null,
+    "smooth_idf": true,
+    "stop_words": null,
+    "strip_accents": null,
+    "sublinear_tf": true,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "tokenizer": null,
+    "use_idf": true,
+    "vocabulary": null
+  },
+  "max_features": {
+    "title": 50000,
+    "brand": 10000,
+    "description": 50000,
+    "bullet": 30000
+  },
+  "sgd": {
+    "alpha": 1e-05,
+    "average": false,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "epsilon": 0.1,
+    "eta0": 0.01,
+    "fit_intercept": true,
+    "l1_ratio": 0.15,
+    "learning_rate": "optimal",
+    "loss": "log_loss",
+    "max_iter": 30,
+    "n_iter_no_change": 5,
+    "n_jobs": 1,
+    "penalty": "l2",
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "tol": 0.001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "numeric_thread_limit": 4,
+  "extra_blocks": [
+    "field",
+    "query_times_field",
+    "abs_masked_query_minus_field",
+    "available"
+  ],
+  "memory_safety_floor_available_gib": 1.5,
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "query_group",
+    "seed": 42
+  },
+  "official_test_evaluated": false,
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}

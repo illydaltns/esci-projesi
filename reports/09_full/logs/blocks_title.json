@@ -1,0 +1,234 @@
+{
+  "extra": {
+    "command": "blocks_title",
+    "python": "3.13.7",
+    "products_read": 982641,
+    "exact_fit": {
+      "field": "title",
+      "unique_documents": 954827,
+      "n_samples": 2506094,
+      "records_written": 8785471,
+      "unique_terms": 3709874,
+      "terms_with_min_df": 1786261,
+      "max_term_frequency": 650833,
+      "cutoff_term_frequency": 79,
+      "terms_above_cutoff": 49854,
+      "terms_at_cutoff": 631,
+      "tie_straddles_cutoff": true,
+      "vocabulary_size": 50000
+    },
+    "vocabulary": {
+      "field": "product_title_clean",
+      "max_features": 50000,
+      "size": 50000,
+      "vocabulary_sha256": "e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5",
+      "idf_sha256": "5cd8089047003060ac090b86b339eb65687d95ad7d283b3d4cfd049ca18f18ac"
+    },
+    "train_block": {
+      "shape": [
+        1253047,
+        200000
+      ],
+      "nnz": 61294276,
+      "index_dtype": "int32",
+      "csr_bytes": 495366400,
+      "sha256": "8d757eb10eaa915566211d302bf60401373f06b390d1ec281ae0a8f2e658e6a3"
+    },
+    "train_missing_rows": 0,
+    "validation_block": {
+      "shape": [
+        140016,
+        200000
+      ],
+      "nnz": 6763190,
+      "index_dtype": "int32",
+      "csr_bytes": 54665588,
+      "sha256": "99fb7cbb19dc16237bc6a14dbda1931646b79a3395cb8dd68153cf12902fce3b"
+    },
+    "validation_missing_rows": 0,
+    "status": "ok",
+    "os_peak_working_set_mib": 1540.7421875,
+    "sampled_peak_rss_mib": 1531.30078125,
+    "min_system_available_mib": 2320.3828125,
+    "seconds_total": 248.5013961
+  },
+  "timings": [
+    {
+      "command": "blocks_title",
+      "stage": "read_rows",
+      "seconds": 4.626225699999992,
+      "rss_before_mib": 160.81640625,
+      "rss_after_mib": 829.74609375,
+      "sampled_peak_rss_mib": 832.33203125,
+      "min_system_available_mib": 2437.58203125
+    },
+    {
+      "command": "blocks_title",
+      "stage": "read_field",
+      "seconds": 5.669968400000016,
+      "rss_before_mib": 829.74609375,
+      "rss_after_mib": 750.16015625,
+      "sampled_peak_rss_mib": 1069.2421875,
+      "min_system_available_mib": 2530.94921875
+    },
+    {
+      "command": "blocks_title",
+      "stage": "weighted_documents",
+      "seconds": 2.4546079000000134,
+      "rss_before_mib": 750.16015625,
+      "rss_after_mib": 1241.625,
+      "sampled_peak_rss_mib": 1262.78125,
+      "min_system_available_mib": 2354.2734375
+    },
+    {
+      "command": "blocks_title",
+      "stage": "title_exact_fit_count",
+      "seconds": 85.30957839999999,
+      "rss_before_mib": 1241.78125,
+      "rss_after_mib": 1305.89453125,
+      "sampled_peak_rss_mib": 1333.7578125,
+      "min_system_available_mib": 2320.3828125
+    },
+    {
+      "command": "blocks_title",
+      "stage": "title_exact_fit_reduce",
+      "seconds": 1.9191973000000075,
+      "rss_before_mib": 1305.89453125,
+      "rss_after_mib": 1355.05078125,
+      "sampled_peak_rss_mib": 1356.75390625,
+      "min_system_available_mib": 3589.41015625
+    },
+    {
+      "command": "blocks_title",
+      "stage": "title_exact_fit_recover_all_min_df_terms",
+      "seconds": 92.01978830000002,
+      "rss_before_mib": 1410.94921875,
+      "rss_after_mib": 1501.4609375,
+      "sampled_peak_rss_mib": 1531.30078125,
+      "min_system_available_mib": 3493.32421875
+    },
+    {
+      "command": "blocks_title",
+      "stage": "title_exact_fit_alphabetical_argsort",
+      "seconds": 3.41944639999997,
+      "rss_before_mib": 1460.27734375,
+      "rss_after_mib": 1448.4453125,
+      "sampled_peak_rss_mib": 1475.640625,
+      "min_system_available_mib": 3936.03125
+    },
+    {
+      "command": "blocks_title",
+      "stage": "transform_train",
+      "seconds": 48.36074769999999,
+      "rss_before_mib": 1226.65234375,
+      "rss_after_mib": 921.4453125,
+      "sampled_peak_rss_mib": 1226.65234375,
+      "min_system_available_mib": 4162.12109375
+    },
+    {
+      "command": "blocks_title",
+      "stage": "transform_validation",
+      "seconds": 3.896808799999974,
+      "rss_before_mib": 921.5234375,
+      "rss_after_mib": 937.17578125,
+      "sampled_peak_rss_mib": 962.9765625,
+      "min_system_available_mib": 6447.16796875
+    }
+  ],
+  "checks": [
+    {
+      "command": "blocks_title",
+      "check": "Train/validation assignments equal archived split hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "Full train rows = 1,253,047",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "Validation rows = 140,016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "No train/validation overlap in query_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "No train/validation overlap in query_group",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "No train/validation overlap in query_normalized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "title: all term frequencies exact in float32 (max < 2^24)",
+      "passed": true,
+      "detail": "650833"
+    },
+    {
+      "command": "blocks_title",
+      "check": "title: first 64-bit key unique among 1,786,261 terms",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "title: every required term recovered (1,786,261)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "title: selected vocabulary terms are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "blocks_title",
+      "check": "title: full-train vocabulary equals notebook 06 (sha256)",
+      "passed": false,
+      "detail": "new=e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5 nb06=d01859e99c159ea49d01b1fc8d28135804aa182813137839352ef1e0d49449f8"
+    },
+    {
+      "command": "blocks_title",
+      "check": "title: transform kept vocabulary and IDF",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": [
+    {
+      "command": "blocks_title",
+      "name": "title",
+      "split": "train",
+      "rows": 1253047,
+      "features": 200000,
+      "nnz": 61294276,
+      "sparsity": 0.999755419086435,
+      "csr_mib": 472.418212890625
+    },
+    {
+      "command": "blocks_title",
+      "name": "title",
+      "split": "validation",
+      "rows": 140016,
+      "features": 200000,
+      "nnz": 6763190,
+      "sparsity": 0.9997584851017026,
+      "csr_mib": 52.1331672668457
+    }
+  ]
+}

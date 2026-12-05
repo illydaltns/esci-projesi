@@ -1,0 +1,176 @@
+{
+  "extra": {
+    "command": "reference",
+    "python": "3.13.7",
+    "nb06_metrics_recomputed": {
+      "accuracy": 0.6551608387612844,
+      "macro_f1": 0.3978390895818796,
+      "weighted_f1": 0.6374899855878084,
+      "c_precision": 0.1678012253233492,
+      "c_recall": 0.32085909534656687,
+      "c_f1": 0.22035981673930047,
+      "e_recall": 0.837211460148252,
+      "e_f1": 0.7970026646252595,
+      "c_to_e_count": 1623,
+      "c_to_e": 0.5281483891962252,
+      "e_to_c_count": 3248,
+      "e_to_c": 0.03348557171871295
+    },
+    "new_title_vocab_sha256": "e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5",
+    "nb06_title_vocab_sha256": "d01859e99c159ea49d01b1fc8d28135804aa182813137839352ef1e0d49449f8",
+    "new_title_train_nnz": 61294276,
+    "nb06_title_train_nnz": 61294276,
+    "rerun_metrics": {
+      "accuracy": 0.6551608387612844,
+      "macro_f1": 0.3978390895818796,
+      "weighted_f1": 0.6374899855878084,
+      "c_precision": 0.1678012253233492,
+      "c_recall": 0.32085909534656687,
+      "c_f1": 0.22035981673930047,
+      "e_recall": 0.837211460148252,
+      "e_f1": 0.7970026646252595,
+      "c_to_e_count": 1623,
+      "c_to_e": 0.5281483891962252,
+      "e_to_c_count": 3248,
+      "e_to_c": 0.03348557171871295
+    },
+    "rerun_vs_nb06_prediction_differences": 0,
+    "rerun_minus_nb06": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "weighted_f1": 0.0,
+      "c_precision": 0.0,
+      "c_recall": 0.0,
+      "c_f1": 0.0,
+      "e_recall": 0.0,
+      "e_f1": 0.0,
+      "c_to_e_count": 0,
+      "c_to_e": 0.0,
+      "e_to_c_count": 0,
+      "e_to_c": 0.0
+    },
+    "status": "ok",
+    "os_peak_working_set_mib": 256.81640625,
+    "sampled_peak_rss_mib": 236.5,
+    "min_system_available_mib": 7141.625,
+    "seconds_total": 1.1950449999999933
+  },
+  "timings": [],
+  "checks": [
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 accuracy recomputed from saved predictions = 0.6552",
+      "passed": true,
+      "detail": "0.6551608387612844"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 macro_f1 recomputed from saved predictions = 0.3978",
+      "passed": true,
+      "detail": "0.3978390895818796"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 c_f1 recomputed from saved predictions = 0.2204",
+      "passed": true,
+      "detail": "0.22035981673930047"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 c_recall recomputed from saved predictions = 0.3209",
+      "passed": true,
+      "detail": "0.32085909534656687"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 c_to_e recomputed from saved predictions = 0.5281",
+      "passed": true,
+      "detail": "0.5281483891962252"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 e_to_c recomputed from saved predictions = 0.0335",
+      "passed": true,
+      "detail": "0.03348557171871295"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 accuracy equals full_config.json to 1e-12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 macro_f1 equals full_config.json to 1e-12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 c_f1 equals full_config.json to 1e-12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "notebook 06 config vocabulary hash is the archived constant",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "Title vocabulary (full train, new flow) equals notebook 06",
+      "passed": false,
+      "detail": "new=e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5"
+    },
+    {
+      "command": "reference",
+      "check": "Validation row order equals notebook 06 saved predictions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "Title block width = 200,000 ([Q, T, Q*T, |Q-T|])",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "Train rows = 1,253,047 in parquet order (no re-sorting; same filter as notebook 06)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "Notebook 06 SGD parameters equal archived Balanced parameters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "Full-train balanced weights equal notebook 06",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "Title train CSR nnz equals notebook 06 (61,294,276)",
+      "passed": true,
+      "detail": "new=61294276"
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 was re-produced with the new flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "reference",
+      "check": "FULL-EXP1 re-run predictions equal notebook 06 (0 differences)",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": []
+}

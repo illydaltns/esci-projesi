@@ -1,0 +1,96 @@
+{
+  "extra": {
+    "command": "condition_FULL-EXP1",
+    "python": "3.13.7",
+    "preflight_need_gib": 1.256677943468094,
+    "preflight_available_gib": 7.00799560546875,
+    "n_iter": 17,
+    "warnings": 0,
+    "model_sha256": "32c270fc371e98e4fd1950a68a5d98838a2458e3e9ef18fe69939e2634a98a56",
+    "status": "ok",
+    "os_peak_working_set_mib": 730.99609375,
+    "sampled_peak_rss_mib": 672.3984375,
+    "min_system_available_mib": 6631.36328125,
+    "seconds_total": 43.95870000000002
+  },
+  "timings": [
+    {
+      "command": "condition_FULL-EXP1",
+      "stage": "assemble_train",
+      "seconds": 0.41242669999996906,
+      "rss_before_mib": 179.98046875,
+      "rss_after_mib": 653.4140625,
+      "sampled_peak_rss_mib": 653.4140625,
+      "min_system_available_mib": 6758.38671875
+    },
+    {
+      "command": "condition_FULL-EXP1",
+      "stage": "sgd_fit",
+      "seconds": 43.25512759999998,
+      "rss_before_mib": 653.56640625,
+      "rss_after_mib": 656.859375,
+      "sampled_peak_rss_mib": 672.3984375,
+      "min_system_available_mib": 6631.36328125
+    },
+    {
+      "command": "condition_FULL-EXP1",
+      "stage": "assemble_validation",
+      "seconds": 0.03975379999997131,
+      "rss_before_mib": 185.5078125,
+      "rss_after_mib": 237.1875,
+      "sampled_peak_rss_mib": 237.1875,
+      "min_system_available_mib": 7153.24609375
+    },
+    {
+      "command": "condition_FULL-EXP1",
+      "stage": "predict",
+      "seconds": 0.025355199999978595,
+      "rss_before_mib": 237.1875,
+      "rss_after_mib": 237.75390625,
+      "sampled_peak_rss_mib": 237.75390625,
+      "min_system_available_mib": 7153.24609375
+    }
+  ],
+  "checks": [
+    {
+      "command": "condition_FULL-EXP1",
+      "check": "Pre-flight memory: need 1.26 GiB + floor 1.5 GiB <= available 7.01 GiB",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP1",
+      "check": "Archived Balanced SGD parameters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP1",
+      "check": "FULL-EXP1: prediction count",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": [
+    {
+      "command": "condition_FULL-EXP1",
+      "name": "FULL-EXP1",
+      "split": "train",
+      "rows": 1253047,
+      "features": 200000,
+      "nnz": 61294276,
+      "sparsity": 0.999755419086435,
+      "csr_mib": 472.418212890625
+    },
+    {
+      "command": "condition_FULL-EXP1",
+      "name": "FULL-EXP1",
+      "split": "validation",
+      "rows": 140016,
+      "features": 200000,
+      "nnz": 6763190,
+      "sparsity": 0.9997584851017026,
+      "csr_mib": 52.1331672668457
+    }
+  ]
+}

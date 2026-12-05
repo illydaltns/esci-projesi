@@ -1,0 +1,96 @@
+{
+  "extra": {
+    "command": "condition_FULL-EXP2",
+    "python": "3.13.7",
+    "preflight_need_gib": 1.3171199291944504,
+    "preflight_available_gib": 7.025749206542969,
+    "n_iter": 17,
+    "warnings": 0,
+    "model_sha256": "0700941d82bd682f3e9a3f793fd00b953d606491f3537820aae14935c2df2e00",
+    "status": "ok",
+    "os_peak_working_set_mib": 814.96484375,
+    "sampled_peak_rss_mib": 749.08203125,
+    "min_system_available_mib": 6632.5859375,
+    "seconds_total": 51.015767900000014
+  },
+  "timings": [
+    {
+      "command": "condition_FULL-EXP2",
+      "stage": "assemble_train",
+      "seconds": 0.900821800000017,
+      "rss_before_mib": 193.703125,
+      "rss_after_mib": 729.64453125,
+      "sampled_peak_rss_mib": 729.64453125,
+      "min_system_available_mib": 6672.671875
+    },
+    {
+      "command": "condition_FULL-EXP2",
+      "stage": "sgd_fit",
+      "seconds": 49.66993309999998,
+      "rss_before_mib": 729.80078125,
+      "rss_after_mib": 733.54296875,
+      "sampled_peak_rss_mib": 749.08203125,
+      "min_system_available_mib": 6632.5859375
+    },
+    {
+      "command": "condition_FULL-EXP2",
+      "stage": "assemble_validation",
+      "seconds": 0.1020455000000311,
+      "rss_before_mib": 201.37109375,
+      "rss_after_mib": 260.2890625,
+      "sampled_peak_rss_mib": 260.2890625,
+      "min_system_available_mib": 7224.76171875
+    },
+    {
+      "command": "condition_FULL-EXP2",
+      "stage": "predict",
+      "seconds": 0.029335900000091897,
+      "rss_before_mib": 260.2890625,
+      "rss_after_mib": 260.8515625,
+      "sampled_peak_rss_mib": 260.8515625,
+      "min_system_available_mib": 7224.31640625
+    }
+  ],
+  "checks": [
+    {
+      "command": "condition_FULL-EXP2",
+      "check": "Pre-flight memory: need 1.32 GiB + floor 1.5 GiB <= available 7.03 GiB",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP2",
+      "check": "Archived Balanced SGD parameters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP2",
+      "check": "FULL-EXP2: prediction count",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": [
+    {
+      "command": "condition_FULL-EXP2",
+      "name": "FULL-EXP2",
+      "split": "train",
+      "rows": 1253047,
+      "features": 230001,
+      "nnz": 69406662,
+      "sparsity": 0.9997591736115065,
+      "csr_mib": 534.3108062744141
+    },
+    {
+      "command": "condition_FULL-EXP2",
+      "name": "FULL-EXP2",
+      "split": "validation",
+      "rows": 140016,
+      "features": 230001,
+      "nnz": 7655353,
+      "sparsity": 0.9997622843191833,
+      "csr_mib": 58.9398307800293
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+﻿condition,transition,count
+FULL-EXP2,reference_C_to_E_now_correct_C,47
+FULL-EXP2,reference_C_to_E_now_S_or_I,90
+FULL-EXP2,new_C_to_E,114
+FULL-EXP2,reference_E_to_C_now_correct_E,572
+FULL-EXP2,new_E_to_C,370
+FULL-EXP2,wrong_to_correct,3942
+FULL-EXP2,correct_to_wrong,4696
+FULL-EXP5,reference_C_to_E_now_correct_C,101
+FULL-EXP5,reference_C_to_E_now_S_or_I,77
+FULL-EXP5,new_C_to_E,131
+FULL-EXP5,reference_E_to_C_now_correct_E,812
+FULL-EXP5,new_E_to_C,556
+FULL-EXP5,wrong_to_correct,4361
+FULL-EXP5,correct_to_wrong,4674

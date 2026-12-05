@@ -1,0 +1,122 @@
+﻿command,check,passed,detail
+blocks_brand,Train/validation assignments equal archived split hash,True,
+blocks_brand,"Full train rows = 1,253,047",True,
+blocks_brand,"Validation rows = 140,016",True,
+blocks_brand,No train/validation overlap in query_id,True,
+blocks_brand,No train/validation overlap in query_group,True,
+blocks_brand,No train/validation overlap in query_normalized,True,
+blocks_brand,brand: all term frequencies exact in float32 (max < 2^24),True,151290
+blocks_brand,"brand: first 64-bit key unique among 241,290 terms",True,
+blocks_brand,"brand: every required term recovered (241,290)",True,
+blocks_brand,brand: selected vocabulary terms are unique,True,
+blocks_brand,brand: transform kept vocabulary and IDF,True,
+blocks_bullet,Train/validation assignments equal archived split hash,True,
+blocks_bullet,"Full train rows = 1,253,047",True,
+blocks_bullet,"Validation rows = 140,016",True,
+blocks_bullet,No train/validation overlap in query_id,True,
+blocks_bullet,No train/validation overlap in query_group,True,
+blocks_bullet,No train/validation overlap in query_normalized,True,
+blocks_bullet,bullet: all term frequencies exact in float32 (max < 2^24),True,4649605
+blocks_bullet,"bullet: first 64-bit key unique among 4,753,620 terms",True,
+blocks_bullet,"bullet: every required term recovered (4,753,620)",True,
+blocks_bullet,bullet: selected vocabulary terms are unique,True,
+blocks_bullet,bullet: transform kept vocabulary and IDF,True,
+blocks_title,Train/validation assignments equal archived split hash,True,
+blocks_title,"Full train rows = 1,253,047",True,
+blocks_title,"Validation rows = 140,016",True,
+blocks_title,No train/validation overlap in query_id,True,
+blocks_title,No train/validation overlap in query_group,True,
+blocks_title,No train/validation overlap in query_normalized,True,
+blocks_title,title: all term frequencies exact in float32 (max < 2^24),True,650833
+blocks_title,"title: first 64-bit key unique among 1,786,261 terms",True,
+blocks_title,"title: every required term recovered (1,786,261)",True,
+blocks_title,title: selected vocabulary terms are unique,True,
+blocks_title,title: full-train vocabulary equals notebook 06 (sha256),False,new=e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5 nb06=d01859e99c159ea49d01b1fc8d28135804aa182813137839352ef1e0d49449f8
+blocks_title,title: transform kept vocabulary and IDF,True,
+condition_FULL-EXP1,Pre-flight memory: need 1.26 GiB + floor 1.5 GiB <= available 7.01 GiB,True,
+condition_FULL-EXP1,Archived Balanced SGD parameters,True,
+condition_FULL-EXP1,FULL-EXP1: prediction count,True,
+condition_FULL-EXP2,Pre-flight memory: need 1.32 GiB + floor 1.5 GiB <= available 7.03 GiB,True,
+condition_FULL-EXP2,Archived Balanced SGD parameters,True,
+condition_FULL-EXP2,FULL-EXP2: prediction count,True,
+condition_FULL-EXP5,Pre-flight memory: need 3.21 GiB + floor 1.5 GiB <= available 7.01 GiB,True,
+condition_FULL-EXP5,Archived Balanced SGD parameters,True,
+condition_FULL-EXP5,FULL-EXP5: prediction count,True,
+evaluate,Validation identity equals notebook 06 predictions,True,
+evaluate,FULL-EXP1 re-run (new flow) exists,True,
+evaluate,Saved predictions round-trip,True,
+evaluate,All 187 protected files unchanged,True,[]
+reference,FULL-EXP1 accuracy recomputed from saved predictions = 0.6552,True,0.6551608387612844
+reference,FULL-EXP1 macro_f1 recomputed from saved predictions = 0.3978,True,0.3978390895818796
+reference,FULL-EXP1 c_f1 recomputed from saved predictions = 0.2204,True,0.22035981673930047
+reference,FULL-EXP1 c_recall recomputed from saved predictions = 0.3209,True,0.32085909534656687
+reference,FULL-EXP1 c_to_e recomputed from saved predictions = 0.5281,True,0.5281483891962252
+reference,FULL-EXP1 e_to_c recomputed from saved predictions = 0.0335,True,0.03348557171871295
+reference,FULL-EXP1 accuracy equals full_config.json to 1e-12,True,
+reference,FULL-EXP1 macro_f1 equals full_config.json to 1e-12,True,
+reference,FULL-EXP1 c_f1 equals full_config.json to 1e-12,True,
+reference,notebook 06 config vocabulary hash is the archived constant,True,
+reference,"Title vocabulary (full train, new flow) equals notebook 06",False,new=e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5
+reference,Validation row order equals notebook 06 saved predictions,True,
+reference,"Title block width = 200,000 ([Q, T, Q*T, |Q-T|])",True,
+reference,"Train rows = 1,253,047 in parquet order (no re-sorting; same filter as notebook 06)",True,
+reference,Notebook 06 SGD parameters equal archived Balanced parameters,True,
+reference,Full-train balanced weights equal notebook 06,True,
+reference,"Title train CSR nnz equals notebook 06 (61,294,276)",True,new=61294276
+reference,FULL-EXP1 was re-produced with the new flow,True,
+reference,FULL-EXP1 re-run predictions equal notebook 06 (0 differences),True,
+regress,Train/validation assignments equal archived split hash,True,
+regress,"Full train rows = 1,253,047",True,
+regress,"Validation rows = 140,016",True,
+regress,No train/validation overlap in query_id,True,
+regress,No train/validation overlap in query_group,True,
+regress,No train/validation overlap in query_normalized,True,
+regress,Pilot train membership equals archived sample,True,
+regress,Pilot train row/label order equals archived hashes,True,
+regress,Validation order equals archived predictions,True,
+regress,title: scikit-learn pilot vocabulary/IDF equal archived stage 08,True,
+regress,title: all term frequencies exact in float32 (max < 2^24),True,49055
+regress,"title: first 64-bit key unique among 224,805 terms",True,
+regress,"title: every required term recovered (224,805)",True,
+regress,title: selected vocabulary terms are unique,True,
+regress,title: exact disk fit equals scikit-learn fit (vocabulary and IDF bytes),True,
+regress,title train: chunked disk CSR equals direct transform (sha256),True,8e1c49a934cb757b154028a0979d756ef10a7ab7c31a50ce157d859319b40f6f
+regress,title train: CSR equals archived Balanced/A matrix hash,True,
+regress,title validation: chunked disk CSR equals direct transform (sha256),True,077b9736e699bc723dff89499f3d23f30a2f0c6d83a1dc44687bd962b5eca3a6
+regress,title validation: CSR equals archived Balanced/A matrix hash,True,
+regress,brand: scikit-learn pilot vocabulary/IDF equal archived stage 08,True,
+regress,brand: all term frequencies exact in float32 (max < 2^24),True,11638
+regress,"brand: first 64-bit key unique among 32,735 terms",True,
+regress,"brand: every required term recovered (32,735)",True,
+regress,brand: selected vocabulary terms are unique,True,
+regress,brand: exact disk fit equals scikit-learn fit (vocabulary and IDF bytes),True,
+regress,brand train: chunked disk CSR equals direct transform (sha256),True,c2095e424d13a947c30afd5cf5c3fa97679fd1e758b8159fd30653abe15015c9
+regress,brand validation: chunked disk CSR equals direct transform (sha256),True,fd3b4edc8793bb889ae49d5f8f8547f279aa9a54b00d38f6ee7332b46fce38f4
+regress,bullet: scikit-learn pilot vocabulary/IDF equal archived stage 08,True,
+regress,bullet: all term frequencies exact in float32 (max < 2^24),True,345296
+regress,"bullet: first 64-bit key unique among 832,071 terms",True,
+regress,"bullet: every required term recovered (832,071)",True,
+regress,bullet: selected vocabulary terms are unique,True,
+regress,bullet: exact disk fit equals scikit-learn fit (vocabulary and IDF bytes),True,
+regress,bullet train: chunked disk CSR equals direct transform (sha256),True,27e09360aa8a86e93f70bbabb3b3c89bf0ccff91cddfe64f970ab9f9f381cd96
+regress,bullet validation: chunked disk CSR equals direct transform (sha256),True,9ccecdb36cacc51de116611572b3f25684118ea6f321e023f0623ef859c107d4
+regress,FULL-EXP1 train: disk assembly equals esci_features.assemble (sha256),True,
+regress,FULL-EXP1 validation: disk assembly equals esci_features.assemble (sha256),True,
+regress,PILOT-EXP1: predictions equal archived stage 08 (0 differences),True,
+regress,FULL-EXP2 train: disk assembly equals esci_features.assemble (sha256),True,
+regress,FULL-EXP2 validation: disk assembly equals esci_features.assemble (sha256),True,
+regress,PILOT-EXP2: predictions equal archived stage 08 (0 differences),True,
+regress,FULL-EXP5 train: disk assembly equals esci_features.assemble (sha256),True,
+regress,FULL-EXP5 validation: disk assembly equals esci_features.assemble (sha256),True,
+regress,PILOT-EXP5: predictions equal archived stage 08 (0 differences),True,
+subset_check_bullet,Train/validation assignments equal archived split hash,True,
+subset_check_bullet,"Full train rows = 1,253,047",True,
+subset_check_bullet,"Validation rows = 140,016",True,
+subset_check_bullet,No train/validation overlap in query_id,True,
+subset_check_bullet,No train/validation overlap in query_group,True,
+subset_check_bullet,No train/validation overlap in query_normalized,True,
+subset_check_bullet,bullet: all term frequencies exact in float32 (max < 2^24),True,953140
+subset_check_bullet,"bullet: first 64-bit key unique among 1,693,628 terms",True,
+subset_check_bullet,"bullet: every required term recovered (1,693,628)",True,
+subset_check_bullet,bullet: selected vocabulary terms are unique,True,
+subset_check_bullet,"bullet 20% full-train prefix (250,609 rows): exact fit equals scikit-learn",True,

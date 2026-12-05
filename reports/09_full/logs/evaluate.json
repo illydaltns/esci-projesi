@@ -1,0 +1,58 @@
+{
+  "extra": {
+    "command": "evaluate",
+    "python": "3.13.7",
+    "status": "ok",
+    "os_peak_working_set_mib": 552.82421875,
+    "sampled_peak_rss_mib": 552.82421875,
+    "min_system_available_mib": 7144.4296875,
+    "seconds_total": 8.313295700000026
+  },
+  "timings": [
+    {
+      "command": "evaluate",
+      "stage": "bootstrap",
+      "seconds": 1.8437119000000166,
+      "rss_before_mib": 241.78125,
+      "rss_after_mib": 257.19921875,
+      "sampled_peak_rss_mib": 552.82421875,
+      "min_system_available_mib": 7144.4296875
+    },
+    {
+      "command": "evaluate",
+      "stage": "protected_hashes",
+      "seconds": 2.6982170999999653,
+      "rss_before_mib": 268.86328125,
+      "rss_after_mib": 268.890625,
+      "sampled_peak_rss_mib": 268.890625,
+      "min_system_available_mib": 7430.05078125
+    }
+  ],
+  "checks": [
+    {
+      "command": "evaluate",
+      "check": "Validation identity equals notebook 06 predictions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "evaluate",
+      "check": "FULL-EXP1 re-run (new flow) exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "evaluate",
+      "check": "Saved predictions round-trip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "evaluate",
+      "check": "All 187 protected files unchanged",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "matrices": []
+}
