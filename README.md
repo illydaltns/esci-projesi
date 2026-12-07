@@ -106,7 +106,20 @@ Yeniden üretmek için `data/processed/` hazır olmalı ve sistemde en az ~6 GB 
 - Bu bilgisayarda toplam süre yaklaşık 25 dakikadır. En uzun adımlar bullet blokları (~13 dk) ve FULL-EXP5 eğitimidir (~4 dk). Adım süreleri `reports/09_full/timings.csv` dosyasındadır.
 - Betik süreç belleğini izler. Kullanılabilir RAM 1,5 GB'ın altına düşerse kendini durdurur.
 - `regress` ve `subset-check` komutları, kendi TF-IDF fit uygulamasının sklearn ile aynı sözlüğü ve IDF'yi ürettiğini doğrulayan isteğe bağlı kontrollerdir.
-- Başlık, marka ve bullet alanları Python 3.12 ile 3.13 arasında aynı sonucu verir. Açıklama alanı içeren koşullar (EXP3, EXP4, EXP7, EXP8) için Python 3.12.1 kullanılmalıdır.
+- Betik yalnızca FULL-EXP1, FULL-EXP2 ve FULL-EXP5'i destekler. `blocks --field` yalnızca `title`, `brand` ve `bullet` alır. FULL-EXP6 için `CONDITIONS` sözlüğüne koşul eklenmelidir. Açıklama alanı içeren koşullar için ayrıca açıklama bloklarının desteklenmesi gerekir.
+- `init`, `data/processed/` dahil korunan dosyaların SHA-256 özetlerini kaydeder. `evaluate` bu özetlerin değişmediğini kontrol eder. Veri kopyası değiştirildiyse akışı `init` ile baştan başlatın.
+
+#### Girdi ve çıktı klasörleri
+
+- `scripts/run_feature_pilot.py` (Aşama 08) ve `scripts/run_full_experiments.py` (Aşama 09) girdiyi her zaman `data/processed/us_matches_split.parquet` ve `data/processed/us_products_prepared.parquet` dosyalarından okur. İki betikte de girdi klasörünü değiştiren bir seçenek yoktur.
+- Pilot betiğindeki `--output-dir` yalnızca sonuçların yazılacağı klasörü belirler. Varsayılanı `reports/08_pilot`'tur. Klasör henüz var olmamalıdır, betik var olan bir klasöre yazmaz. Arşivi korumak için yeni bir klasör verin:
+
+  ```powershell
+  ./.venv/Scripts/python.exe -B scripts/run_feature_pilot.py --output-dir <yeni-klasor>
+  ```
+
+- `prepare_data.py --output-dir` ile ayrı bir klasörde hazırlanan veri, iki betik tarafından da kendiliğinden okunmaz. Bu verinin kullanılması için iki Parquet dosyası ve `preparation_config.json` `data/processed/` altına konmalıdır. Mevcut kopyayı önce başka bir klasöre yedekleyin.
+- `data/` Git dışındadır. Her bilgisayardaki `data/processed/` kopyası yerelde hazırlanır. Kopyanın kaynağını `data/processed/preparation_config.json` içindeki `versions.python` ve `output_sha256` alanlarından kontrol edin. Arşiv ortamındaki ürün dosyasının özeti `reports/08_pilot/protected_sha256.csv` dosyasında kayıtlıdır.
 
 ## Metodolojik sınırlar
 

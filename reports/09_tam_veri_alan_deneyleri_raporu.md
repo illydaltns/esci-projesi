@@ -77,6 +77,8 @@ Bellek optimizasyonunun değerleri değiştirmediği üç ölçekte doğrulanmı
 
 Satır sırası, örnek kimlikleri, etiket sırası, train-only fit ve eksik satırların sıfır olması her blokta denetlenmiştir. SGD parametreleri arşivlenmiş Balanced ayarlarına eşittir.
 
+**d) Kullanılan alanlar.** FULL-EXP1 yalnızca sorgu ve başlığı, FULL-EXP2 ek olarak markayı, FULL-EXP5 ek olarak madde madde ürün özelliklerini (`product_bullet_point_clean`) kullanır. Bu, protokoldeki EXP 1, 2 ve 5 tanımıyla ve betikteki `CONDITIONS` sözlüğüyle uyumludur. `load_field` her blok için ürün dosyasından yalnızca ilgili sütunu okur. Açıklama sütunu bu aşamada hiç okunmamıştır. Pilot ölçekte başlık, marka ve bullet sözlükleri ile PILOT-EXP1/EXP2/EXP5 tahminleri arşivle aynıdır. Tam ölçekte FULL-EXP1 tahminleri notebook 06 ile aynıdır (Bölüm 4). Bu nedenle üç deney, aşağıda Bölüm 14'te anlatılan açıklama farkından etkilenmez.
+
 ## 4. Tam veri referansının doğrulanması
 
 [logs/reference.json](09_full/logs/reference.json) dosyasında 18/19 kontrol geçmiştir.
@@ -319,9 +321,9 @@ Resmî test okunmamıştır.
   - `logs/`: komut başına JSON günlük, bellek izi CSV'si ve çalıştırma günlükleri.
 - `data/cache_09/` (2,9 GB): disk CSR blokları ve tahmin dizileri. `data/` klasörü `.gitignore` kapsamında olduğu için Git'e girmez.
 
-**Değiştirilen:** yok. Mevcut veri, split, notebook, rapor, Aşama 08 çıktıları ve script'ler değişmedi. Commit veya push yapılmadı.
+**Değiştirilen:** yok. Mevcut veri, split, notebook, rapor, Aşama 08 çıktıları ve script'ler değişmedi. Çalıştırmalar sırasında commit yapılmadı. Çıktılar sonradan `398ede4` commit'iyle depoya eklendi.
 
-**Not:** `data/processed/` dosyaları bu makinede `scripts/prepare_data.py` ile ham veriden üretildi, çünkü klonda bulunmuyordu. Bu aşamada değiştirilmediler.
+**Not:** `data/processed/` dosyaları bu makinede `scripts/prepare_data.py` ile ham veriden üretildi, çünkü klonda bulunmuyordu. Bu aşamada değiştirilmediler. Bu kopya Python 3.13.7 ile hazırlandı (`preparation_config.json`, `reference_values_verified: false`). Ham dosya özetleri ve `us_matches_split.parquet` özeti (`3cd36d2c…`) Aşama 08 arşiviyle aynıdır. `us_products_prepared.parquet` özeti ise farklıdır: yerelde `980378bb…`, arşivde `024b9c89…` ([08_pilot/protected_sha256.csv](08_pilot/protected_sha256.csv)). Dosya özeti hangi sütunların farklı olduğunu göstermez.
 
 ## 14. Kalan deneylerin uygulanabilirliği
 
@@ -337,11 +339,13 @@ Pilot oranları ile tam ölçekte başlıkta gerçekleşen ×12,4 nnz ölçeği 
 
 Değerlendirme:
 
-- **EXP6 hemen çalıştırılabilir.** Gerekli bloklar diskte hazır; tahmini süresi ~4 dk.
+- **EXP6 açıklama kullanmaz.** Gerekli bloklar bu makinede diskte hazırdır, tahmini eğitim süresi ~4 dk. Betik desteği için aşağıdaki maddeye bakın.
 - **Açıklama blokları** için disk tabanlı fit gerekir. Bullet ile benzer bellek beklenir (bullet'ta 4,78 GiB tepe; açıklama metni toplamda daha kısa ama daha çeşitli bir dile sahip).
 - **EXP7 ve EXP8** ~7 GiB kullanılabilir bellekle çalışabilir, ancak başka uygulamalar kapalı olmalıdır. Ön kontrol yetersiz bellekte eğitimi başlatmaz.
-- **Açıklama alanı için ortam engeli var.** Bu makinede (Python 3.13.7) üretilen temiz açıklama metinleri arşiv ortamından farklıdır. Pilot açıklama sözlüğü arşivle eşleşmedi ve PILOT-EXP3'te 388, PILOT-EXP8'de 705 tahmin farkı ölçüldü. `scripts/prepare_data.py` içindeki `html.parser` davranışının Python sürümleri arasında değişmesi en olası nedendir, ancak doğrulanmadı.
-- Bu nedenle açıklama içeren koşullar (EXP3, EXP4, EXP7, EXP8) çalıştırılmadan önce ekip Python 3.12.1 ortamında birleşmeli ve hazırlanmış veri o ortamda yeniden üretilip doğrulanmalıdır.
+- **Açıklama alanında pilot tahmin farkı var.** Aşama 08 pilotu, bu makinedeki Python 3.13.7 ile hazırlanmış veri kopyasıyla `run_feature_pilot.py --output-dir` kullanılarak depo dışındaki ayrı bir klasöre yeniden çalıştırıldı. Tahminler, arşivlenmiş [08_pilot/validation_predictions.csv](08_pilot/validation_predictions.csv) ile example_id üzerinden karşılaştırıldı. 140.016 satırın hepsi iki dosyada da vardı, eksik veya fazla kayıt yoktu. PILOT-EXP1, EXP2 ve EXP5'te fark 0'dı. **PILOT-EXP3'te 388, PILOT-EXP8'de 705 pilot tahmini** farklıydı. Bu iki koşul açıklama alanını kullanan pilot koşullardır. Başlık, marka ve bullet sözlükleri arşivle aynıydı, açıklama sözlüğü farklıydı. Bu yeniden çalıştırmanın çıktıları depoda değil, yalnızca bu makinede bulunur.
+- **Neden kanıtlanmadı.** Farkın, yerel ürün dosyasındaki temiz açıklama metninden geldiği düşünülüyor. Python sürümü ve `prepare_data.py` içindeki HTML temizliği (`html.parser`) olası nedenlerdir. Ancak iki ürün dosyası sütun ve değer düzeyinde karşılaştırılmadığı için kesin neden olarak sunulamaz.
+- **Ekip arkadaşının bildirdiği doğrulama (09 sonrası).** Ekip arkadaşı veriyi Python 3.12.1 ile ayrı bir klasörde yeniden hazırladı. İki Parquet tablosunun satır sırası, sütunları, veri tipleri ve değerlerinin Aşama 08 arşiviyle eşleştiğini bildirdi. Bu doğrulamanın kaydı bu depoda yoktur. Kontrol yalnızca veri eşitliğini kapsar. PILOT-EXP3 ve PILOT-EXP8 için tahmin eşitliği henüz doğrulanmamıştır.
+- **EXP6 için betik desteği gerekir.** Gerekli başlık, marka ve bullet blokları bu makinedeki `data/cache_09/` altında hazırdır. Ancak `run_full_experiments.py` henüz FULL-EXP6 koşulunu içermez, `CONDITIONS` sözlüğüne eklenmesi gerekir. Blokları başka bir bilgisayarda kullanmak için README'deki `blocks` komutlarıyla yeniden üretmek gerekir.
 - Başlık, marka ve bullet alanları bu farktan etkilenmedi: pilot sözlükleri arşivle aynıydı ve tahmin farkı 0'dı.
 
 ## 15. Sınırlılıklar ve önerilen sonraki adım
@@ -350,16 +354,22 @@ Değerlendirme:
 
 - **Tek eğitim seed'i (42).** Bootstrap aralıkları yalnızca validation örneklem belirsizliğini yansıtır; optimizasyon belirsizliğini kapsamaz.
 - **Bileşenler ayrıştırılamaz.** Ek alan blokları metin, sorgu–alan örtüşmesi, fark ve doluluk sinyalini birlikte ekler; bunların ayrı ayrı katkısı bu tasarımla ölçülemez.
-- **Ortam farkı.** Sonuçlar Python 3.13.7 ortamında üretilmiştir. Başlık, marka ve bullet temsillerinin arşivle eşdeğerliği gösterilmiştir. Başlık sözlüğü özetindeki fark fonksiyonel olarak etkisizdir (tahmin farkı 0) ancak özet düzeyinde açıklanamamıştır. Açıklama alanının ortam bağımlılığı çözülmemiştir.
+- **Ortam farkı.** Sonuçlar Python 3.13.7 ortamında üretilmiştir. Başlık, marka ve bullet temsillerinin arşivle eşdeğerliği gösterilmiştir. Başlık sözlüğü özetindeki fark fonksiyonel olarak etkisizdir (tahmin farkı 0) ancak özet düzeyinde açıklanamamıştır. Açıklama alanındaki pilot tahmin farkının nedeni kanıtlanmamıştır (Bölüm 14).
 - **Doğrudan karşılaştırılamayan ölçekler.** Pilot ile tam veri arasındaki katkılar farklı ölçeklerdedir; pilot sözlükleri, IDF'ler ve sınıf ağırlıkları kendi eğitim kümesinden öğrenilmiştir.
 - **Bellek ölçümünün kapsamı.** Örnekleme 0,5 sn aralıklıdır. Daha kısa ani artışlar yalnızca işletim sisteminin tepe çalışma kümesi değerinde görünür. Bellek eşlemeli dosyalar kullanılmamıştır.
 - **Hata analizinin kapsamı.** Analiz sayım ve oran düzeyindedir. Örnek düzeyinde nitel inceleme yapılmamıştır.
 
 **Önerilen sonraki adım:**
 
-1. Ekibin Python 3.12.1'de birleşmesi. Ardından `prepare_data.py` çıktısının `--reference-dir` ile arşivlenmiş işlenmiş verilerle karşılaştırılması ve PILOT-EXP3/EXP8'in 0 farkla yeniden üretilmesi.
-2. Aynı çalıştırıcıyla açıklama bloklarının üretilmesi ve kalan koşulların (EXP3, EXP4, EXP6, EXP7, EXP8) tamamlanması. EXP6 hemen yapılabilir.
-3. Tam 2³ matrisi üzerinde, aynı sorgu grubu bootstrap'iyle ana etkilerin ve etkileşimlerin raporlanması.
-4. Ana sonuçlar için en az iki ek SGD seed'iyle seed duyarlılığının ölçülmesi.
+**Aşama 10'a geçiş:**
+
+- FULL-EXP3, EXP4, EXP7 ve EXP8'den önce, doğrulanmış veri `data/processed/` altına konup PILOT-EXP3 ve PILOT-EXP8 yeniden çalıştırılacak. Tahminler Aşama 08 arşiviyle example_id üzerinden karşılaştırılacak. İki deneyde de eksik veya fazla kayıt olmaması ve tahmin farkının sıfır olması bekleniyor.
+- FULL-EXP6 açıklama kullanmadığı için bu kontrolden bağımsız ilerleyebilir. Bunun için betiğe EXP6 desteği eklenmeli ve başlık, marka ve bullet blokları erişilebilir olmalı. Bloklar bu makinede hazırdır, başka bir makinede `blocks` komutlarıyla yeniden üretilir.
+
+**Sonraki adımlar:**
+
+1. Açıklama bloklarının çalıştırıcıya eklenmesi ve kalan koşulların (EXP3, EXP4, EXP6, EXP7, EXP8) tamamlanması.
+2. Tam 2³ matrisi üzerinde, aynı sorgu grubu bootstrap'iyle ana etkilerin ve etkileşimlerin raporlanması.
+3. Ana sonuçlar için en az iki ek SGD seed'iyle seed duyarlılığının ölçülmesi.
 
 Resmî test değerlendirmesi, model seçimi tamamlanana kadar yapılmamalıdır.
