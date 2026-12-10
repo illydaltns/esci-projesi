@@ -1,0 +1,31 @@
+command,check,passed,detail
+condition_FULL-EXP6,Train CSR metadata matches verified blocks,True,
+condition_FULL-EXP6,Free disk for assembled training CSR,True,
+condition_FULL-EXP6,Pre-flight memory: need 0.50 GiB + floor 0.25 GiB <= available 2.97 GiB,True,
+condition_FULL-EXP6,Train ID and label order remain verified,True,
+condition_FULL-EXP6,Archived Balanced SGD parameters,True,
+condition_FULL-EXP6,Validation CSR metadata and IDs match verified blocks,True,
+condition_FULL-EXP6,FULL-EXP6: prediction count,True,
+condition_FULL-EXP6,Validation IDs and labels equal stage 09 in order,True,
+FULL-EXP6,"140016 unique aligned predictions, labels, groups; metrics and confusion",True,
+ComplementNB,All train rows passed through partial_fit,True,
+ComplementNB,Model classes and input dimensionality,True,
+ComplementNB,"Predictions round-trip with correct schema, classes and identity",True,
+ComplementNB,Confusion total and actual C support match,True,
+ComplementNB,"140016 unique aligned predictions, labels, groups; metrics and confusion",True,
+HistGradientBoosting,Histogram train shape,True,
+HistGradientBoosting,Model classes and input dimensionality,True,
+HistGradientBoosting,"Predictions round-trip with correct schema, classes and identity",True,
+HistGradientBoosting,Confusion total and actual C support match,True,
+HistGradientBoosting,"140016 unique aligned predictions, labels, groups; metrics and confusion",True,
+LinearSVC,"Colab completion, artifact SHA-256 and input provenance",True,linearsvc_cpu_01/completed.json
+LinearSVC_fit,Free disk for mapped CSR,True,
+LinearSVC,Full fitted model checksum,True,
+LinearSVC,Fit and predict used the same provenance,True,
+LinearSVC,Model classes and feature count,True,
+LinearSVC,"Predictions round-trip with reference identity, labels and groups",True,
+LinearSVC,Validation and C support,True,
+LinearSVC,"140016 unique aligned predictions, labels, groups; metrics and confusion",True,
+summarize,Protected previous outputs unchanged,True,88 files
+summarize,Colab complement counts and query-group bootstrap match,True,"complement_counts.csv, bootstrap_ci.csv"
+summarize,"Previous predictions, metrics and bootstrap rows match",True,"FULL-EXP6, ComplementNB, HistGradientBoosting"

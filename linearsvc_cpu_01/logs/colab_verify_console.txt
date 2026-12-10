@@ -1,0 +1,4 @@
+Linux RAM effective: 12.67 GiB total, 11.20 GiB available
+train (1253047, 320002) 331586672 stored entries
+validation (140016, 320002) 36891797 stored entries
+[colab_monitor_check:linux_probe] 1.1s peak RSS 0.38 GiB

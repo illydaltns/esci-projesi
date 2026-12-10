@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "accuracy": 0.652932521997486,
+    "macro_f1": 0.4090504781153947,
+    "weighted_f1": 0.6403815240660857,
+    "c_precision": 0.1915481832543444,
+    "c_recall": 0.31565245688252525,
+    "c_f1": 0.23841710704190733,
+    "e_recall": 0.8233038135200058,
+    "e_f1": 0.7936435371986246,
+    "c_to_e_count": 1577,
+    "c_to_e": 0.5131793036121054,
+    "e_to_c_count": 2708,
+    "e_to_c": 0.02791838922853284
+  },
+  "different_predictions_vs_stage09": 37,
+  "validation_rows": 140016,
+  "source": "reports/10_full/validation_predictions_FULL-EXP5.csv"
+}

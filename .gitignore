@@ -1,4 +1,6 @@
 .venv/
+.python-3121/
+ESCI_stage11_input/
 data/
 __pycache__/
 .ipynb_checkpoints/

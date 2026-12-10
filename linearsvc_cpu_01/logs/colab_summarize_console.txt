@@ -1,0 +1,11 @@
+Linux RAM effective: 12.67 GiB total, 11.22 GiB available
+               model  accuracy  macro_f1  c_precision  c_recall     c_f1   c_to_e  e_recall  fit_seconds  predict_seconds
+           FULL-EXP6  0.645633  0.409916     0.180219  0.326717 0.232300 0.484543  0.805654   129.759656         1.084743
+        ComplementNB  0.357902  0.279590     0.057748  0.698666 0.106678 0.114546  0.363609    14.643354         1.184669
+HistGradientBoosting  0.423823  0.312913     0.040749  0.375854 0.073527 0.249268  0.447828    27.164067         0.804234
+           LinearSVC  0.602981  0.376299     0.145537  0.199479 0.168291 0.497234  0.734806 10249.716250         0.757178
+               model  actual_c  correct_c  c_to_e  predicted_c
+           FULL-EXP6      3073       1004    1489         5571
+        ComplementNB      3073       2147     352        37179
+HistGradientBoosting      3073       1155     766        28344
+           LinearSVC      3073        613    1528         4212

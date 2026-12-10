@@ -1,0 +1,136 @@
+{
+  "extra": {
+    "command": "condition_FULL-EXP8",
+    "python": "3.12.1",
+    "verified_blocks_sha256": "74876dea629eac461841b5240bd6fe2ff5789ad4e0b055fbfb3e7b3ea9507665",
+    "preflight_need_gib": 0.5,
+    "preflight_available_gib": 3.689922332763672,
+    "train_data_indices_bytes": 4007744888,
+    "disk_free_bytes": 92437352448,
+    "working_set_trims": 15,
+    "n_iter": 17,
+    "warnings": 0,
+    "model_sha256": "713542dda34c9388996c588232ebdf86bdbc9d0111e7c4a3c46b7cd6a823a997",
+    "validation_metrics": {
+      "accuracy": 0.6546537538567021,
+      "macro_f1": 0.4097367777448147,
+      "weighted_f1": 0.6417716790942052,
+      "c_precision": 0.18373891718543672,
+      "c_recall": 0.3169541164985356,
+      "c_f1": 0.23262479101982325,
+      "e_recall": 0.8255616153076899,
+      "e_f1": 0.7949549048708696,
+      "c_to_e_count": 1568,
+      "c_to_e": 0.510250569476082,
+      "e_to_c_count": 2834,
+      "e_to_c": 0.029217398476241534
+    },
+    "predictions_sha256": "9cfa8fa844ddcf3dad9f40c5f82f8b2457cf70f0540335cfb636985715e81c1d",
+    "status": "ok",
+    "os_peak_working_set_mib": 3858.05078125,
+    "sampled_peak_rss_mib": 3857.97265625,
+    "min_system_available_mib": 332.30859375,
+    "seconds_total": 543.3615533999982
+  },
+  "timings": [
+    {
+      "command": "condition_FULL-EXP8",
+      "stage": "assemble_train",
+      "seconds": 16.715384299997822,
+      "rss_before_mib": 223.64453125,
+      "rss_after_mib": 229.125,
+      "sampled_peak_rss_mib": 322.8671875,
+      "min_system_available_mib": 3344.94140625
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "stage": "sgd_fit",
+      "seconds": 521.4468228000042,
+      "rss_before_mib": 229.125,
+      "rss_after_mib": 3832.97265625,
+      "sampled_peak_rss_mib": 3857.97265625,
+      "min_system_available_mib": 332.30859375
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "stage": "predict",
+      "seconds": 2.204570400004741,
+      "rss_before_mib": 97.8203125,
+      "rss_after_mib": 106.62890625,
+      "sampled_peak_rss_mib": 176.796875,
+      "min_system_available_mib": 3887.57421875
+    }
+  ],
+  "checks": [
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Train CSR metadata matches verified blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Free disk for assembled training CSR",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Pre-flight memory: need 0.50 GiB + floor 0.25 GiB <= available 3.69 GiB",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Train ID and label order remain verified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Archived Balanced SGD parameters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Validation CSR metadata and IDs match verified blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "FULL-EXP8: prediction count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "check": "Validation IDs and labels equal stage 09 in order",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": [
+    {
+      "command": "condition_FULL-EXP8",
+      "name": "FULL-EXP8",
+      "split": "train",
+      "rows": 1253047,
+      "features": 470003,
+      "nnz": 500968111,
+      "sparsity": 0.9991493672668582,
+      "csr_mib": 3826.86336517334
+    },
+    {
+      "command": "condition_FULL-EXP8",
+      "name": "FULL-EXP8",
+      "split": "validation",
+      "rows": 140016,
+      "features": 470003,
+      "nnz": 55770207,
+      "sparsity": 0.9991525307286732,
+      "csr_mib": 426.0270347595215
+    }
+  ]
+}

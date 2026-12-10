@@ -1,0 +1,72 @@
+{
+  "extra": {
+    "command": "condition_FULL-EXP7",
+    "python": "3.12.1",
+    "verified_blocks_sha256": "74876dea629eac461841b5240bd6fe2ff5789ad4e0b055fbfb3e7b3ea9507665",
+    "preflight_need_gib": 0.5,
+    "preflight_available_gib": 2.9906044006347656,
+    "train_data_indices_bytes": 3942845800,
+    "disk_free_bytes": 96390901760,
+    "status": "aborted_low_memory",
+    "abort_detail": "available=0.16 GiB rss=3.70 GiB stage=sgd_fit",
+    "os_peak_working_set_mib": 3784.67578125,
+    "sampled_peak_rss_mib": 3784.57421875,
+    "min_system_available_mib": 159.08984375,
+    "seconds_total": 192.22849130000395
+  },
+  "timings": [
+    {
+      "command": "condition_FULL-EXP7",
+      "stage": "assemble_train",
+      "seconds": 17.82714809999743,
+      "rss_before_mib": 209.83203125,
+      "rss_after_mib": 214.9609375,
+      "sampled_peak_rss_mib": 296.42578125,
+      "min_system_available_mib": 2543.21875
+    }
+  ],
+  "checks": [
+    {
+      "command": "condition_FULL-EXP7",
+      "check": "Train CSR metadata matches verified blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP7",
+      "check": "Free disk for assembled training CSR",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP7",
+      "check": "Pre-flight memory: need 0.50 GiB + floor 0.25 GiB <= available 2.99 GiB",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP7",
+      "check": "Train ID and label order remain verified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "condition_FULL-EXP7",
+      "check": "Archived Balanced SGD parameters",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": [
+    {
+      "command": "condition_FULL-EXP7",
+      "name": "FULL-EXP7",
+      "split": "train",
+      "rows": 1253047,
+      "features": 440002,
+      "nnz": 492855725,
+      "sparsity": 0.9991060817700648,
+      "csr_mib": 3764.970771789551
+    }
+  ]
+}

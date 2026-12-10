@@ -1,0 +1,22 @@
+{
+  "ram_total_gib": 7.731719970703125,
+  "ram_available_gib_at_start": 1.5457801818847656,
+  "cpu_physical_cores": 6,
+  "cpu_logical_cores": 12,
+  "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "disk_free_gib": 98.19604873657227,
+  "disk_total_gib": 244.13964462280273,
+  "swap_total_gib": 10.740837097167969,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "safety_floor_available_gib": 0.25,
+  "versions": {
+    "python": "3.12.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.0",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  }
+}

@@ -1,0 +1,7 @@
+﻿# LinearSVC eğitim öncesi planı · 2026-12-09
+
+FULL-EXP6 ile aynı eğitim ve doğrulama satırları, etiketler ve seyrek sorgu, başlık, marka ve bullet blokları kullanılacak. Blok özetleri ve kimlikler aşama 10 kayıtları ile doğrulanacak. Resmî test ve ayar taraması kapsam dışında.
+
+scikit-learn 1.9.1 için C=1.0, L2, squared_hinge, balanced, tol=1e-4, random_state=42, dual=False, max_iter=1000, varsayılan sentetik kesişim ve one-vs-rest kullanılır. 1.253.047 satır 320.002 sütundan fazla olduğu için primal çözücü seçildi. Dual çözücüdeki satır başına değişkenler ve rastgele erişim yerine primal Newton çözücüsünün ardışık seyrek taramaları kullanılır. 1.000 iterasyon önceden belirlenen üst sınırdır. Gerçekleşen en yüksek iterasyon ve yakınsama uyarısı kaydedilir.
+
+Orijinal CSR 331.586.672 saklanan değer, float32 veri ve int32 indeks ile yaklaşık 2,48 GiB. Public fit float64 veri ister. Aynı değerler parça parça float64 CSR dosyalarına yazılır ve 3,71 GiB salt okunur eşlemeyle açılır. Böylece RAM'de ikinci bir tam CSR oluşmaz. LIBLINEAR ayrıca kesişim ve satır sonu dahil yaklaşık 4,98 GiB yerel düğüm ayırır. Buna satır işaretçileri, etiketler, ağırlıklar ve çözücü çalışma dizileri eklenir. 7,73 GiB fiziksel RAM'in yalnız bir bölümü boş olduğundan sayfalama beklenir. Eşleme yeniden yüklenebilir, yerel düğümler Windows commit alanı gerektirir. Ön ölçüm ve tam eğitim telemetrisi dosyaya yazılır. Doğrulama ayrı süreçte, yalnız tahmin sırasında küçük parçalarla okunur. Model tahminden önce kaydedilir.

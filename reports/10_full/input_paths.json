@@ -1,0 +1,14 @@
+[
+  {
+    "pilot_reader": "pandas.read_parquet",
+    "path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_matches_split.parquet",
+    "sha256": "3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b",
+    "stage10_reader": "pandas.read_parquet"
+  },
+  {
+    "pilot_reader": "pyarrow.dataset.dataset",
+    "path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_products_prepared.parquet",
+    "sha256": "024b9c8938317156cdd385c369f5f573c3713bf8b4d49a246e25da26f5a2c1cb",
+    "stage10_reader": "pyarrow.parquet.ParquetFile.iter_batches"
+  }
+]

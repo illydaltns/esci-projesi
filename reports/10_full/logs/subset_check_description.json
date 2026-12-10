@@ -1,0 +1,225 @@
+{
+  "extra": {
+    "command": "subset_check_description",
+    "python": "3.12.1",
+    "matches_read": "D:\\Projeler\\esci-projesi\\data\\processed\\us_matches_split.parquet",
+    "row_order_sha256": {
+      "train": "263fbda9bb1e21d235cdf3f78b7603acef64ac66648d30952d09269abd278ead",
+      "validation": "05dae777b671946af4f748ac92dfa46729f0c86efd41b3addd9de1eda1907c97"
+    },
+    "label_order_sha256": {
+      "train": "4fbe6bd092522a8fe9994713ee53a5e1ec16f414e5eb808963e9b251ed71ef8b",
+      "validation": "c813395926e95ce0699fab17a8631dde38ebb297bbeb7c4ede7cdbe88a27faa1"
+    },
+    "products_read_path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_products_prepared.parquet",
+    "rows": 6265,
+    "fraction": 0.005,
+    "exact_fit": {
+      "field": "description",
+      "unique_documents": 3239,
+      "n_samples": 12530,
+      "records_written": 188888,
+      "unique_terms": 188888,
+      "terms_with_min_df": 62196,
+      "max_term_frequency": 14777,
+      "cutoff_term_frequency": 2,
+      "terms_above_cutoff": 39257,
+      "terms_at_cutoff": 22939,
+      "tie_straddles_cutoff": true,
+      "vocabulary_size": 50000
+    },
+    "status": "ok",
+    "os_peak_working_set_mib": 827.16796875,
+    "sampled_peak_rss_mib": 790.16796875,
+    "min_system_available_mib": 2539.44921875,
+    "seconds_total": 15.64150150000205
+  },
+  "timings": [
+    {
+      "command": "subset_check_description",
+      "stage": "read_rows",
+      "seconds": 4.454401099996176,
+      "rss_before_mib": 160.15234375,
+      "rss_after_mib": 733.15234375,
+      "sampled_peak_rss_mib": 736.0234375,
+      "min_system_available_mib": 2851.953125
+    },
+    {
+      "command": "subset_check_description",
+      "stage": "read_field",
+      "seconds": 1.2982935000036377,
+      "rss_before_mib": 733.15234375,
+      "rss_after_mib": 350.28515625,
+      "sampled_peak_rss_mib": 733.15234375,
+      "min_system_available_mib": 2854.859375
+    },
+    {
+      "command": "subset_check_description",
+      "stage": "description_exact_fit_count",
+      "seconds": 1.4596204999979818,
+      "rss_before_mib": 350.41796875,
+      "rss_after_mib": 395.625,
+      "sampled_peak_rss_mib": 411.35546875,
+      "min_system_available_mib": 3165.69140625
+    },
+    {
+      "command": "subset_check_description",
+      "stage": "description_exact_fit_reduce",
+      "seconds": 0.6890715999979875,
+      "rss_before_mib": 395.74609375,
+      "rss_after_mib": 397.74609375,
+      "sampled_peak_rss_mib": 397.74609375,
+      "min_system_available_mib": 3158.5703125
+    },
+    {
+      "command": "subset_check_description",
+      "stage": "description_exact_fit_recover_all_min_df_terms",
+      "seconds": 1.4088464000014937,
+      "rss_before_mib": 398.296875,
+      "rss_after_mib": 420.890625,
+      "sampled_peak_rss_mib": 437.140625,
+      "min_system_available_mib": 3105.80859375
+    },
+    {
+      "command": "subset_check_description",
+      "stage": "description_exact_fit_alphabetical_argsort",
+      "seconds": 0.057057400001212955,
+      "rss_before_mib": 415.140625,
+      "rss_after_mib": 415.58984375,
+      "sampled_peak_rss_mib": 415.58984375,
+      "min_system_available_mib": 3121.9375
+    },
+    {
+      "command": "subset_check_description",
+      "stage": "sklearn_fit",
+      "seconds": 1.316607799999474,
+      "rss_before_mib": 393.1171875,
+      "rss_after_mib": 405.234375,
+      "sampled_peak_rss_mib": 410.21875,
+      "min_system_available_mib": 3123.7890625
+    }
+  ],
+  "checks": [
+    {
+      "command": "subset_check_description",
+      "check": "Train/validation assignments equal archived split hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "Full train rows = 1,253,047",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "Validation rows = 140,016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "No train/validation overlap in query_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "No train/validation overlap in query_group",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "No train/validation overlap in query_normalized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "Training IDs are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "description: all term frequencies exact in float32 (max < 2^24)",
+      "passed": true,
+      "detail": "14777"
+    },
+    {
+      "command": "subset_check_description",
+      "check": "description: first 64-bit key unique among 62,196 terms",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "description: every required term recovered (62,196)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "description: selected vocabulary terms are unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "description 0.5% full-train prefix (6,265 rows): exact fit equals scikit-learn",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP1: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP2: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP5: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP3: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP4: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP6: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP7: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "subset_check_description",
+      "check": "FULL-EXP8: sample IDs, width and feature values match selected blocks",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": []
+}

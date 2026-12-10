@@ -106,7 +106,7 @@ Yeniden üretmek için `data/processed/` hazır olmalı ve sistemde en az ~6 GB 
 - Bu bilgisayarda toplam süre yaklaşık 25 dakikadır. En uzun adımlar bullet blokları (~13 dk) ve FULL-EXP5 eğitimidir (~4 dk). Adım süreleri `reports/09_full/timings.csv` dosyasındadır.
 - Betik süreç belleğini izler. Kullanılabilir RAM 1,5 GB'ın altına düşerse kendini durdurur.
 - `regress` ve `subset-check` komutları, kendi TF-IDF fit uygulamasının sklearn ile aynı sözlüğü ve IDF'yi ürettiğini doğrulayan isteğe bağlı kontrollerdir.
-- Betik yalnızca FULL-EXP1, FULL-EXP2 ve FULL-EXP5'i destekler. `blocks --field` yalnızca `title`, `brand` ve `bullet` alır. FULL-EXP6 için `CONDITIONS` sözlüğüne koşul eklenmelidir. Açıklama alanı içeren koşullar için ayrıca açıklama bloklarının desteklenmesi gerekir.
+- Varsayılan aşama 09 komutları FULL-EXP1, FULL-EXP2 ve FULL-EXP5 ile `title`, `brand` ve `bullet` bloklarını kullanır. Ek koşullar ve açıklama blokları için aşağıdaki `--stage 10` komutlarını kullanın.
 - `init`, `data/processed/` dahil korunan dosyaların SHA-256 özetlerini kaydeder. `evaluate` bu özetlerin değişmediğini kontrol eder. Veri kopyası değiştirildiyse akışı `init` ile baştan başlatın.
 
 #### Girdi ve çıktı klasörleri
@@ -129,3 +129,141 @@ Yeniden üretmek için `data/processed/` hazır olmalı ve sistemde en az ~6 GB 
 - Açıklama ve diğer alanların doluluğu değişiyor. Ana koşullarda aynı örnek kimlikleri tutulacak. Doluluk ve görülmemiş ürün sonuçları ayrıca raporlanacak.
 
 [Aşama 07 hazırlık raporu](reports/07_deney_altyapisi_hazirlik_raporu.md)
+
+### Aşama 10: tam veri deneylerinin tamamlanması
+
+Aşama 10, açıklama içeren koşulları ve marka + bullet koşulunu tamamlar. Girdi, proje kökündeki `data/processed/us_matches_split.parquet` ve `data/processed/us_products_prepared.parquet` dosyalarıdır. Girdi denetimi kabul edilmiş dosyaların SHA-256 özetlerini ve `pilot_validation_3121/` altındaki mevcut doğrulama kayıtlarını kontrol eder.
+
+Bu bilgisayarda Python 3.12.1 ortamı `data/.venv-3121/` altındadır. Komutları proje kökünden PowerShell ile sırayla çalıştırın. Her komutun başarıyla bitmesini bekleyin.
+
+```powershell
+$py = './data/.venv-3121/Scripts/python.exe'
+& $py -B scripts/stage10_results.py inputs
+if ($LASTEXITCODE -ne 0) { throw 'Girdi doğrulaması başarısız' }
+& $py -B scripts/run_full_experiments.py --stage 10 init
+if ($LASTEXITCODE -ne 0) { throw 'Başlangıç kaydı oluşturulamadı' }
+& $py -B scripts/run_full_experiments.py --stage 10 subset-check --field description --frac 0.005
+if ($LASTEXITCODE -ne 0) { throw 'Küçük matris kontrolü başarısız' }
+foreach ($field in @('title', 'brand', 'description', 'bullet')) {
+    & $py -B scripts/run_full_experiments.py --stage 10 blocks --field $field
+    if ($LASTEXITCODE -ne 0) { throw "Blok üretilemedi $field" }
+}
+& $py -B scripts/stage10_results.py blocks
+if ($LASTEXITCODE -ne 0) { throw 'Blok doğrulaması başarısız' }
+foreach ($name in @('FULL-EXP3', 'FULL-EXP4', 'FULL-EXP6', 'FULL-EXP7', 'FULL-EXP8')) {
+    & $py -B scripts/run_full_experiments.py --stage 10 condition --name $name
+    if ($LASTEXITCODE -ne 0) { throw "Deney tamamlanamadı $name" }
+}
+& $py -B scripts/run_full_experiments.py --stage 10 condition --name FULL-EXP5
+if ($LASTEXITCODE -ne 0) { throw 'Bullet referans kontrolü tamamlanamadı' }
+& $py -B scripts/stage10_results.py summarize
+```
+
+Ara dosyalar `data/cache_10/`, modeller, tahminler ve çalışma kayıtları `reports/10_full/` altına yazılır. Kesintiden sonra önce `blocks` ile önceden üretilen blokları doğrulayın. `& $py -B scripts/stage10_results.py pending` komutu blok kaydını, sonuç ve model dosyalarının özetlerini, doğrulama kimliklerini, etiketleri ve metrikleri kontrol eder. Yalnızca eksik veya doğrulanamayan deney adlarını listeler. Bu deneyleri yukarıdaki `condition` komutuyla çalıştırın ve `summarize` komutunu tekrar çağırın.
+
+[Aşama 10 sonuç raporu](reports/10_tam_veri_alan_deneyleri_raporu.md) ve [sekiz koşulun metrikleri](reports/10_full/metrics.csv) ortak doğrulama kümesini kullanır. FULL-EXP1, FULL-EXP2 ve FULL-EXP5 için kaynak Aşama 09 arşividir.
+
+Ek FULL-EXP5 çalıştırması, 09 ve 10 arasında farklı çıkan bullet bloğunun etkisini ölçer. Bu kontrolün metrikleri `reports/10_full/bullet_reference.json` dosyasındadır.
+
+### Aşama 11: model karşılaştırması
+
+FULL-EXP6 ile aynı sorgu, başlık, marka ve bullet alanları kullanılır. Complement Naive Bayes ve LinearSVC aynı seyrek TF-IDF bloklarını, Histogram Gradient Boosting bu blokların 32 sayısal özetini kullanır. Adaylar CPU’da çalışır. Betikler kabul edilmiş `data/processed/` girdilerini, `data/cache_10/full/` altındaki aşama 10 bloklarını ve `reports/10_full/` referansını doğrular.
+
+11. aşama dört modeli karşılaştırır. LinearSVC’nin tam eğitimi ve süre ölçümü Google Colab CPU ortamında tamamlandı. Kaydedilmiş model, tahminler ve günlükler `linearsvc_cpu_01/` klasöründedir. LinearSVC, 140.016 doğrulama kaydında %37,6299 Macro-F1 ve %16,8291 C F1 elde etti. Gerçek 3.073 tamamlayıcının 613’ünü doğru buldu ve 1.528’ini tam eşleşme olarak sınıflandırdı. [Colab tamamlanma kaydı](linearsvc_cpu_01/completed.json)
+
+Dört modelin tablolarını ve Türkçe raporu temiz klonda kayıtlı tahminlerden yenilemek için PowerShell’de şu komutları kullanın. Python 3.13 ve `requirements.txt` içindeki paketler gerekir. İnceleme için Markdown ve notebook dosyalarını doğrudan GitHub’da da açabilirsiniz.
+
+```powershell
+git clone --branch teslim/asama-10-11 https://github.com/illydaltns/esci-projesi.git
+Set-Location esci-projesi
+python -m venv .venv
+$py = './.venv/Scripts/python.exe'
+& $py -m pip install -r requirements.txt
+if ($LASTEXITCODE -ne 0) { throw 'Bağımlılıklar kurulamadı' }
+& $py -B scripts/run_stage11_models.py summarize
+if ($LASTEXITCODE -ne 0) { throw 'Sonuç doğrulaması başarısız' }
+```
+
+Bu komut LinearSVC dosyalarının SHA-256 değerlerini Colab kayıtlarıyla karşılaştırır, doğrulama tahminlerini `example_id` üzerinden FULL-EXP6’ya bağlar ve sorgu grubu bazlı güven aralıklarını yeniden hesaplar. [Güven aralıkları](reports/11_models/bootstrap_ci.csv) · [Tamamlayıcı ürün sayıları](reports/11_models/complement_counts.csv) · [Eğitim öncesi plan](reports/11_models/linearsvc_plan.md)
+
+#### Sonuç arşivi
+
+`summarize`, aşağıdaki tamamlanma kaydı varsa Colab çıktısını kullanır. Sekiz dosya da teslimat dalına dahildir.
+
+- `linearsvc_cpu_01/completed.json`
+- `linearsvc_cpu_01/LinearSVC.joblib` (SHA-256 denetimi için)
+- `linearsvc_cpu_01/validation_predictions_LinearSVC.csv`
+- `linearsvc_cpu_01/logs/LinearSVC.json`
+- `linearsvc_cpu_01/logs/LinearSVC_fit.json`
+- `linearsvc_cpu_01/logs/smoke_LinearSVC.json`
+- `linearsvc_cpu_01/bootstrap_ci.csv`
+- `linearsvc_cpu_01/complement_counts.csv`
+
+Yerel özetleme `reports/10_full/` altındaki FULL-EXP6 referansını, `reports/11_models/` altındaki önceki sonuçları ve `pilot_validation_3121/` içindeki korunan çıktıları kullanır. Bunların tamamı klonla gelir. Bu işlem için Drive, ham veri, CSR önbelleği, model eğitimi ve Git LFS gerekmez.
+
+#### Sunum ve kayıtlı sonuçları inceleme
+
+Sunumda Türkçe raporla başlayın. Dört modelin skorlarını `metrics.csv`, sorgu grubu bazlı güven aralıklarını `bootstrap_ci.csv`, tamamlayıcı ürün sayılarını `complement_counts.csv` üzerinden gösterin. CSV dosyaları yerelde bir tablo görüntüleyicide açılabilir. [Türkçe rapor](reports/11_daha_guclu_modeller_raporu.md) · [Metrikler](reports/11_models/metrics.csv) · [Güven aralıkları](reports/11_models/bootstrap_ci.csv) · [Tamamlayıcı ürün sayıları](reports/11_models/complement_counts.csv)
+
+Colab hücrelerinin kayıtlı çıktılarını göstermek için çalıştırılmış notebook’u GitHub’da veya yerelde VS Code ya da JupyterLab’de açın. Canlı deney için kaynak notebook’u Google Colab’de **Dosya → Not defteri yükle** ile açıp barındırılan CPU çalışma zamanını seçin. Kaynak notebook varsayılan olarak Google Drive’da `ESCI_stage11_input/` klasöründen okur ve `ESCI_stage11_results/linearsvc_cpu_01/` klasörüne yazar. Canlı koşunun girdi listesi notebook’un ilk hücresindedir. [Çalıştırılmış notebook](notebooks/stage11_linearsvc_colab_calistirilmis.ipynb) · [Kaynak notebook](notebooks/stage11_linearsvc_colab.ipynb)
+
+#### İsteğe bağlı ham veri ve önbellek üretimi
+
+Amazon Shopping Queries Dataset, Amazon Science tarafından Apache-2.0 kapsamında yayımlanır. Bu projedeki ABD alt kümesi, bölme, temizlik, özellik ve tahmin dosyaları proje kapsamında türetildi. Aşağıdaki hazırlık komutlarını ayrı bir klonda çalıştırın. Blok üretimi o klondaki 10. aşama günlüklerini ve sözlüklerini yeniler. [Resmi veri deposu](https://github.com/amazon-science/esci-data) · [Amazon ESCI lisansı](docs/amazon-esci-LICENSE.txt)
+
+```powershell
+# Yukarıdaki Python ortamı kurulmuş ayrı bir klonun kökünde
+$py = './.venv/Scripts/python.exe'
+New-Item -ItemType Directory -Force data | Out-Null
+$base = 'https://media.githubusercontent.com/media/amazon-science/esci-data/main/shopping_queries_dataset'
+$downloads = @{
+    'shopping_queries_dataset_examples.parquet' = '4a735b693b4a424a6fc67f5be6e4c811495c488bbf66d02a602d308b2744263a'
+    'shopping_queries_dataset_products.parquet' = '25124442d064d64b26f74082d6fa09438d679efc0c183cf28d19064a2b65a265'
+}
+foreach ($name in $downloads.Keys) {
+    curl.exe --fail --location --output "data/$name" "$base/$name"
+    if ($LASTEXITCODE -ne 0 -or (Get-FileHash "data/$name").Hash -ne $downloads[$name]) {
+        throw "İndirme veya SHA-256 kontrolü başarısız $name"
+    }
+}
+& $py -B scripts/prepare_data.py --raw-dir data --output-dir data/prepared-from-source
+if ($LASTEXITCODE -ne 0) { throw 'Veri hazırlığı başarısız' }
+Move-Item -LiteralPath data/prepared-from-source -Destination data/processed
+& $py -B -c "import pyarrow.parquet as pq; from pathlib import Path; p=Path('data/processed/us_products_prepared.parquet'); q=p.with_suffix('.repacked.parquet'); pq.write_table(pq.read_table(p).combine_chunks(), q); q.replace(p)"
+if ($LASTEXITCODE -ne 0) { throw 'Ürün Parquet düzeni üretilemedi' }
+$prepared = @{
+    'us_matches_split.parquet' = '3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b'
+    'us_products_prepared.parquet' = '024b9c8938317156cdd385c369f5f573c3713bf8b4d49a246e25da26f5a2c1cb'
+}
+foreach ($name in $prepared.Keys) {
+    if ((Get-FileHash "data/processed/$name").Hash -ne $prepared[$name]) {
+        throw "Hazırlanmış dosya arşivle eşleşmedi $name"
+    }
+}
+foreach ($field in @('title', 'brand', 'description', 'bullet')) {
+    & $py -B scripts/run_full_experiments.py --stage 10 blocks --field $field
+    if ($LASTEXITCODE -ne 0) { throw "Blok üretimi başarısız $field" }
+}
+```
+
+PyArrow adımı, ürün tablosunu arşivdeki Parquet düzeninde yazar. Hazırlanmış iki Parquet ve `data/cache_10/` arşiv dosyaları korunmuş bir teslimat klonunda aynı yollara konduğunda, arşivdeki Python 3.12.1 ortamıyla `summarize --verify-inputs` Parquet ve CSR dosyalarının SHA-256 değerlerini de denetler.
+
+#### Yerel adayların eğitimini yeniden üretme
+
+Complement Naive Bayes ve Histogram Gradient Boosting eğitimlerini yeniden üretmek için:
+
+```powershell
+$py = './data/.venv-3121/Scripts/python.exe'
+& $py -B scripts/run_stage11_models.py init
+if ($LASTEXITCODE -ne 0) { throw 'Arşiv denetimi başarısız' }
+foreach ($phase in @('smoke', 'train')) {
+    foreach ($model in @('ComplementNB', 'HistGradientBoosting')) {
+        & $py -B scripts/run_stage11_models.py $phase --model $model
+        if ($LASTEXITCODE -ne 0) { throw "Çalıştırma kesildi $phase $model" }
+    }
+}
+& $py -B scripts/run_stage11_models.py summarize
+if ($LASTEXITCODE -ne 0) { throw 'Sonuç doğrulaması başarısız' }
+```
+
+Bir kesintiden sonra eksik modeli aynı `train --model` komutuyla çalıştırın. Karşılaştırma tabloları ve yerel adayların çalışma çıktıları `reports/11_models/` altındadır. [Aşama 11 raporu](reports/11_daha_guclu_modeller_raporu.md) · [Sonuç tablosu](reports/11_models/metrics.csv)

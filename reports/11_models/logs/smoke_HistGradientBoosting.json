@@ -1,0 +1,216 @@
+{
+  "extra": {
+    "command": "smoke_HistGradientBoosting",
+    "python": "3.12.1",
+    "hardware": {
+      "platform": "Windows-10-10.0.19045-SP0",
+      "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+      "physical_cores": 6,
+      "logical_cores": 12,
+      "ram_bytes": 8301871104,
+      "available_ram_bytes": 1491795968,
+      "swap_free_bytes": 6087225344,
+      "free_disk_bytes": 97722523648,
+      "gpu_probe": "name, memory.total [MiB], memory.free [MiB], driver_version\nGeForce GTX 1650, 4096 MiB, 3962 MiB, 461.88",
+      "compute_device": "cpu",
+      "numeric_threads": 4
+    },
+    "provenance": {
+      "versions": {
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "pyarrow": "26.0.0",
+        "psutil": "7.2.2",
+        "threadpoolctl": "3.7.0",
+        "python": "3.12.1"
+      },
+      "inputs": [
+        {
+          "pilot_reader": "pandas.read_parquet",
+          "path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_matches_split.parquet",
+          "sha256": "3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b",
+          "stage10_reader": "pandas.read_parquet"
+        },
+        {
+          "pilot_reader": "pyarrow.dataset.dataset",
+          "path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_products_prepared.parquet",
+          "sha256": "024b9c8938317156cdd385c369f5f573c3713bf8b4d49a246e25da26f5a2c1cb",
+          "stage10_reader": "pyarrow.parquet.ParquetFile.iter_batches"
+        }
+      ],
+      "matches_read": "D:\\Projeler\\esci-projesi\\data\\processed\\us_matches_split.parquet",
+      "catalog_access": "Verified stage 10 caches; catalog Parquet hashed, not decoded again",
+      "blocks_manifest_sha256": "74876dea629eac461841b5240bd6fe2ff5789ad4e0b055fbfb3e7b3ea9507665",
+      "reference_predictions_sha256": "fdce307aa16d2a881ccd13dcdddf7e7a44dbf8139ea64cfe31d15defbfc1d02c",
+      "plan_sha256": "226e4772c6e0b7a5d77c59ad8fb19ade2be66077193da653f3d31e4a322dfb05",
+      "block_paths": {
+        "train": [
+          "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\title_train",
+          "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\brand_train",
+          "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\bullet_train"
+        ],
+        "validation": [
+          "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\title_validation",
+          "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\brand_validation",
+          "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\bullet_validation"
+        ]
+      },
+      "official_test_evaluated": false,
+      "train_rows": 1253047,
+      "validation_rows": 140016,
+      "label_order": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ]
+    },
+    "model": "HistGradientBoosting",
+    "seed": 42,
+    "scope": "smoke",
+    "fields": [
+      "query",
+      "title",
+      "brand",
+      "bullet"
+    ],
+    "feature_count": 32,
+    "features": [
+      "title_query_nnz",
+      "title_query_sum",
+      "title_query_sum_squares",
+      "title_product_nnz",
+      "title_product_sum",
+      "title_product_sum_squares",
+      "title_overlap_nnz",
+      "title_overlap_sum",
+      "title_overlap_sum_squares",
+      "title_difference_nnz",
+      "title_difference_sum",
+      "title_difference_sum_squares",
+      "brand_product_nnz",
+      "brand_product_sum",
+      "brand_product_sum_squares",
+      "brand_overlap_nnz",
+      "brand_overlap_sum",
+      "brand_overlap_sum_squares",
+      "brand_difference_nnz",
+      "brand_difference_sum",
+      "brand_difference_sum_squares",
+      "bullet_product_nnz",
+      "bullet_product_sum",
+      "bullet_product_sum_squares",
+      "bullet_overlap_nnz",
+      "bullet_overlap_sum",
+      "bullet_overlap_sum_squares",
+      "bullet_difference_nnz",
+      "bullet_difference_sum",
+      "bullet_difference_sum_squares",
+      "brand_available",
+      "bullet_available"
+    ],
+    "parameters": {
+      "categorical_features": "from_dtype",
+      "class_weight": "balanced",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 1,
+      "learning_rate": 0.1,
+      "loss": "log_loss",
+      "max_bins": 63,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 60,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "fit_rows": 4096,
+    "predict_rows": 1024,
+    "rss_sampling_seconds": 0.5,
+    "warnings": [],
+    "prediction_sha256": "c8fd0f83a4c76a43c28b6a3c9e58573230eea3abcd57dbc687290cf9aaa5e672",
+    "status": "ok",
+    "os_peak_working_set_mib": 585.078125,
+    "sampled_peak_rss_mib": 585.07421875,
+    "min_system_available_mib": 1231.25390625,
+    "seconds_total": 9.747172200000023
+  },
+  "timings": [
+    {
+      "command": "smoke_HistGradientBoosting",
+      "stage": "verify_inputs",
+      "seconds": 7.623929800000042,
+      "rss_before_mib": 186.5625,
+      "rss_after_mib": 430.9609375,
+      "sampled_peak_rss_mib": 585.07421875,
+      "min_system_available_mib": 1231.25390625
+    },
+    {
+      "command": "smoke_HistGradientBoosting",
+      "stage": "feature_summaries_train",
+      "seconds": 0.05199050000010175,
+      "rss_before_mib": 436.41796875,
+      "rss_after_mib": 438.859375,
+      "sampled_peak_rss_mib": 438.859375,
+      "min_system_available_mib": 1389.5546875
+    },
+    {
+      "command": "smoke_HistGradientBoosting",
+      "stage": "fit",
+      "seconds": 0.7266283999999814,
+      "rss_before_mib": 438.859375,
+      "rss_after_mib": 440.1875,
+      "sampled_peak_rss_mib": 441.19140625,
+      "min_system_available_mib": 1387.63671875
+    },
+    {
+      "command": "smoke_HistGradientBoosting",
+      "stage": "feature_summaries_validation",
+      "seconds": 0.013243000000102256,
+      "rss_before_mib": 440.1875,
+      "rss_after_mib": 441.30859375,
+      "sampled_peak_rss_mib": 441.30859375,
+      "min_system_available_mib": 1388.89453125
+    },
+    {
+      "command": "smoke_HistGradientBoosting",
+      "stage": "predict",
+      "seconds": 0.010923299999831215,
+      "rss_before_mib": 440.27734375,
+      "rss_after_mib": 440.359375,
+      "sampled_peak_rss_mib": 440.359375,
+      "min_system_available_mib": 1389.8671875
+    }
+  ],
+  "checks": [
+    {
+      "command": "smoke_HistGradientBoosting",
+      "check": "Histogram train shape",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "smoke_HistGradientBoosting",
+      "check": "Model classes and input dimensionality",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "smoke_HistGradientBoosting",
+      "check": "Predictions round-trip with correct schema, classes and identity",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": []
+}

@@ -1,0 +1,3 @@
+Linux RAM effective: 12.67 GiB total, 11.24 GiB available
+[LinearSVC:verify_inputs] 21.9s peak RSS 0.68 GiB
+[LinearSVC:predict] 0.8s peak RSS 0.40 GiB

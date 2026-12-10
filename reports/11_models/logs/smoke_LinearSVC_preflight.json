@@ -1,0 +1,92 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "physical_cores": 6,
+    "logical_cores": 12,
+    "ram_bytes": 8301871104,
+    "available_ram_bytes": 2305531904,
+    "swap_free_bytes": 6179094528,
+    "free_disk_bytes": 97401196544,
+    "gpu_probe": "name, memory.total [MiB], memory.free [MiB], driver_version\nGeForce GTX 1650, 4096 MiB, 3962 MiB, 461.88",
+    "compute_device": "cpu",
+    "numeric_threads": 4
+  },
+  "provenance": {
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyarrow": "26.0.0",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.7.0",
+      "python": "3.12.1"
+    },
+    "inputs": [
+      {
+        "pilot_reader": "pandas.read_parquet",
+        "path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_matches_split.parquet",
+        "sha256": "3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b",
+        "stage10_reader": "pandas.read_parquet"
+      },
+      {
+        "pilot_reader": "pyarrow.dataset.dataset",
+        "path": "D:\\Projeler\\esci-projesi\\data\\processed\\us_products_prepared.parquet",
+        "sha256": "024b9c8938317156cdd385c369f5f573c3713bf8b4d49a246e25da26f5a2c1cb",
+        "stage10_reader": "pyarrow.parquet.ParquetFile.iter_batches"
+      }
+    ],
+    "matches_read": "D:\\Projeler\\esci-projesi\\data\\processed\\us_matches_split.parquet",
+    "catalog_access": "Verified stage 10 caches; catalog Parquet hashed, not decoded again",
+    "blocks_manifest_sha256": "74876dea629eac461841b5240bd6fe2ff5789ad4e0b055fbfb3e7b3ea9507665",
+    "reference_predictions_sha256": "fdce307aa16d2a881ccd13dcdddf7e7a44dbf8139ea64cfe31d15defbfc1d02c",
+    "plan_sha256": "226e4772c6e0b7a5d77c59ad8fb19ade2be66077193da653f3d31e4a322dfb05",
+    "block_paths": {
+      "train": [
+        "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\title_train",
+        "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\brand_train",
+        "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\bullet_train"
+      ],
+      "validation": [
+        "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\title_validation",
+        "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\brand_validation",
+        "D:\\Projeler\\esci-projesi\\data\\cache_10\\full\\bullet_validation"
+      ]
+    },
+    "official_test_evaluated": false,
+    "train_rows": 1253047,
+    "validation_rows": 140016,
+    "label_order": [
+      "E",
+      "S",
+      "C",
+      "I"
+    ]
+  },
+  "model": "LinearSVC",
+  "scope": "smoke",
+  "plan_sha256": "dfbcd211c95fcb37108d545803f3861e3c37c7ad4e530d3f185580526a935197",
+  "parameters": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 1000,
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": false
+  },
+  "fit_rows": 4096,
+  "feature_count": 320002,
+  "stored_entries": 1287476,
+  "source_csr_bytes": 10316196,
+  "fit_csr_bytes": 15466100,
+  "fit_data_dtype": "float64",
+  "fit_index_dtype": "int32",
+  "liblinear_node_bytes": 20730688
+}

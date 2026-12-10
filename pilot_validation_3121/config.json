@@ -1,0 +1,139 @@
+{
+  "conditions": {
+    "PILOT-EXP1": [
+      "title"
+    ],
+    "PILOT-EXP2": [
+      "title",
+      "brand"
+    ],
+    "PILOT-EXP3": [
+      "title",
+      "description"
+    ],
+    "PILOT-EXP5": [
+      "title",
+      "bullet"
+    ],
+    "PILOT-EXP8": [
+      "title",
+      "brand",
+      "description",
+      "bullet"
+    ]
+  },
+  "train_rows": 92928,
+  "train_groups": 5000,
+  "validation_rows": 140016,
+  "validation_groups": 7489,
+  "fit_split": "train",
+  "tfidf_base": {
+    "analyzer": "word",
+    "binary": false,
+    "decode_error": "strict",
+    "dtype": "float32",
+    "encoding": "utf-8",
+    "input": "content",
+    "lowercase": true,
+    "max_df": 1.0,
+    "max_features": 50000,
+    "min_df": 2,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "norm": "l2",
+    "preprocessor": null,
+    "smooth_idf": true,
+    "stop_words": null,
+    "strip_accents": null,
+    "sublinear_tf": true,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "tokenizer": null,
+    "use_idf": true,
+    "vocabulary": null
+  },
+  "sgd": {
+    "alpha": 1e-05,
+    "average": false,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "epsilon": 0.1,
+    "eta0": 0.01,
+    "fit_intercept": true,
+    "l1_ratio": 0.15,
+    "learning_rate": "optimal",
+    "loss": "log_loss",
+    "max_iter": 30,
+    "n_iter_no_change": 5,
+    "n_jobs": 1,
+    "penalty": "l2",
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "tol": 0.001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "balanced_weights": {
+    "E": 0.35900605760909876,
+    "S": 1.2656352146437133,
+    "C": 11.575485799701047,
+    "I": 2.9583598624729404
+  },
+  "numeric_thread_limit": 4,
+  "vocabularies": {
+    "title": {
+      "field": "product_title_clean",
+      "max_features": 50000,
+      "size": 50000,
+      "vocabulary_sha256": "589bd435ba2af0d2aea44a52c102be609a70feaa22c056fd6bc6d7271237c544",
+      "idf_sha256": "6f1ea94dee35a3f961905e4e333f3abeedf3c3c66578d16e1121ffd544e1579e"
+    },
+    "brand": {
+      "field": "product_brand_clean",
+      "max_features": 10000,
+      "size": 10000,
+      "vocabulary_sha256": "1f0decec6a2541759e19a176d4d4d0664498b7a6ac6bd89fe8b1fac948810e00",
+      "idf_sha256": "e3805ba1b451a1c4e34c93f4699e9ef5b42452d835bdd5fd478faa6028a99943"
+    },
+    "description": {
+      "field": "product_description_clean",
+      "max_features": 50000,
+      "size": 50000,
+      "vocabulary_sha256": "1229cda9f12f8c8acc71e1f7b8e136d267f79eb854fc669f61c0eb6ad3d90f24",
+      "idf_sha256": "1280b40a8bce00b168340a77a46fb36cd7597b43be8aaad786feb95638784b4a"
+    },
+    "bullet": {
+      "field": "product_bullet_point_clean",
+      "max_features": 30000,
+      "size": 30000,
+      "vocabulary_sha256": "26ed2f4725a242bd6a62509eaa87f8c57afd6a2b95e83e285a2bd1049883b51b",
+      "idf_sha256": "6377a9abc8f3d61f2f07e6e856dd1b5f61f09d9653993b53a11a0485a41b0625"
+    }
+  },
+  "title_csr_sha256": {
+    "train": "8e1c49a934cb757b154028a0979d756ef10a7ab7c31a50ce157d859319b40f6f",
+    "validation": "077b9736e699bc723dff89499f3d23f30a2f0c6d83a1dc44687bd962b5eca3a6"
+  },
+  "split_sha256": "89bebc8f1c76d53264666a73dd01d8e0402fc133f5f92dcc723da9f2d1510488",
+  "row_order_sha256": {
+    "train": "c8d027c2ec2651f5ef87bd21c192caf1b3c3e30b5e984ea6d48f5f39645a1790",
+    "validation": "05dae777b671946af4f748ac92dfa46729f0c86efd41b3addd9de1eda1907c97"
+  },
+  "versions": {
+    "python": "3.12.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "extra_blocks": [
+    "field",
+    "query_times_field",
+    "abs_masked_query_minus_field",
+    "available"
+  ],
+  "official_test_evaluated": false
+}

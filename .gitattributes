@@ -1,0 +1,12 @@
+# Preserve the exact bytes referenced by the experiment SHA-256 manifests.
+/linearsvc_cpu_01/** -text
+/pilot_validation_3121/** -text
+/reports/10_full/** -text
+/reports/11_models/** -text
+/reports/10_tam_veri_alan_deneyleri_raporu.md -text
+/scripts/run_full_experiments.py -text
+/scripts/stage10_results.py -text
+/scripts/run_stage11_models.py text eol=lf
+/scripts/run_stage11_linearsvc.py text eol=lf
+/scripts/run_feature_pilot.py text eol=lf
+/scripts/esci_features.py text eol=lf

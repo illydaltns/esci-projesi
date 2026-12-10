@@ -1,0 +1,133 @@
+{
+  "extra": {
+    "command": "LinearSVC",
+    "python": "3.12.3",
+    "model_sha256": "1eab47ae04c0e1842462925c2ce932c91ce74dae4f0f3e7e6d74dc755ef0e278",
+    "predict_rows": 140016,
+    "prediction_sha256": "71f581080576981863eac69c3fb86b71b7e73bfb2403b464f7247a3da7865b95",
+    "provenance": {
+      "versions": {
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "pyarrow": "26.0.0",
+        "psutil": "7.2.2",
+        "threadpoolctl": "3.7.0",
+        "python": "3.12.3"
+      },
+      "inputs": [
+        {
+          "pilot_reader": "pandas.read_parquet",
+          "path": "/content/esci_stage11/linearsvc_cpu_01/data/processed/us_matches_split.parquet",
+          "sha256": "3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b",
+          "stage10_reader": "pandas.read_parquet"
+        },
+        {
+          "pilot_reader": "pyarrow.dataset.dataset",
+          "path": "/content/esci_stage11/linearsvc_cpu_01/data/processed/us_products_prepared.parquet",
+          "sha256": "024b9c8938317156cdd385c369f5f573c3713bf8b4d49a246e25da26f5a2c1cb",
+          "stage10_reader": "pyarrow.parquet.ParquetFile.iter_batches"
+        }
+      ],
+      "matches_read": "/content/esci_stage11/linearsvc_cpu_01/data/processed/us_matches_split.parquet",
+      "catalog_access": "Verified stage 10 caches; catalog Parquet hashed, not decoded again",
+      "blocks_manifest_sha256": "74876dea629eac461841b5240bd6fe2ff5789ad4e0b055fbfb3e7b3ea9507665",
+      "reference_predictions_sha256": "fdce307aa16d2a881ccd13dcdddf7e7a44dbf8139ea64cfe31d15defbfc1d02c",
+      "plan_sha256": "226e4772c6e0b7a5d77c59ad8fb19ade2be66077193da653f3d31e4a322dfb05",
+      "block_paths": {
+        "train": [
+          "/content/esci_stage11/linearsvc_cpu_01/data/cache_10/full/title_train",
+          "/content/esci_stage11/linearsvc_cpu_01/data/cache_10/full/brand_train",
+          "/content/esci_stage11/linearsvc_cpu_01/data/cache_10/full/bullet_train"
+        ],
+        "validation": [
+          "/content/esci_stage11/linearsvc_cpu_01/data/cache_10/full/title_validation",
+          "/content/esci_stage11/linearsvc_cpu_01/data/cache_10/full/brand_validation",
+          "/content/esci_stage11/linearsvc_cpu_01/data/cache_10/full/bullet_validation"
+        ]
+      },
+      "official_test_evaluated": false,
+      "train_rows": 1253047,
+      "validation_rows": 140016,
+      "label_order": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ]
+    },
+    "metrics": {
+      "accuracy": 0.6029810878756714,
+      "macro_f1": 0.376299176683246,
+      "weighted_f1": 0.6117796074433031,
+      "c_precision": 0.14553656220322886,
+      "c_recall": 0.19947933615359584,
+      "c_f1": 0.16829100892244336,
+      "e_recall": 0.7348062311205501,
+      "e_f1": 0.7534090188368111,
+      "c_to_e_count": 1528,
+      "c_to_e": 0.49723397331597785,
+      "e_to_c_count": 2366,
+      "e_to_c": 0.024392506984752104
+    },
+    "status": "ok",
+    "os_peak_working_set_mib": 366.16015625,
+    "sampled_peak_rss_mib": 699.2578125,
+    "min_system_available_mib": 11022.03125,
+    "seconds_total": 23.631486413999937
+  },
+  "timings": [
+    {
+      "command": "LinearSVC",
+      "stage": "verify_inputs",
+      "seconds": 21.910996192000084,
+      "rss_before_mib": 231.71875,
+      "rss_after_mib": 404.60546875,
+      "sampled_peak_rss_mib": 699.2578125,
+      "min_system_available_mib": 11022.03125
+    },
+    {
+      "command": "LinearSVC",
+      "stage": "predict",
+      "seconds": 0.7571779029999561,
+      "rss_before_mib": 404.60546875,
+      "rss_after_mib": 409.05859375,
+      "sampled_peak_rss_mib": 409.05859375,
+      "min_system_available_mib": 11277.62109375
+    }
+  ],
+  "checks": [
+    {
+      "command": "LinearSVC",
+      "check": "Full fitted model checksum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "LinearSVC",
+      "check": "Fit and predict used the same provenance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "LinearSVC",
+      "check": "Model classes and feature count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "LinearSVC",
+      "check": "Predictions round-trip with reference identity, labels and groups",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "command": "LinearSVC",
+      "check": "Validation and C support",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": []
+}

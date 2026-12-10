@@ -1,4 +1,4 @@
-"""Stage 09: memory-safe full-train field experiments (FULL-EXP2, FULL-EXP5).
+"""Memory-aware full-train field experiments for stages 09 and 10.
 
 Every command runs in its own process so that train/validation blocks, texts and
 models have separate lifecycles.  Representation, vocabulary limits, missing-field
@@ -13,12 +13,12 @@ same values are computed and stored changes:
 * Condition matrices are assembled chunk by chunk into preallocated float32/int32
   CSR arrays, so no full-size temporary copy is created.
 
-Commands (run in this order): init, regress, subset-check, blocks --field title|brand|bullet,
-reference, condition --name FULL-EXP2|FULL-EXP5, evaluate.
+Stage 09 defaults to its archived workflow. Use --stage 10 for the separate
+outputs and disk-backed training path, with verification in stage10_results.py.
 """
 
 import argparse
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 import gc
 import hashlib
 import json
@@ -27,6 +27,7 @@ from pathlib import Path
 import platform
 import shutil
 import sys
+import tempfile
 import threading
 import time
 import warnings
@@ -34,7 +35,10 @@ import warnings
 import numpy as np
 import pandas as pd
 import psutil
+import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.dataset as ds
+import pyarrow.parquet as pq
 import scipy
 from scipy import sparse
 import sklearn
@@ -63,6 +67,16 @@ CONDITIONS = {
     "FULL-EXP2": ("title", "brand"),
     "FULL-EXP5": ("title", "bullet"),
 }
+STAGE10_CONDITIONS = {
+    **CONDITIONS,
+    "FULL-EXP3": ("title", "description"),
+    "FULL-EXP4": ("title", "brand", "description"),
+    "FULL-EXP6": ("title", "brand", "bullet"),
+    "FULL-EXP7": ("title", "description", "bullet"),
+    "FULL-EXP8": ("title", "brand", "description", "bullet"),
+}
+STAGE10_NEW = tuple(name for name in STAGE10_CONDITIONS if name not in CONDITIONS)
+STAGE10 = False
 PILOT_NAME = {"FULL-EXP1": "PILOT-EXP1", "FULL-EXP2": "PILOT-EXP2", "FULL-EXP5": "PILOT-EXP5"}
 NB06_VOCAB_SHA = "d01859e99c159ea49d01b1fc8d28135804aa182813137839352ef1e0d49449f8"
 NB06_SGD = dict(loss="log_loss", penalty="l2", alpha=1e-5, max_iter=30, tol=1e-3, random_state=42,
@@ -82,6 +96,7 @@ class Monitor:
         self.stage_name = "start"
         self.samples, self.timings, self.checks, self.matrices = [], [], [], []
         self.extra = {"command": command, "python": platform.python_version()}
+        self.trim_working_set = None
         self._stop = threading.Event()
         self._lock = threading.Lock()
         threading.Thread(target=self._run, daemon=True).start()
@@ -96,6 +111,10 @@ class Monitor:
     def _run(self):
         while not self._stop.is_set():
             rss, avail = self._sample()
+            if (self.trim_working_set is not None and self.stage_name == "sgd_fit"
+                    and avail < (FLOOR_GIB + 0.15) * GIB and self.trim_working_set()):
+                self.extra["working_set_trims"] = self.extra.get("working_set_trims", 0) + 1
+                rss, avail = self._sample()
             if avail < FLOOR_GIB * GIB:
                 self.extra["status"] = "aborted_low_memory"
                 self.extra["abort_detail"] = f"available={avail / GIB:.2f} GiB rss={rss / GIB:.2f} GiB stage={self.stage_name}"
@@ -201,8 +220,12 @@ def tfidf_parameters(base, max_features):
 def load_rows(mon, reference, pilot=False):
     columns = ["example_id", "query_id", "query_group", "query", "query_normalized",
                *KEY, "esci_label", "analysis_split"]
-    eligible = pd.read_parquet(DATA / "us_matches_split.parquet", columns=columns,
-                               filters=[("analysis_split", "in", ["train", "validation"])])
+    path = (DATA / "us_matches_split.parquet").resolve(strict=True)
+    eligible = pd.read_parquet(path, columns=columns,
+                               filters=[("analysis_split", "in", ["train", "validation"])],
+                               use_threads=not STAGE10)
+    if STAGE10:
+        mon.extra["matches_read"] = str(path)
     assignments = eligible[["example_id", "analysis_split"]].sort_values("example_id")
     split_hash = hashlib.sha256(pd.util.hash_pandas_object(assignments, index=False).values.tobytes()).hexdigest()
     mon.check("Train/validation assignments equal archived split hash", split_hash == reference["split_sha256"])
@@ -222,16 +245,49 @@ def load_rows(mon, reference, pilot=False):
         mon.check("Pilot train row/label order equals archived hashes",
                   array_digest(train["example_id"].to_numpy()) == reference["train_row_order_sha256"]
                   and array_digest(train["esci_label"].to_numpy()) == reference["train_label_order_sha256"])
+    if STAGE10:
+        mon.check("Training IDs are unique", train["example_id"].is_unique)
+        mon.extra["row_order_sha256"] = {
+            split: array_digest(frame["example_id"].to_numpy())
+            for split, frame in (("train", train), ("validation", validation))
+        }
+        mon.extra["label_order_sha256"] = {
+            split: array_digest(frame["esci_label"].to_numpy())
+            for split, frame in (("train", train), ("validation", validation))
+        }
+        train = train.drop(columns=["query_id", "query_normalized"])
+        validation = validation.drop(columns=["query_id", "query_normalized"])
     return train, validation
 
 
-def load_field(field_column, frames):
+def load_field(field_column, frames, mon=None):
     """Read only one prepared product field for the products used by the given frames."""
     ids = pd.concat([frame["product_id"] for frame in frames]).unique().tolist()
-    catalog = ds.dataset(DATA / "us_products_prepared.parquet", format="parquet")
-    table = catalog.to_table(columns=KEY + [field_column],
-                             filter=(ds.field("product_locale") == "us") & ds.field("product_id").isin(ids))
-    products = table.to_pandas()
+    path = (DATA / "us_products_prepared.parquet").resolve(strict=True)
+    columns = KEY + [field_column]
+    if STAGE10:
+        parquet = pq.ParquetFile(path, memory_map=True)
+        value_set = pa.array(ids, type=parquet.schema_arrow.field("product_id").type)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        text_path = CACHE / f"{mon.command}_{field_column}_{sum(map(len, frames))}.arrow"
+        schema = pa.schema([parquet.schema_arrow.field(column) for column in columns])
+        with pa.OSFile(str(text_path), "wb") as stream, pa.ipc.new_file(stream, schema) as writer:
+            for batch in parquet.iter_batches(batch_size=8192, columns=columns, use_threads=False):
+                ids_in_batch = batch.column("product_id")
+                eligible = pc.and_(pc.equal(batch.column("product_locale"), "us"),
+                                   pc.is_in(ids_in_batch, value_set=value_set))
+                writer.write_batch(batch.select(columns).filter(eligible))
+        parquet.close()
+        with pa.memory_map(str(text_path)) as stream:
+            table = pa.ipc.open_file(stream).read_all()
+        pa.default_memory_pool().release_unused()
+    else:
+        catalog = ds.dataset(path, format="parquet")
+        predicate = (ds.field("product_locale") == "us") & ds.field("product_id").isin(ids)
+        table = catalog.to_table(columns=columns, filter=predicate)
+    if STAGE10:
+        mon.extra["products_read_path"] = str(path)
+    products = table.to_pandas(types_mapper=pd.ArrowDtype) if STAGE10 else table.to_pandas()
     del table
     require(not products.duplicated(KEY).any(), "Duplicate catalog keys")
     index = pd.MultiIndex.from_frame(products[KEY])
@@ -261,10 +317,39 @@ def weighted_documents(train, texts, train_positions):
     queries = train["query"].value_counts(sort=False)
     counts = np.bincount(train_positions, minlength=len(texts))
     used = np.flatnonzero(counts)
+    if STAGE10:
+        # Keep long product strings Arrow-backed. One document per product with
+        # its occurrence count yields the same DF and TF as deduplicating by text.
+        present = texts.ne("").to_numpy(dtype=bool)
+        used = used[present[used]]
+        query_docs = pd.Series(queries.index, dtype=texts.dtype)
+        docs = WeightedTexts(query_docs, texts, used)
+        weights = np.concatenate([queries.to_numpy(dtype=np.int64), counts[used]])
+        return docs, weights, 2 * len(train)
     products = pd.Series(counts[used], index=texts.take(used).to_numpy()).groupby(level=0, sort=False).sum()
     docs = pd.concat([queries, products])
     docs = docs[docs.index != ""]          # empty documents add samples but no terms
     return docs.index.to_numpy(dtype=object), docs.to_numpy(dtype=np.int64), 2 * len(train)
+
+
+class WeightedTexts:
+    """Read each fit chunk from the original Arrow text buffers."""
+
+    def __init__(self, queries, products, positions):
+        self.queries = queries
+        self.products = products
+        self.positions = positions
+
+    def __len__(self):
+        return len(self.queries) + len(self.positions)
+
+    def __getitem__(self, chunk):
+        boundary = len(self.queries)
+        start, stop, _ = chunk.indices(len(self))
+        start_product = max(0, start - boundary)
+        stop_product = max(0, stop - boundary)
+        return [*self.queries.iloc[start:min(stop, boundary)],
+                *self.products.take(self.positions[start_product:stop_product])]
 
 
 def counting_vectorizer(parameters):
@@ -504,7 +589,7 @@ def write_block(directory, builder, rows, texts, positions, mon, chunk=50_000):
     return meta
 
 
-def assemble_from_disk(blocks, example_ids, chunk=50_000):
+def assemble_from_disk(blocks, example_ids, chunk=50_000, backing=None):
     """Equivalent of esci_features.assemble for on-disk blocks, without full-size temporaries."""
     for block in blocks:
         require(np.array_equal(block.example_ids, example_ids), f"Misaligned block {block.dir.name}")
@@ -514,21 +599,35 @@ def assemble_from_disk(blocks, example_ids, chunk=50_000):
     np.cumsum(lengths, out=indptr[1:])
     nnz, width = int(indptr[-1]), sum(block.shape[1] for block in blocks)
     index_dtype = np.int32 if max(nnz, width) < 2**31 else np.int64
-    data = np.empty(nnz, dtype=np.float32)
-    indices = np.empty(nnz, dtype=index_dtype)
-    for start in range(0, rows, chunk):
-        stop = min(start + chunk, rows)
-        parts = [block.rows(start, stop) for block in blocks]
-        piece = parts[0] if len(parts) == 1 else sparse.hstack(parts, format="csr", dtype=np.float32)
-        lo, hi = indptr[start], indptr[stop]
-        require(piece.nnz == hi - lo, "Assembled chunk size differs")
-        data[lo:hi] = piece.data
-        indices[lo:hi] = piece.indices
-        del parts, piece
+    with ExitStack() as files:
+        if backing is None:
+            data = np.empty(nnz, dtype=np.float32)
+            indices = np.empty(nnz, dtype=index_dtype)
+        else:
+            data_file = files.enter_context((backing / "data.bin").open("wb"))
+            index_file = files.enter_context((backing / "indices.bin").open("wb"))
+        for start in range(0, rows, chunk):
+            stop = min(start + chunk, rows)
+            parts = [block.rows(start, stop) for block in blocks]
+            piece = parts[0] if len(parts) == 1 else sparse.hstack(parts, format="csr", dtype=np.float32)
+            lo, hi = indptr[start], indptr[stop]
+            require(piece.nnz == hi - lo, "Assembled chunk size differs")
+            require(np.isfinite(piece.data).all(), "Assembled chunk contains nonfinite values")
+            if backing is None:
+                data[lo:hi] = piece.data
+                indices[lo:hi] = piece.indices
+            else:
+                piece.data.tofile(data_file)
+                piece.indices.astype(index_dtype, copy=False).tofile(index_file)
+            del parts, piece
+    if backing is not None:
+        # Map the completed files for SGD after closing the streaming writers.
+        data = np.memmap(backing / "data.bin", mode="r+", shape=(nnz,), dtype=np.float32)
+        indices = np.memmap(backing / "indices.bin", mode="r+", shape=(nnz,), dtype=index_dtype)
     matrix = sparse.csr_matrix((data, indices, indptr.astype(index_dtype)), shape=(rows, width), copy=False)
     require(np.shares_memory(matrix.data, data) and np.shares_memory(matrix.indices, indices),
             "CSR constructor copied the preallocated arrays")
-    require(matrix.dtype == np.float32 and np.isfinite(matrix.data).all(), "Assembled matrix not finite float32")
+    require(matrix.dtype == np.float32, "Assembled matrix is not float32")
     return matrix
 
 
@@ -538,8 +637,13 @@ def block_dir(scope, field, split):
 
 # --------------------------------------------------------------------------- commands
 def protected_paths():
-    paths = [ROOT / "README.md", ROOT / "requirements.txt", *(ROOT / "docs").glob("*")]
-    paths += [p for p in (ROOT / "scripts").glob("*.py") if p.name != "run_full_experiments.py"]
+    paths = [ROOT / "requirements.txt", *(ROOT / "docs").glob("*")]
+    if not STAGE10:
+        paths.append(ROOT / "README.md")
+    editable_scripts = {"run_full_experiments.py", "stage10_results.py"} if STAGE10 else {"run_full_experiments.py"}
+    paths += [p for p in (ROOT / "scripts").glob("*.py") if p.name not in editable_scripts]
+    if STAGE10:
+        paths += [p for p in (ROOT / "pilot_validation_3121").glob("*") if p.is_file()]
     for directory in ("notebooks", "reports"):
         paths += [p for p in (ROOT / directory).rglob("*") if p.is_file() and OUT not in p.parents]
     paths += [p for p in (ROOT / "data").glob("*.parquet")] + [p for p in DATA.glob("*") if p.is_file()]
@@ -646,7 +750,7 @@ def cmd_subset_check(args):
     field_column, max_features = FIELDS[args.field]
     parameters = tfidf_parameters(reference["tfidf"], max_features)
     with mon.stage("read_field"):
-        texts, (pos_train,) = load_field(field_column, [train])
+        texts, (pos_train,) = load_field(field_column, [train], mon)
     docs, weights, n_docs = weighted_documents(train, texts, pos_train)
     vectorizer, stats = exact_fit(args.field, parameters, docs, weights, n_docs, mon, CACHE / "tmp_counts")
     exact_record = vocabulary_record(vectorizer, field_column, max_features)
@@ -657,8 +761,27 @@ def cmd_subset_check(args):
         direct.fit(text_frame(train, texts, pos_train, field_column))
     direct_record = vocabulary_record(direct.vectorizer, field_column, max_features)
     mon.extra.update({"rows": len(train), "fraction": args.frac, "exact_fit": stats})
-    mon.check(f"{args.field} {args.frac:.0%} full-train prefix ({len(train):,} rows): exact fit equals scikit-learn",
+    mon.check(f"{args.field} {args.frac:.1%} full-train prefix ({len(train):,} rows): exact fit equals scikit-learn",
               all(direct_record[k] == exact_record[k] for k in ("vocabulary_sha256", "idf_sha256")))
+    if STAGE10:
+        sample = train.iloc[:32]
+        ids = sample["example_id"].to_numpy()
+        sample_blocks = {}
+        with tempfile.TemporaryDirectory(dir=CACHE) as path:
+            directory = Path(path)
+            for name, (column, _) in FIELDS.items():
+                sample_texts, (positions,) = load_field(column, [sample], mon)
+                builder = FieldFeatures(name, reference["tfidf"])
+                builder.fit(text_frame(sample, sample_texts, positions, column))
+                write_block(directory / name, builder, sample, sample_texts, positions, mon, chunk=7)
+                sample_blocks[name] = DiskCSR(directory / name)
+            for name, fields in STAGE10_CONDITIONS.items():
+                selected = [sample_blocks[field] for field in fields]
+                expected = sparse.hstack([block.rows(0, len(ids)) for block in selected], format="csr")
+                matrix = assemble_from_disk(selected, ids, chunk=7, backing=directory)
+                mon.check(f"{name}: sample IDs, width and feature values match selected blocks",
+                          matrix.shape == expected.shape and csr_digest(matrix) == csr_digest(expected))
+                del matrix
     mon.save()
 
 
@@ -671,17 +794,18 @@ def cmd_blocks(args):
     with mon.stage("read_rows"):
         train, validation = load_rows(mon, reference)
     with mon.stage("read_field"):
-        texts, (pos_train, pos_val) = load_field(field_column, [train, validation])
+        texts, (pos_train, pos_val) = load_field(field_column, [train, validation], mon)
     mon.extra["products_read"] = len(texts)
     with mon.stage("weighted_documents"):
         docs, weights, n_docs = weighted_documents(train, texts, pos_train)
-    vectorizer, stats = exact_fit(name, parameters, docs, weights, n_docs, mon, CACHE / "tmp_counts")
+    vectorizer, stats = exact_fit(name, parameters, docs, weights, n_docs, mon, CACHE / "tmp_counts",
+                                  chunk=5_000 if STAGE10 else 20_000)
     del docs, weights
     gc.collect()
     record = vocabulary_record(vectorizer, field_column, max_features)
     mon.extra["exact_fit"] = stats
     mon.extra["vocabulary"] = {k: v for k, v in record.items() if k not in ("vocabulary", "idf")}
-    if name == "title":
+    if name == "title" and not STAGE10:
         mon.record("title: full-train vocabulary equals notebook 06 (sha256)", record["vocabulary_sha256"] == NB06_VOCAB_SHA,
                    f"new={record['vocabulary_sha256']} nb06={NB06_VOCAB_SHA}")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -691,7 +815,8 @@ def cmd_blocks(args):
     builder.vectorizer = vectorizer
     for split, rows, pos in (("train", train, pos_train), ("validation", validation, pos_val)):
         with mon.stage(f"transform_{split}"):
-            meta = write_block(block_dir("full", name, split), builder, rows, texts, pos, mon)
+            meta = write_block(block_dir("full", name, split), builder, rows, texts, pos, mon,
+                               chunk=8_192 if STAGE10 else 50_000)
         mon.matrix(name, split, meta=meta)
         mon.extra[f"{split}_block"] = meta
         mon.extra[f"{split}_missing_rows"] = int(np.load(block_dir("full", name, split) / "missing.npy").sum())
@@ -756,37 +881,86 @@ def cmd_reference(_):
 
 def cmd_condition(args):
     name = args.name
-    fields = CONDITIONS[name]
+    fields = (STAGE10_CONDITIONS if STAGE10 else CONDITIONS)[name]
     mon = Monitor(f"condition_{name}")
+    if STAGE10 and os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        kernel = ctypes.WinDLL("kernel32")
+        kernel.GetCurrentProcess.restype = wintypes.HANDLE
+        trim = ctypes.WinDLL("psapi").EmptyWorkingSet
+        trim.argtypes = (wintypes.HANDLE,)
+        trim.restype = wintypes.BOOL
+        process = kernel.GetCurrentProcess()
+        mon.trim_working_set = lambda: trim(process)
     reference = reference_config()
+    verified = None
+    if STAGE10:
+        verified = json.loads((OUT / "verified_blocks.json").read_text(encoding="utf-8"))
     train_blocks = [DiskCSR(block_dir("full", f, "train")) for f in fields]
-    need = sum(b.meta["nnz"] for b in train_blocks) * 8 / GIB + OVERHEAD_GIB
+    if STAGE10:
+        mon.check("Train CSR metadata matches verified blocks",
+                  all(block.meta == verified["blocks"][field]["train_block"]
+                      for field, block in zip(fields, train_blocks)))
+        mon.extra["verified_blocks_sha256"] = file_sha(OUT / "verified_blocks.json")
+    matrix_bytes = sum(b.meta["nnz"] for b in train_blocks) * 8
+    need = 0.5 if STAGE10 else OVERHEAD_GIB + matrix_bytes / GIB
     available = psutil.virtual_memory().available / GIB
     mon.extra.update({"preflight_need_gib": need, "preflight_available_gib": available})
+    if STAGE10:
+        disk_free = shutil.disk_usage(CACHE).free
+        mon.extra.update({"train_data_indices_bytes": matrix_bytes, "disk_free_bytes": disk_free})
+        mon.check("Free disk for assembled training CSR", disk_free >= matrix_bytes + GIB)
     mon.check(f"Pre-flight memory: need {need:.2f} GiB + floor {FLOOR_GIB} GiB <= available {available:.2f} GiB",
               need + FLOOR_GIB <= available)
     labels = np.load(CACHE / "full" / "train_labels.npy")
     ids = train_blocks[0].example_ids
-    with mon.stage("assemble_train"):
-        matrix = assemble_from_disk(train_blocks, ids)
-    mon.matrix(name, "train", matrix)
+    if STAGE10:
+        mon.check("Train ID and label order remain verified",
+                  array_digest(ids) == verified["row_order_sha256"]["train"]
+                  and array_digest(labels.astype(object)) == verified["label_order_sha256"]["train"])
     model = SGDClassifier(**reference["models"]["balanced"])
     mon.check("Archived Balanced SGD parameters", model.get_params() == reference["models"]["balanced"])
     caught = []
     with threadpool_limits(limits=reference["numeric_thread_limit"]):
-        with mon.stage("sgd_fit"):
-            with warnings.catch_warnings(record=True) as caught:
-                warnings.simplefilter("always")
-                model.fit(matrix, labels)
-        del matrix
-        gc.collect()
+        with tempfile.TemporaryDirectory(dir=CACHE) if STAGE10 else nullcontext() as backing:
+            with mon.stage("assemble_train"):
+                matrix = assemble_from_disk(train_blocks, ids, chunk=8_192 if STAGE10 else 50_000,
+                                            backing=Path(backing) if backing else None)
+            mon.matrix(name, "train", matrix)
+            try:
+                with mon.stage("sgd_fit"):
+                    with warnings.catch_warnings(record=True) as caught:
+                        warnings.simplefilter("always")
+                        model.fit(matrix, labels)
+            finally:
+                del matrix
+                gc.collect()
         validation_blocks = [DiskCSR(block_dir("full", f, "validation")) for f in fields]
-        with mon.stage("assemble_validation"):
-            matrix = assemble_from_disk(validation_blocks, validation_blocks[0].example_ids)
-        mon.matrix(name, "validation", matrix)
-        with mon.stage("predict"):
-            prediction = model.predict(matrix)
-        del matrix
+        if STAGE10:
+            validation_ids = validation_blocks[0].example_ids
+            mon.check("Validation CSR metadata and IDs match verified blocks",
+                      all(block.meta == verified["blocks"][field]["validation_block"]
+                          and np.array_equal(block.example_ids, validation_ids)
+                          for field, block in zip(fields, validation_blocks)))
+            nnz = sum(block.meta["nnz"] for block in validation_blocks)
+            rows = len(validation_ids)
+            mon.matrix(name, "validation", meta={"shape": [rows, model.n_features_in_], "nnz": nnz,
+                                                "csr_bytes": 8 * nnz + 4 * (rows + 1)})
+            with mon.stage("predict"):
+                prediction = np.concatenate([
+                    model.predict(sparse.hstack([block.rows(start, min(start + 8192, rows))
+                                                 for block in validation_blocks], format="csr"))
+                    for start in range(0, rows, 8192)
+                ])
+        else:
+            with mon.stage("assemble_validation"):
+                matrix = assemble_from_disk(validation_blocks, validation_blocks[0].example_ids)
+            mon.matrix(name, "validation", matrix)
+            with mon.stage("predict"):
+                prediction = model.predict(matrix)
+            del matrix
     MODELS.mkdir(parents=True, exist_ok=True)
     np.savez(MODELS / f"{name}.npz", coef=model.coef_, intercept=model.intercept_, classes=model.classes_,
              n_iter=np.array(model.n_iter_), t=np.array(model.t_))
@@ -798,6 +972,18 @@ def cmd_condition(args):
     mon.extra.update({"n_iter": int(model.n_iter_), "warnings": len(caught),
                       "model_sha256": file_sha(MODELS / f"{name}.npz")})
     mon.check(f"{name}: prediction count", len(prediction) == len(validation_blocks[0].example_ids))
+    if STAGE10:
+        saved = pd.read_csv(ROOT / "reports/09_full/validation_predictions.csv",
+                            usecols=["example_id", "query_group", "gercek_etiket"])
+        mon.check("Validation IDs and labels equal stage 09 in order",
+                  np.array_equal(saved["example_id"], validation_blocks[0].example_ids)
+                  and np.array_equal(saved["gercek_etiket"], np.load(CACHE / "full/validation_labels.npy")))
+        saved[name] = prediction
+        saved.to_csv(OUT / f"validation_predictions_{name}.csv", index=False)
+        from run_feature_pilot import evaluate
+        metrics, _, _, _ = evaluate(saved["gercek_etiket"], prediction)
+        mon.extra["validation_metrics"] = metrics
+        mon.extra["predictions_sha256"] = file_sha(OUT / f"validation_predictions_{name}.csv")
     mon.save()
 
 
@@ -1003,23 +1189,36 @@ def cmd_evaluate(_):
 
 
 def main():
+    global STAGE10, OUT, LOGS, MODELS, CACHE, FLOOR_GIB
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--stage", choices=("09", "10"), default="09")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("init").set_defaults(func=cmd_init)
     sub.add_parser("regress").set_defaults(func=cmd_regress)
     s = sub.add_parser("subset-check")
-    s.add_argument("--field", default="bullet", choices=["title", "brand", "bullet"])
+    s.add_argument("--field", default="bullet", choices=FIELDS)
     s.add_argument("--frac", type=float, default=0.2)
     s.set_defaults(func=cmd_subset_check)
     b = sub.add_parser("blocks")
-    b.add_argument("--field", required=True, choices=["title", "brand", "bullet"])
+    b.add_argument("--field", required=True, choices=FIELDS)
     b.set_defaults(func=cmd_blocks)
     sub.add_parser("reference").set_defaults(func=cmd_reference)
     c = sub.add_parser("condition")
-    c.add_argument("--name", required=True, choices=["FULL-EXP1", "FULL-EXP2", "FULL-EXP5"])
+    c.add_argument("--name", required=True, choices=STAGE10_CONDITIONS)
     c.set_defaults(func=cmd_condition)
     sub.add_parser("evaluate").set_defaults(func=cmd_evaluate)
     args = parser.parse_args()
+    if args.stage == "10":
+        STAGE10 = True
+        OUT = ROOT / "reports/10_full"
+        LOGS, MODELS = OUT / "logs", OUT / "models"
+        CACHE = ROOT / "data/cache_10"
+        # Stage 10 maps the largest arrays onto disk and uses smaller Arrow/CSR chunks.
+        FLOOR_GIB = 0.25
+        if args.command not in ("init", "subset-check", "blocks", "condition"):
+            parser.error("Stage 10 uses its own verification and evaluation workflow")
+    elif getattr(args, "field", None) == "description" or getattr(args, "name", None) in STAGE10_NEW:
+        parser.error("This field or condition requires --stage 10")
     args.func(args)
 
 

@@ -1,0 +1,9 @@
+﻿field,split,rows,missing
+title,train,92928,0
+title,validation,140016,0
+brand,train,92928,4707
+brand,validation,140016,6251
+description,train,92928,47434
+description,validation,140016,70448
+bullet,train,92928,11469
+bullet,validation,140016,16397

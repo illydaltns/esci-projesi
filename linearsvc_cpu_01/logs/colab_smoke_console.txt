@@ -1,0 +1,7 @@
+Linux RAM effective: 12.67 GiB total, 11.21 GiB available
+[smoke_LinearSVC:verify_inputs] 20.8s peak RSS 0.63 GiB
+{'hardware': {'platform': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'processor': 'x86_64', 'physical_cores': 1, 'logical_cores': 2, 'ram_bytes': 13605818368, 'available_ram_bytes': 11773591552, 'swap_free_bytes': 0, 'free_disk_bytes': 105701335040, 'gpu_probe': '', 'compute_device': 'cpu', 'numeric_threads': 4}, 'provenance': 'verified', 'model': 'LinearSVC', 'scope': 'smoke', 'plan_sha256': 'dfbcd211c95fcb37108d545803f3861e3c37c7ad4e530d3f185580526a935197', 'parameters': {'C': 1.0, 'class_weight': 'balanced', 'dual': False, 'fit_intercept': True, 'intercept_scaling': 1, 'loss': 'squared_hinge', 'max_iter': 1000, 'multi_class': 'ovr', 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001, 'verbose': False}, 'fit_rows': 4096, 'feature_count': 320002, 'stored_entries': 1287476, 'source_csr_bytes': 10316196, 'fit_csr_bytes': 15466100, 'fit_data_dtype': 'float64', 'fit_index_dtype': 'int32', 'liblinear_node_bytes': 20730688}
+[smoke_LinearSVC:assemble_train] 0.0s peak RSS 0.39 GiB
+[smoke_LinearSVC:fit] 10.0s peak RSS 0.38 GiB
+[smoke_LinearSVC:verify_inputs] 20.3s peak RSS 0.69 GiB
+[smoke_LinearSVC:predict] 0.0s peak RSS 0.42 GiB

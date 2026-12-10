@@ -1,0 +1,25 @@
+{
+  "extra": {
+    "command": "init",
+    "python": "3.12.1",
+    "protected_files": 238,
+    "status": "ok",
+    "os_peak_working_set_mib": 168.28125,
+    "sampled_peak_rss_mib": 161.0,
+    "min_system_available_mib": 1532.1953125,
+    "seconds_total": 3.4424748000019463
+  },
+  "timings": [
+    {
+      "command": "init",
+      "stage": "protected_hashes",
+      "seconds": 3.106412900000578,
+      "rss_before_mib": 160.4453125,
+      "rss_after_mib": 161.0,
+      "sampled_peak_rss_mib": 161.0,
+      "min_system_available_mib": 1532.1953125
+    }
+  ],
+  "checks": [],
+  "matrices": []
+}

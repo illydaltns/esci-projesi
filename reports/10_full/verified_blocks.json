@@ -1,0 +1,209 @@
+{
+  "blocks": {
+    "title": {
+      "vocabulary": {
+        "field": "product_title_clean",
+        "max_features": 50000,
+        "size": 50000,
+        "vocabulary_sha256": "e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5",
+        "idf_sha256": "5cd8089047003060ac090b86b339eb65687d95ad7d283b3d4cfd049ca18f18ac"
+      },
+      "train_block": {
+        "shape": [
+          1253047,
+          200000
+        ],
+        "nnz": 61294276,
+        "index_dtype": "int32",
+        "csr_bytes": 495366400,
+        "sha256": "8d757eb10eaa915566211d302bf60401373f06b390d1ec281ae0a8f2e658e6a3"
+      },
+      "validation_block": {
+        "shape": [
+          140016,
+          200000
+        ],
+        "nnz": 6763190,
+        "index_dtype": "int32",
+        "csr_bytes": 54665588,
+        "sha256": "99fb7cbb19dc16237bc6a14dbda1931646b79a3395cb8dd68153cf12902fce3b"
+      }
+    },
+    "brand": {
+      "vocabulary": {
+        "field": "product_brand_clean",
+        "max_features": 10000,
+        "size": 10000,
+        "vocabulary_sha256": "bc734b2a756c9a0842727c856d7b7c81615a9573390804c1ad994c780952131b",
+        "idf_sha256": "fcd358565cf141bfe269a8e6d3534291b3b817baf2b582a96cd111c97dc9154f"
+      },
+      "train_block": {
+        "shape": [
+          1253047,
+          30001
+        ],
+        "nnz": 8112386,
+        "index_dtype": "int32",
+        "csr_bytes": 69911280,
+        "sha256": "a9f575f8e69db7e62ff5e56f53f1c5bd2782628bf5ee1a8ba46860cd2fd1cecd"
+      },
+      "validation_block": {
+        "shape": [
+          140016,
+          30001
+        ],
+        "nnz": 892163,
+        "index_dtype": "int32",
+        "csr_bytes": 7697372,
+        "sha256": "e1c28dba5a1c27a5e572af4ac430ea1e0e1ef600d9507451ab2ca41695391858"
+      }
+    },
+    "description": {
+      "vocabulary": {
+        "field": "product_description_clean",
+        "max_features": 50000,
+        "size": 50000,
+        "vocabulary_sha256": "ce55b4383774133717cc5225d4cf34127a0a6d3c2c9c065e6e84998e8746f51d",
+        "idf_sha256": "9fb3fc1864de1c47cfcf6bef7197a6b48896dff48bd7f09b13318886ec6d2967"
+      },
+      "train_block": {
+        "shape": [
+          1253047,
+          150001
+        ],
+        "nnz": 169381439,
+        "index_dtype": "int32",
+        "csr_bytes": 1360063704,
+        "sha256": "b2945621d8026c5e931c0654a8a951198d6892de05e1fba32667a434e7484a81"
+      },
+      "validation_block": {
+        "shape": [
+          140016,
+          150001
+        ],
+        "nnz": 18878410,
+        "index_dtype": "int32",
+        "csr_bytes": 151587348,
+        "sha256": "54d53aac9464a6464674b662eb7e95c6c023b0983c9cd7a09ed9d36c2593be55"
+      }
+    },
+    "bullet": {
+      "vocabulary": {
+        "field": "product_bullet_point_clean",
+        "max_features": 30000,
+        "size": 30000,
+        "vocabulary_sha256": "26a1bd65aac87d483437fe97e300a210230b9db86e54ac60b7dea9ae31500bff",
+        "idf_sha256": "1a41889a58d7c84facbc988a958ba1b8b35dfb34d0be3b6f6acfd9ad1e5072fc"
+      },
+      "train_block": {
+        "shape": [
+          1253047,
+          90001
+        ],
+        "nnz": 262180010,
+        "index_dtype": "int32",
+        "csr_bytes": 2102452272,
+        "sha256": "7c8be9ee8b97745e2b7b8045b139c7feb936d1ff4cb048f9c83d88529247f80a"
+      },
+      "validation_block": {
+        "shape": [
+          140016,
+          90001
+        ],
+        "nnz": 29236444,
+        "index_dtype": "int32",
+        "csr_bytes": 234451620,
+        "sha256": "96c97d07081aec3451da3531eacdc314179eddcd5dd039f3ca7a0e16a3a94dce"
+      }
+    }
+  },
+  "row_order_sha256": {
+    "train": "263fbda9bb1e21d235cdf3f78b7603acef64ac66648d30952d09269abd278ead",
+    "validation": "05dae777b671946af4f748ac92dfa46729f0c86efd41b3addd9de1eda1907c97"
+  },
+  "label_order_sha256": {
+    "train": "4fbe6bd092522a8fe9994713ee53a5e1ec16f414e5eb808963e9b251ed71ef8b",
+    "validation": "c813395926e95ce0699fab17a8631dde38ebb297bbeb7c4ede7cdbe88a27faa1"
+  },
+  "stage09_comparison": {
+    "title": {
+      "equal": true,
+      "differences": {}
+    },
+    "brand": {
+      "equal": true,
+      "differences": {}
+    },
+    "bullet": {
+      "equal": false,
+      "differences": {
+        "vocabulary": {
+          "stage09": {
+            "field": "product_bullet_point_clean",
+            "max_features": 30000,
+            "size": 30000,
+            "vocabulary_sha256": "1c13bf3838840e5aa01f50d5d6ba7349839f941e5c992d96c33fbf9718c89997",
+            "idf_sha256": "f3193916c4bc9408ca33da403ebd708e53df6f7da9ac4e2786dda4f8c59444e4"
+          },
+          "stage10": {
+            "field": "product_bullet_point_clean",
+            "max_features": 30000,
+            "size": 30000,
+            "vocabulary_sha256": "26a1bd65aac87d483437fe97e300a210230b9db86e54ac60b7dea9ae31500bff",
+            "idf_sha256": "1a41889a58d7c84facbc988a958ba1b8b35dfb34d0be3b6f6acfd9ad1e5072fc"
+          }
+        },
+        "train_block": {
+          "stage09": {
+            "shape": [
+              1253047,
+              90001
+            ],
+            "nnz": 262178179,
+            "index_dtype": "int32",
+            "csr_bytes": 2102437624,
+            "sha256": "7410582f0d7546e8bd03bf7680d79f0510c0d1db012f1cb4308ac49498b511c0"
+          },
+          "stage10": {
+            "shape": [
+              1253047,
+              90001
+            ],
+            "nnz": 262180010,
+            "index_dtype": "int32",
+            "csr_bytes": 2102452272,
+            "sha256": "7c8be9ee8b97745e2b7b8045b139c7feb936d1ff4cb048f9c83d88529247f80a"
+          }
+        },
+        "validation_block": {
+          "stage09": {
+            "shape": [
+              140016,
+              90001
+            ],
+            "nnz": 29235688,
+            "index_dtype": "int32",
+            "csr_bytes": 234445572,
+            "sha256": "1347b5b4612c6687cfd60718a38742baf4445a2bad57cca16ed06fe1c1b1b06e"
+          },
+          "stage10": {
+            "shape": [
+              140016,
+              90001
+            ],
+            "nnz": 29236444,
+            "index_dtype": "int32",
+            "csr_bytes": 234451620,
+            "sha256": "96c97d07081aec3451da3531eacdc314179eddcd5dd039f3ca7a0e16a3a94dce"
+          }
+        }
+      }
+    }
+  },
+  "balanced_weights": {
+    "E": 0.35874609058729084,
+    "S": 1.2713545048701298,
+    "C": 12.023556843478929,
+    "I": 2.917319333209164
+  }
+}

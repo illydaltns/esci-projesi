@@ -1,0 +1,502 @@
+Linux RAM effective: 12.67 GiB total, 11.31 GiB available
+[LinearSVC_fit:verify_inputs] 20.1s peak RSS 0.64 GiB
+{'hardware': {'platform': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'processor': 'x86_64', 'physical_cores': 1, 'logical_cores': 2, 'ram_bytes': 13605818368, 'available_ram_bytes': 11887833088, 'swap_free_bytes': 0, 'free_disk_bytes': 105700569088, 'gpu_probe': '', 'compute_device': 'cpu', 'numeric_threads': 4}, 'provenance': 'verified', 'model': 'LinearSVC', 'scope': 'full', 'plan_sha256': 'dfbcd211c95fcb37108d545803f3861e3c37c7ad4e530d3f185580526a935197', 'parameters': {'C': 1.0, 'class_weight': 'balanced', 'dual': False, 'fit_intercept': True, 'intercept_scaling': 1, 'loss': 'squared_hinge', 'max_iter': 1000, 'multi_class': 'ovr', 'penalty': 'l2', 'random_state': 42, 'tol': 0.0001, 'verbose': True}, 'fit_rows': 1253047, 'feature_count': 320002, 'stored_entries': 331586672, 'source_csr_bytes': 2657705568, 'fit_csr_bytes': 3984052256, 'fit_data_dtype': 'float64', 'fit_index_dtype': 'int32', 'liblinear_node_bytes': 5345484256}
+[LinearSVC_fit:assemble_train] 23.1s peak RSS 0.45 GiB
+[LibLinear]iter  1 act 5.213e+05 pre 5.213e+05 delta 3.455e-01 f 1.540e+06 |g| 3.018e+06 CG   1
+cg reaches trust region boundary
+iter  2 act 3.556e+04 pre 3.556e+04 delta 1.094e+00 f 1.019e+06 |g| 1.222e+05 CG   1
+cg reaches trust region boundary
+iter  3 act 6.863e+04 pre 6.860e+04 delta 1.638e+00 f 9.834e+05 |g| 1.504e+05 CG   2
+cg reaches trust region boundary
+iter  4 act 7.236e+04 pre 7.262e+04 delta 2.270e+00 f 9.148e+05 |g| 7.637e+04 CG   3
+cg reaches trust region boundary
+iter  5 act 8.003e+04 pre 7.997e+04 delta 4.008e+00 f 8.424e+05 |g| 6.658e+04 CG   3
+cg reaches trust region boundary
+iter  6 act 8.358e+04 pre 8.159e+04 delta 6.677e+00 f 7.624e+05 |g| 3.640e+04 CG   3
+cg reaches trust region boundary
+iter  7 act 5.990e+04 pre 8.583e+04 delta 5.629e+00 f 6.788e+05 |g| 5.500e+04 CG   4
+iter  8 act 4.380e+04 pre 4.313e+04 delta 5.629e+00 f 6.189e+05 |g| 1.777e+05 CG   2
+cg reaches trust region boundary
+iter  9 act 5.024e+04 pre 4.955e+04 delta 7.741e+00 f 5.751e+05 |g| 2.853e+04 CG   4
+cg reaches trust region boundary
+iter 10 act 5.445e+04 pre 5.621e+04 delta 8.325e+00 f 5.249e+05 |g| 6.050e+04 CG   6
+cg reaches trust region boundary
+iter 11 act 5.545e+04 pre 5.271e+04 delta 9.524e+00 f 4.704e+05 |g| 7.021e+04 CG   6
+cg reaches trust region boundary
+iter 12 act 4.748e+04 pre 4.496e+04 delta 1.032e+01 f 4.150e+05 |g| 6.684e+04 CG   8
+iter 13 act 2.567e+03 pre 2.630e+03 delta 1.032e+01 f 3.675e+05 |g| 1.569e+05 CG   1
+cg reaches trust region boundary
+iter 14 act 3.815e+04 pre 3.859e+04 delta 1.136e+01 f 3.649e+05 |g| 1.544e+04 CG   7
+cg reaches trust region boundary
+iter 15 act 3.690e+04 pre 3.725e+04 delta 1.246e+01 f 3.268e+05 |g| 4.804e+04 CG   9
+cg reaches trust region boundary
+iter 16 act 3.209e+04 pre 3.282e+04 delta 1.332e+01 f 2.899e+05 |g| 3.315e+04 CG  10
+cg reaches trust region boundary
+iter 17 act 2.481e+04 pre 2.772e+04 delta 1.332e+01 f 2.578e+05 |g| 2.724e+04 CG  11
+cg reaches trust region boundary
+iter 18 act 2.539e+04 pre 2.654e+04 delta 1.333e+01 f 2.330e+05 |g| 1.998e+04 CG  11
+cg reaches trust region boundary
+iter 19 act 1.856e+04 pre 1.993e+04 delta 1.333e+01 f 2.076e+05 |g| 1.741e+04 CG  12
+cg reaches trust region boundary
+iter 20 act 1.669e+04 pre 1.798e+04 delta 1.333e+01 f 1.890e+05 |g| 1.106e+04 CG  12
+cg reaches trust region boundary
+iter 21 act 1.315e+04 pre 1.449e+04 delta 1.333e+01 f 1.723e+05 |g| 7.877e+03 CG  13
+cg reaches trust region boundary
+iter 22 act 1.221e+04 pre 1.357e+04 delta 1.333e+01 f 1.592e+05 |g| 5.484e+03 CG  13
+cg reaches trust region boundary
+iter 23 act 9.517e+03 pre 1.086e+04 delta 1.333e+01 f 1.470e+05 |g| 4.774e+03 CG  15
+cg reaches trust region boundary
+iter 24 act 9.252e+03 pre 1.037e+04 delta 1.333e+01 f 1.375e+05 |g| 5.448e+03 CG  16
+cg reaches trust region boundary
+iter 25 act 7.173e+03 pre 8.442e+03 delta 1.333e+01 f 1.282e+05 |g| 3.520e+03 CG  16
+cg reaches trust region boundary
+iter 26 act 6.608e+03 pre 7.595e+03 delta 1.333e+01 f 1.210e+05 |g| 5.147e+03 CG  17
+cg reaches trust region boundary
+iter 27 act 5.046e+03 pre 6.375e+03 delta 1.333e+01 f 1.144e+05 |g| 4.348e+03 CG  17
+cg reaches trust region boundary
+iter 28 act 5.048e+03 pre 6.029e+03 delta 1.333e+01 f 1.094e+05 |g| 5.135e+03 CG  18
+cg reaches trust region boundary
+iter 29 act 4.211e+03 pre 4.922e+03 delta 1.333e+01 f 1.043e+05 |g| 5.025e+03 CG  19
+cg reaches trust region boundary
+iter 30 act 3.347e+03 pre 4.067e+03 delta 1.333e+01 f 1.001e+05 |g| 4.655e+03 CG  22
+cg reaches trust region boundary
+iter 31 act 2.663e+03 pre 3.471e+03 delta 1.333e+01 f 9.677e+04 |g| 5.075e+03 CG  23
+cg reaches trust region boundary
+iter 32 act 2.305e+03 pre 3.089e+03 delta 1.078e+01 f 9.411e+04 |g| 5.307e+03 CG  25
+cg reaches trust region boundary
+iter 33 act 1.751e+03 pre 2.323e+03 delta 1.078e+01 f 9.181e+04 |g| 5.447e+03 CG  25
+cg reaches trust region boundary
+iter 34 act 1.241e+03 pre 1.772e+03 delta 8.356e+00 f 9.006e+04 |g| 4.121e+03 CG  28
+cg reaches trust region boundary
+iter 35 act 1.082e+03 pre 1.370e+03 delta 8.356e+00 f 8.881e+04 |g| 3.929e+03 CG  28
+cg reaches trust region boundary
+iter 36 act 6.337e+02 pre 9.170e+02 delta 6.432e+00 f 8.773e+04 |g| 2.441e+03 CG  28
+cg reaches trust region boundary
+iter 37 act 5.399e+02 pre 7.401e+02 delta 5.076e+00 f 8.710e+04 |g| 2.203e+03 CG  29
+cg reaches trust region boundary
+iter 38 act 3.543e+02 pre 4.860e+02 delta 4.010e+00 f 8.656e+04 |g| 1.845e+03 CG  27
+cg reaches trust region boundary
+iter 39 act 2.417e+02 pre 3.201e+02 delta 4.010e+00 f 8.620e+04 |g| 1.293e+03 CG  25
+cg reaches trust region boundary
+iter 40 act 1.529e+02 pre 2.504e+02 delta 2.901e+00 f 8.596e+04 |g| 7.543e+02 CG  25
+cg reaches trust region boundary
+iter 41 act 1.915e+02 pre 2.137e+02 delta 2.901e+00 f 8.581e+04 |g| 6.975e+02 CG  25
+cg reaches trust region boundary
+iter 42 act 5.782e+01 pre 1.294e+02 delta 1.878e+00 f 8.562e+04 |g| 3.872e+02 CG  23
+cg reaches trust region boundary
+iter 43 act 1.156e+02 pre 1.326e+02 delta 1.878e+00 f 8.556e+04 |g| 4.675e+02 CG  20
+cg reaches trust region boundary
+iter 44 act 2.270e+01 pre 6.923e+01 delta 1.124e+00 f 8.544e+04 |g| 3.754e+02 CG  19
+cg reaches trust region boundary
+iter 45 act 6.967e+01 pre 7.656e+01 delta 1.124e+00 f 8.542e+04 |g| 3.842e+02 CG  16
+cg reaches trust region boundary
+iter 46 act 3.309e+01 pre 3.265e+01 delta 1.196e+00 f 8.535e+04 |g| 1.182e+02 CG  14
+cg reaches trust region boundary
+iter 47 act 3.636e+01 pre 3.702e+01 delta 1.246e+00 f 8.532e+04 |g| 1.470e+02 CG  17
+cg reaches trust region boundary
+iter 48 act 3.473e+01 pre 3.461e+01 delta 1.252e+00 f 8.528e+04 |g| 1.333e+02 CG  18
+cg reaches trust region boundary
+iter 49 act 3.545e+01 pre 3.628e+01 delta 1.271e+00 f 8.525e+04 |g| 2.095e+02 CG  19
+cg reaches trust region boundary
+iter 50 act 3.432e+01 pre 3.466e+01 delta 1.353e+00 f 8.521e+04 |g| 1.728e+02 CG  19
+cg reaches trust region boundary
+iter 51 act 3.125e+01 pre 3.212e+01 delta 1.384e+00 f 8.518e+04 |g| 1.558e+02 CG  19
+cg reaches trust region boundary
+iter 52 act 3.246e+01 pre 3.348e+01 delta 1.464e+00 f 8.515e+04 |g| 2.025e+02 CG  22
+cg reaches trust region boundary
+iter 53 act 2.712e+01 pre 2.888e+01 delta 1.464e+00 f 8.511e+04 |g| 2.308e+02 CG  22
+cg reaches trust region boundary
+iter 54 act 2.782e+01 pre 3.036e+01 delta 1.464e+00 f 8.509e+04 |g| 2.241e+02 CG  24
+cg reaches trust region boundary
+iter 55 act 2.469e+01 pre 2.706e+01 delta 1.464e+00 f 8.506e+04 |g| 2.119e+02 CG  25
+cg reaches trust region boundary
+iter 56 act 2.096e+01 pre 2.417e+01 delta 1.464e+00 f 8.503e+04 |g| 2.069e+02 CG  26
+iter 57 act 2.648e+00 pre 2.646e+00 delta 1.464e+00 f 8.501e+04 |g| 1.113e+03 CG   2
+cg reaches trust region boundary
+iter 58 act 1.608e+01 pre 1.961e+01 delta 1.464e+00 f 8.501e+04 |g| 1.048e+02 CG  28
+cg reaches trust region boundary
+iter 59 act 1.592e+01 pre 1.960e+01 delta 1.464e+00 f 8.499e+04 |g| 2.247e+02 CG  31
+cg reaches trust region boundary
+iter 60 act 1.309e+01 pre 1.713e+01 delta 1.464e+00 f 8.498e+04 |g| 2.181e+02 CG  33
+iter 61 act 7.689e+00 pre 7.702e+00 delta 1.464e+00 f 8.497e+04 |g| 4.940e+02 CG  14
+cg reaches trust region boundary
+iter 62 act 5.164e+00 pre 8.456e+00 delta 1.064e+00 f 8.496e+04 |g| 4.684e+01 CG  29
+cg reaches trust region boundary
+iter 63 act 8.010e+00 pre 1.063e+01 delta 1.064e+00 f 8.495e+04 |g| 2.320e+02 CG  37
+cg reaches trust region boundary
+iter 64 act 6.196e+00 pre 7.349e+00 delta 1.064e+00 f 8.494e+04 |g| 1.799e+02 CG  40
+cg reaches trust region boundary
+iter 65 act 2.755e+00 pre 5.363e+00 delta 7.177e-01 f 8.494e+04 |g| 8.217e+01 CG  43
+cg reaches trust region boundary
+iter 66 act 4.322e+00 pre 4.856e+00 delta 7.177e-01 f 8.494e+04 |g| 1.440e+02 CG  46
+cg reaches trust region boundary
+iter 67 act 1.829e+00 pre 2.068e+00 delta 7.177e-01 f 8.493e+04 |g| 3.547e+01 CG  47
+cg reaches trust region boundary
+iter 68 act 9.351e-01 pre 1.511e+00 delta 5.224e-01 f 8.493e+04 |g| 3.026e+01 CG  51
+cg reaches trust region boundary
+iter 69 act 1.148e+00 pre 1.169e+00 delta 5.224e-01 f 8.493e+04 |g| 2.190e+01 CG  64
+cg reaches trust region boundary
+iter 70 act 1.687e-01 pre 3.574e-01 delta 3.422e-01 f 8.493e+04 |g| 1.965e+01 CG  75
+iter 71 act 2.299e-01 pre 2.506e-01 delta 3.422e-01 f 8.493e+04 |g| 8.885e+00 CG 130
+iter  1 act 4.132e+04 pre 4.122e+04 delta 2.293e+00 f 6.931e+05 |g| 1.986e+05 CG   3
+cg reaches trust region boundary
+iter  2 act 2.265e+04 pre 2.268e+04 delta 2.930e+00 f 6.518e+05 |g| 1.963e+04 CG   4
+cg reaches trust region boundary
+iter  3 act 2.250e+04 pre 2.248e+04 delta 4.747e+00 f 6.291e+05 |g| 1.802e+04 CG   4
+cg reaches trust region boundary
+iter  4 act 2.078e+04 pre 2.082e+04 delta 5.122e+00 f 6.066e+05 |g| 1.195e+04 CG   4
+cg reaches trust region boundary
+iter  5 act 2.612e+04 pre 2.592e+04 delta 5.884e+00 f 5.858e+05 |g| 1.921e+04 CG   5
+cg reaches trust region boundary
+iter  6 act 2.373e+04 pre 2.388e+04 delta 7.535e+00 f 5.597e+05 |g| 1.495e+04 CG   6
+cg reaches trust region boundary
+iter  7 act 1.789e+04 pre 1.898e+04 delta 7.535e+00 f 5.360e+05 |g| 1.188e+04 CG   6
+cg reaches trust region boundary
+iter  8 act 2.150e+04 pre 2.169e+04 delta 7.866e+00 f 5.181e+05 |g| 1.641e+04 CG   9
+cg reaches trust region boundary
+iter  9 act 1.830e+04 pre 1.827e+04 delta 8.954e+00 f 4.966e+05 |g| 1.472e+04 CG   9
+cg reaches trust region boundary
+iter 10 act 1.513e+04 pre 1.498e+04 delta 9.624e+00 f 4.783e+05 |g| 1.848e+04 CG   9
+cg reaches trust region boundary
+iter 11 act 1.479e+04 pre 1.504e+04 delta 1.025e+01 f 4.632e+05 |g| 9.807e+03 CG  10
+cg reaches trust region boundary
+iter 12 act 1.213e+04 pre 1.245e+04 delta 1.025e+01 f 4.484e+05 |g| 8.578e+03 CG  11
+cg reaches trust region boundary
+iter 13 act 1.205e+04 pre 1.215e+04 delta 1.059e+01 f 4.363e+05 |g| 8.375e+03 CG  12
+cg reaches trust region boundary
+iter 14 act 9.970e+03 pre 1.032e+04 delta 1.110e+01 f 4.242e+05 |g| 6.978e+03 CG  13
+cg reaches trust region boundary
+iter 15 act 8.489e+03 pre 8.814e+03 delta 1.127e+01 f 4.142e+05 |g| 5.135e+03 CG  14
+iter 16 act 2.628e+03 pre 2.635e+03 delta 1.127e+01 f 4.057e+05 |g| 3.028e+04 CG   5
+cg reaches trust region boundary
+iter 17 act 5.646e+03 pre 5.767e+03 delta 1.205e+01 f 4.031e+05 |g| 2.717e+03 CG  13
+cg reaches trust region boundary
+iter 18 act 5.773e+03 pre 6.909e+03 delta 1.205e+01 f 3.975e+05 |g| 2.975e+03 CG  17
+cg reaches trust region boundary
+iter 19 act 6.613e+03 pre 6.844e+03 delta 1.205e+01 f 3.917e+05 |g| 5.139e+03 CG  19
+cg reaches trust region boundary
+iter 20 act 4.963e+03 pre 5.248e+03 delta 1.205e+01 f 3.851e+05 |g| 3.088e+03 CG  19
+cg reaches trust region boundary
+iter 21 act 4.522e+03 pre 4.721e+03 delta 1.231e+01 f 3.801e+05 |g| 3.423e+03 CG  22
+cg reaches trust region boundary
+iter 22 act 3.609e+03 pre 3.770e+03 delta 1.231e+01 f 3.756e+05 |g| 3.403e+03 CG  23
+cg reaches trust region boundary
+iter 23 act 3.028e+03 pre 3.295e+03 delta 1.231e+01 f 3.720e+05 |g| 2.205e+03 CG  25
+cg reaches trust region boundary
+iter 24 act 2.699e+03 pre 2.902e+03 delta 1.231e+01 f 3.690e+05 |g| 1.928e+03 CG  26
+iter 25 act 6.089e+02 pre 6.065e+02 delta 1.231e+01 f 3.663e+05 |g| 1.035e+04 CG   6
+cg reaches trust region boundary
+iter 26 act 1.587e+03 pre 1.833e+03 delta 1.231e+01 f 3.657e+05 |g| 1.038e+03 CG  25
+cg reaches trust region boundary
+iter 27 act 1.963e+03 pre 2.075e+03 delta 1.231e+01 f 3.641e+05 |g| 1.167e+03 CG  31
+cg reaches trust region boundary
+iter 28 act 1.095e+03 pre 1.561e+03 delta 9.536e+00 f 3.621e+05 |g| 1.178e+03 CG  34
+cg reaches trust region boundary
+iter 29 act 1.361e+03 pre 1.442e+03 delta 9.536e+00 f 3.610e+05 |g| 1.419e+03 CG  37
+cg reaches trust region boundary
+iter 30 act 6.387e+02 pre 7.829e+02 delta 9.536e+00 f 3.596e+05 |g| 7.159e+02 CG  39
+cg reaches trust region boundary
+iter 31 act 7.120e+02 pre 7.439e+02 delta 9.536e+00 f 3.590e+05 |g| 9.778e+02 CG  41
+cg reaches trust region boundary
+iter 32 act 4.682e+02 pre 5.012e+02 delta 9.536e+00 f 3.583e+05 |g| 5.224e+02 CG  45
+cg reaches trust region boundary
+iter 33 act 3.650e+02 pre 3.743e+02 delta 9.536e+00 f 3.578e+05 |g| 5.957e+02 CG  51
+cg reaches trust region boundary
+iter 34 act 2.285e+02 pre 2.317e+02 delta 9.536e+00 f 3.575e+05 |g| 2.968e+02 CG  62
+iter 35 act 1.377e+00 pre 1.377e+00 delta 9.536e+00 f 3.572e+05 |g| 2.920e+03 CG   1
+cg reaches trust region boundary
+iter 36 act 1.169e+02 pre 1.186e+02 delta 9.536e+00 f 3.572e+05 |g| 2.247e+02 CG 101
+iter 37 act 1.115e+01 pre 1.109e+01 delta 9.536e+00 f 3.571e+05 |g| 6.027e+01 CG 165
+iter 38 act 1.832e-01 pre 1.831e-01 delta 9.536e+00 f 3.571e+05 |g| 6.302e+00 CG 188
+iter  1 act 4.927e+05 pre 4.927e+05 delta 3.473e-01 f 1.459e+06 |g| 2.837e+06 CG   1
+cg reaches trust region boundary
+iter  2 act 2.106e+04 pre 2.106e+04 delta 1.389e+00 f 9.663e+05 |g| 6.674e+04 CG   1
+cg reaches trust region boundary
+iter  3 act 5.400e+04 pre 5.400e+04 delta 2.177e+00 f 9.452e+05 |g| 8.652e+04 CG   2
+cg reaches trust region boundary
+iter  4 act 3.602e+04 pre 3.584e+04 delta 2.381e+00 f 8.912e+05 |g| 3.547e+04 CG   3
+cg reaches trust region boundary
+iter  5 act 3.315e+04 pre 3.336e+04 delta 2.569e+00 f 8.552e+05 |g| 3.534e+04 CG   3
+cg reaches trust region boundary
+iter  6 act 3.530e+04 pre 3.500e+04 delta 3.100e+00 f 8.220e+05 |g| 5.309e+04 CG   4
+cg reaches trust region boundary
+iter  7 act 2.864e+04 pre 3.005e+04 delta 3.432e+00 f 7.867e+05 |g| 2.152e+04 CG   4
+cg reaches trust region boundary
+iter  8 act 3.444e+04 pre 3.403e+04 delta 4.644e+00 f 7.581e+05 |g| 3.006e+04 CG   5
+cg reaches trust region boundary
+iter  9 act 2.987e+04 pre 3.016e+04 delta 5.588e+00 f 7.236e+05 |g| 2.058e+04 CG   5
+cg reaches trust region boundary
+iter 10 act 3.860e+04 pre 3.835e+04 delta 8.139e+00 f 6.938e+05 |g| 2.651e+04 CG   6
+cg reaches trust region boundary
+iter 11 act 2.907e+04 pre 2.977e+04 delta 8.281e+00 f 6.552e+05 |g| 2.583e+04 CG   6
+cg reaches trust region boundary
+iter 12 act 3.193e+04 pre 3.485e+04 delta 8.281e+00 f 6.261e+05 |g| 4.521e+04 CG   9
+cg reaches trust region boundary
+iter 13 act 3.300e+04 pre 3.251e+04 delta 9.200e+00 f 5.942e+05 |g| 4.312e+04 CG  10
+cg reaches trust region boundary
+iter 14 act 2.265e+04 pre 2.373e+04 delta 9.529e+00 f 5.612e+05 |g| 2.867e+04 CG  11
+cg reaches trust region boundary
+iter 15 act 2.153e+04 pre 2.117e+04 delta 9.821e+00 f 5.385e+05 |g| 3.099e+04 CG  11
+cg reaches trust region boundary
+iter 16 act 1.860e+04 pre 1.931e+04 delta 9.821e+00 f 5.170e+05 |g| 2.981e+04 CG  12
+cg reaches trust region boundary
+iter 17 act 1.811e+04 pre 1.779e+04 delta 1.104e+01 f 4.984e+05 |g| 2.648e+04 CG  13
+cg reaches trust region boundary
+iter 18 act 1.474e+04 pre 1.462e+04 delta 1.202e+01 f 4.803e+05 |g| 2.155e+04 CG  13
+cg reaches trust region boundary
+iter 19 act 1.369e+04 pre 1.356e+04 delta 1.220e+01 f 4.655e+05 |g| 1.140e+04 CG  14
+cg reaches trust region boundary
+iter 20 act 1.339e+04 pre 1.338e+04 delta 1.262e+01 f 4.519e+05 |g| 2.476e+04 CG  17
+cg reaches trust region boundary
+iter 21 act 1.193e+04 pre 1.186e+04 delta 1.364e+01 f 4.385e+05 |g| 1.774e+04 CG  17
+cg reaches trust region boundary
+iter 22 act 1.056e+04 pre 1.043e+04 delta 1.486e+01 f 4.265e+05 |g| 1.456e+04 CG  18
+cg reaches trust region boundary
+iter 23 act 9.688e+03 pre 9.579e+03 delta 1.575e+01 f 4.160e+05 |g| 1.296e+04 CG  20
+cg reaches trust region boundary
+iter 24 act 8.950e+03 pre 8.944e+03 delta 1.654e+01 f 4.063e+05 |g| 1.158e+04 CG  23
+cg reaches trust region boundary
+iter 25 act 7.963e+03 pre 7.916e+03 delta 1.724e+01 f 3.973e+05 |g| 1.063e+04 CG  24
+cg reaches trust region boundary
+iter 26 act 7.041e+03 pre 7.035e+03 delta 1.800e+01 f 3.894e+05 |g| 9.744e+03 CG  26
+cg reaches trust region boundary
+iter 27 act 6.078e+03 pre 6.037e+03 delta 1.882e+01 f 3.823e+05 |g| 8.415e+03 CG  29
+cg reaches trust region boundary
+iter 28 act 5.090e+03 pre 5.108e+03 delta 1.924e+01 f 3.762e+05 |g| 6.928e+03 CG  31
+cg reaches trust region boundary
+iter 29 act 4.291e+03 pre 4.295e+03 delta 1.962e+01 f 3.712e+05 |g| 6.023e+03 CG  36
+cg reaches trust region boundary
+iter 30 act 3.344e+03 pre 3.377e+03 delta 1.962e+01 f 3.669e+05 |g| 4.936e+03 CG  41
+cg reaches trust region boundary
+iter 31 act 2.589e+03 pre 2.623e+03 delta 1.962e+01 f 3.635e+05 |g| 3.996e+03 CG  45
+cg reaches trust region boundary
+iter 32 act 1.830e+03 pre 1.850e+03 delta 1.967e+01 f 3.609e+05 |g| 2.568e+03 CG  53
+cg reaches trust region boundary
+iter 33 act 1.148e+03 pre 1.170e+03 delta 1.967e+01 f 3.591e+05 |g| 6.365e+02 CG  65
+cg reaches trust region boundary
+iter 34 act 5.973e+02 pre 6.125e+02 delta 1.967e+01 f 3.580e+05 |g| 1.447e+03 CG 103
+iter 35 act 6.494e+01 pre 6.500e+01 delta 1.967e+01 f 3.574e+05 |g| 5.441e+02 CG  61
+iter 36 act 2.611e+01 pre 2.622e+01 delta 1.967e+01 f 3.573e+05 |g| 1.052e+02 CG 164
+iter 37 act 5.538e-01 pre 5.534e-01 delta 1.967e+01 f 3.573e+05 |g| 2.780e+01 CG 139
+iter  1 act 3.563e+05 pre 3.563e+05 delta 3.090e-01 f 1.320e+06 |g| 2.306e+06 CG   1
+cg reaches trust region boundary
+iter  2 act 1.241e+04 pre 1.241e+04 delta 4.997e-01 f 9.636e+05 |g| 5.815e+04 CG   1
+cg reaches trust region boundary
+iter  3 act 1.316e+04 pre 1.316e+04 delta 1.240e+00 f 9.512e+05 |g| 6.583e+04 CG   2
+cg reaches trust region boundary
+iter  4 act 1.860e+04 pre 1.860e+04 delta 1.602e+00 f 9.380e+05 |g| 2.715e+04 CG   3
+cg reaches trust region boundary
+iter  5 act 2.194e+04 pre 2.194e+04 delta 2.619e+00 f 9.194e+05 |g| 3.404e+04 CG   3
+cg reaches trust region boundary
+iter  6 act 2.433e+04 pre 2.431e+04 delta 3.995e+00 f 8.975e+05 |g| 1.714e+04 CG   4
+cg reaches trust region boundary
+iter  7 act 2.345e+04 pre 2.357e+04 delta 4.044e+00 f 8.732e+05 |g| 1.908e+04 CG   5
+cg reaches trust region boundary
+iter  8 act 3.131e+04 pre 3.212e+04 delta 4.716e+00 f 8.497e+05 |g| 3.055e+04 CG   5
+cg reaches trust region boundary
+iter  9 act 2.470e+04 pre 2.480e+04 delta 5.768e+00 f 8.184e+05 |g| 2.176e+04 CG   6
+cg reaches trust region boundary
+iter 10 act 2.316e+04 pre 2.352e+04 delta 6.210e+00 f 7.937e+05 |g| 1.621e+04 CG   6
+cg reaches trust region boundary
+iter 11 act 2.211e+04 pre 2.426e+04 delta 6.210e+00 f 7.706e+05 |g| 2.157e+04 CG   9
+cg reaches trust region boundary
+iter 12 act 2.264e+04 pre 2.318e+04 delta 6.716e+00 f 7.485e+05 |g| 4.091e+04 CG   9
+cg reaches trust region boundary
+iter 13 act 1.930e+04 pre 2.016e+04 delta 7.535e+00 f 7.258e+05 |g| 1.709e+04 CG  10
+cg reaches trust region boundary
+iter 14 act 1.810e+04 pre 1.819e+04 delta 8.539e+00 f 7.065e+05 |g| 1.844e+04 CG  10
+cg reaches trust region boundary
+iter 15 act 1.482e+04 pre 1.758e+04 delta 8.539e+00 f 6.884e+05 |g| 1.670e+04 CG  11
+cg reaches trust region boundary
+iter 16 act 1.759e+04 pre 1.846e+04 delta 8.631e+00 f 6.736e+05 |g| 2.207e+04 CG  12
+cg reaches trust region boundary
+iter 17 act 1.324e+04 pre 1.384e+04 delta 8.631e+00 f 6.560e+05 |g| 1.678e+04 CG  13
+cg reaches trust region boundary
+iter 18 act 1.320e+04 pre 1.351e+04 delta 9.270e+00 f 6.428e+05 |g| 1.783e+04 CG  13
+cg reaches trust region boundary
+iter 19 act 8.915e+03 pre 1.083e+04 delta 9.270e+00 f 6.296e+05 |g| 2.078e+04 CG  15
+cg reaches trust region boundary
+iter 20 act 1.088e+04 pre 1.159e+04 delta 9.270e+00 f 6.206e+05 |g| 9.179e+03 CG  16
+cg reaches trust region boundary
+iter 21 act 7.818e+03 pre 9.201e+03 delta 9.270e+00 f 6.098e+05 |g| 1.178e+04 CG  17
+cg reaches trust region boundary
+iter 22 act 8.245e+03 pre 9.120e+03 delta 9.270e+00 f 6.019e+05 |g| 1.268e+04 CG  17
+cg reaches trust region boundary
+iter 23 act 6.988e+03 pre 7.447e+03 delta 9.270e+00 f 5.937e+05 |g| 9.879e+03 CG  18
+cg reaches trust region boundary
+iter 24 act 5.227e+03 pre 6.450e+03 delta 9.270e+00 f 5.867e+05 |g| 8.815e+03 CG  18
+cg reaches trust region boundary
+iter 25 act 5.954e+03 pre 6.612e+03 delta 9.270e+00 f 5.815e+05 |g| 8.414e+03 CG  19
+cg reaches trust region boundary
+iter 26 act 3.768e+03 pre 5.164e+03 delta 7.417e+00 f 5.755e+05 |g| 5.904e+03 CG  19
+cg reaches trust region boundary
+iter 27 act 4.285e+03 pre 4.991e+03 delta 7.417e+00 f 5.718e+05 |g| 6.210e+03 CG  19
+cg reaches trust region boundary
+iter 28 act 2.605e+03 pre 3.620e+03 delta 5.861e+00 f 5.675e+05 |g| 6.146e+03 CG  21
+cg reaches trust region boundary
+iter 29 act 2.960e+03 pre 3.421e+03 delta 5.861e+00 f 5.649e+05 |g| 5.372e+03 CG  19
+cg reaches trust region boundary
+iter 30 act 1.527e+03 pre 2.286e+03 delta 4.404e+00 f 5.619e+05 |g| 2.817e+03 CG  17
+cg reaches trust region boundary
+iter 31 act 2.101e+03 pre 2.347e+03 delta 4.404e+00 f 5.604e+05 |g| 3.193e+03 CG  18
+cg reaches trust region boundary
+iter 32 act 1.014e+03 pre 1.428e+03 delta 3.416e+00 f 5.583e+05 |g| 1.560e+03 CG  15
+cg reaches trust region boundary
+iter 33 act 1.390e+03 pre 1.562e+03 delta 3.416e+00 f 5.573e+05 |g| 2.607e+03 CG  16
+cg reaches trust region boundary
+iter 34 act 8.175e+02 pre 1.060e+03 delta 3.416e+00 f 5.559e+05 |g| 1.900e+03 CG  13
+cg reaches trust region boundary
+iter 35 act 1.146e+03 pre 1.263e+03 delta 3.416e+00 f 5.551e+05 |g| 2.161e+03 CG  16
+cg reaches trust region boundary
+iter 36 act 7.557e+02 pre 1.010e+03 delta 2.777e+00 f 5.539e+05 |g| 1.478e+03 CG  16
+cg reaches trust region boundary
+iter 37 act 9.202e+02 pre 1.029e+03 delta 2.777e+00 f 5.532e+05 |g| 1.917e+03 CG  16
+cg reaches trust region boundary
+iter 38 act 5.680e+02 pre 7.266e+02 delta 2.777e+00 f 5.522e+05 |g| 1.268e+03 CG  13
+cg reaches trust region boundary
+iter 39 act 7.712e+02 pre 8.822e+02 delta 2.777e+00 f 5.517e+05 |g| 1.811e+03 CG  16
+cg reaches trust region boundary
+iter 40 act 5.727e+02 pre 7.385e+02 delta 2.777e+00 f 5.509e+05 |g| 1.387e+03 CG  16
+cg reaches trust region boundary
+iter 41 act 7.188e+02 pre 8.299e+02 delta 2.777e+00 f 5.503e+05 |g| 1.632e+03 CG  16
+cg reaches trust region boundary
+iter 42 act 5.359e+02 pre 7.164e+02 delta 2.224e+00 f 5.496e+05 |g| 1.685e+03 CG  17
+cg reaches trust region boundary
+iter 43 act 6.242e+02 pre 6.988e+02 delta 2.224e+00 f 5.491e+05 |g| 1.853e+03 CG  16
+cg reaches trust region boundary
+iter 44 act 3.896e+02 pre 5.075e+02 delta 2.224e+00 f 5.485e+05 |g| 1.223e+03 CG  13
+cg reaches trust region boundary
+iter 45 act 5.093e+02 pre 5.807e+02 delta 2.224e+00 f 5.481e+05 |g| 1.408e+03 CG  15
+iter 46 act 6.935e+01 pre 6.942e+01 delta 2.224e+00 f 5.476e+05 |g| 9.964e+03 CG   2
+cg reaches trust region boundary
+iter 47 act 3.613e+02 pre 4.525e+02 delta 2.224e+00 f 5.475e+05 |g| 8.301e+02 CG  13
+cg reaches trust region boundary
+iter 48 act 4.976e+02 pre 5.782e+02 delta 2.224e+00 f 5.471e+05 |g| 1.560e+03 CG  16
+cg reaches trust region boundary
+iter 49 act 3.862e+02 pre 4.795e+02 delta 2.224e+00 f 5.466e+05 |g| 9.765e+02 CG  16
+cg reaches trust region boundary
+iter 50 act 4.619e+02 pre 5.384e+02 delta 2.224e+00 f 5.462e+05 |g| 1.135e+03 CG  16
+cg reaches trust region boundary
+iter 51 act 3.602e+02 pre 4.645e+02 delta 2.224e+00 f 5.458e+05 |g| 1.179e+03 CG  16
+cg reaches trust region boundary
+iter 52 act 4.552e+02 pre 5.277e+02 delta 2.224e+00 f 5.454e+05 |g| 1.265e+03 CG  17
+cg reaches trust region boundary
+iter 53 act 3.435e+02 pre 4.453e+02 delta 2.224e+00 f 5.450e+05 |g| 1.032e+03 CG  17
+cg reaches trust region boundary
+iter 54 act 4.371e+02 pre 5.092e+02 delta 2.224e+00 f 5.446e+05 |g| 1.100e+03 CG  17
+cg reaches trust region boundary
+iter 55 act 3.387e+02 pre 4.216e+02 delta 2.224e+00 f 5.442e+05 |g| 8.399e+02 CG  17
+cg reaches trust region boundary
+iter 56 act 3.793e+02 pre 4.539e+02 delta 2.224e+00 f 5.438e+05 |g| 1.001e+03 CG  17
+cg reaches trust region boundary
+iter 57 act 3.321e+02 pre 4.170e+02 delta 2.224e+00 f 5.435e+05 |g| 9.967e+02 CG  18
+cg reaches trust region boundary
+iter 58 act 3.556e+02 pre 4.348e+02 delta 2.224e+00 f 5.431e+05 |g| 1.095e+03 CG  18
+cg reaches trust region boundary
+iter 59 act 3.080e+02 pre 3.962e+02 delta 2.224e+00 f 5.428e+05 |g| 8.329e+02 CG  18
+cg reaches trust region boundary
+iter 60 act 3.405e+02 pre 4.183e+02 delta 2.224e+00 f 5.425e+05 |g| 1.388e+03 CG  18
+cg reaches trust region boundary
+iter 61 act 3.162e+02 pre 3.942e+02 delta 2.224e+00 f 5.421e+05 |g| 6.828e+02 CG  18
+cg reaches trust region boundary
+iter 62 act 2.802e+02 pre 3.637e+02 delta 2.224e+00 f 5.418e+05 |g| 8.374e+02 CG  18
+cg reaches trust region boundary
+iter 63 act 3.188e+02 pre 3.785e+02 delta 2.224e+00 f 5.415e+05 |g| 6.356e+02 CG  18
+cg reaches trust region boundary
+iter 64 act 2.399e+02 pre 3.289e+02 delta 1.766e+00 f 5.412e+05 |g| 8.316e+02 CG  18
+cg reaches trust region boundary
+iter 65 act 2.561e+02 pre 3.053e+02 delta 1.766e+00 f 5.410e+05 |g| 6.011e+02 CG  18
+cg reaches trust region boundary
+iter 66 act 1.847e+02 pre 2.417e+02 delta 1.766e+00 f 5.407e+05 |g| 6.285e+02 CG  17
+cg reaches trust region boundary
+iter 67 act 2.193e+02 pre 2.609e+02 delta 1.766e+00 f 5.405e+05 |g| 6.403e+02 CG  18
+cg reaches trust region boundary
+iter 68 act 1.895e+02 pre 2.358e+02 delta 1.766e+00 f 5.403e+05 |g| 6.307e+02 CG  17
+cg reaches trust region boundary
+iter 69 act 2.181e+02 pre 2.482e+02 delta 1.766e+00 f 5.401e+05 |g| 6.074e+02 CG  18
+cg reaches trust region boundary
+iter 70 act 1.848e+02 pre 2.209e+02 delta 1.766e+00 f 5.399e+05 |g| 6.949e+02 CG  18
+cg reaches trust region boundary
+iter 71 act 2.141e+02 pre 2.367e+02 delta 1.766e+00 f 5.397e+05 |g| 4.813e+02 CG  18
+cg reaches trust region boundary
+iter 72 act 1.641e+02 pre 2.022e+02 delta 1.766e+00 f 5.395e+05 |g| 6.614e+02 CG  18
+cg reaches trust region boundary
+iter 73 act 2.078e+02 pre 2.292e+02 delta 1.766e+00 f 5.393e+05 |g| 4.602e+02 CG  18
+cg reaches trust region boundary
+iter 74 act 1.488e+02 pre 1.879e+02 delta 1.766e+00 f 5.391e+05 |g| 5.684e+02 CG  18
+cg reaches trust region boundary
+iter 75 act 1.883e+02 pre 2.189e+02 delta 1.766e+00 f 5.390e+05 |g| 4.679e+02 CG  19
+cg reaches trust region boundary
+iter 76 act 1.432e+02 pre 1.857e+02 delta 1.766e+00 f 5.388e+05 |g| 5.667e+02 CG  19
+cg reaches trust region boundary
+iter 77 act 1.739e+02 pre 2.056e+02 delta 1.766e+00 f 5.387e+05 |g| 4.296e+02 CG  19
+cg reaches trust region boundary
+iter 78 act 1.364e+02 pre 1.764e+02 delta 1.766e+00 f 5.385e+05 |g| 4.506e+02 CG  19
+cg reaches trust region boundary
+iter 79 act 1.527e+02 pre 1.859e+02 delta 1.766e+00 f 5.383e+05 |g| 4.192e+02 CG  20
+iter 80 act 1.175e+02 pre 1.332e+02 delta 1.766e+00 f 5.382e+05 |g| 3.942e+03 CG  16
+cg reaches trust region boundary
+iter 81 act 1.339e+02 pre 1.371e+02 delta 1.787e+00 f 5.381e+05 |g| 3.615e+02 CG  18
+cg reaches trust region boundary
+iter 82 act 1.480e+02 pre 1.616e+02 delta 1.787e+00 f 5.379e+05 |g| 4.660e+02 CG  21
+iter 83 act 2.648e+01 pre 2.652e+01 delta 1.787e+00 f 5.378e+05 |g| 3.562e+03 CG   4
+cg reaches trust region boundary
+iter 84 act 1.268e+02 pre 1.324e+02 delta 1.787e+00 f 5.378e+05 |g| 3.508e+02 CG  18
+cg reaches trust region boundary
+iter 85 act 1.314e+02 pre 1.481e+02 delta 1.787e+00 f 5.376e+05 |g| 6.554e+02 CG  23
+cg reaches trust region boundary
+iter 86 act 1.364e+02 pre 1.591e+02 delta 1.787e+00 f 5.375e+05 |g| 5.236e+02 CG  23
+cg reaches trust region boundary
+iter 87 act 1.225e+02 pre 1.457e+02 delta 1.787e+00 f 5.374e+05 |g| 5.718e+02 CG  23
+cg reaches trust region boundary
+iter 88 act 1.242e+02 pre 1.475e+02 delta 1.787e+00 f 5.372e+05 |g| 3.686e+02 CG  24
+cg reaches trust region boundary
+iter 89 act 1.122e+02 pre 1.381e+02 delta 1.787e+00 f 5.371e+05 |g| 5.405e+02 CG  24
+cg reaches trust region boundary
+iter 90 act 1.240e+02 pre 1.383e+02 delta 1.787e+00 f 5.370e+05 |g| 3.592e+02 CG  24
+cg reaches trust region boundary
+iter 91 act 1.051e+02 pre 1.232e+02 delta 1.787e+00 f 5.369e+05 |g| 4.864e+02 CG  25
+cg reaches trust region boundary
+iter 92 act 1.225e+02 pre 1.295e+02 delta 1.790e+00 f 5.368e+05 |g| 3.607e+02 CG  25
+cg reaches trust region boundary
+iter 93 act 9.554e+01 pre 1.074e+02 delta 1.790e+00 f 5.367e+05 |g| 3.986e+02 CG  25
+cg reaches trust region boundary
+iter 94 act 1.119e+02 pre 1.158e+02 delta 1.833e+00 f 5.366e+05 |g| 3.253e+02 CG  25
+cg reaches trust region boundary
+iter 95 act 9.519e+01 pre 9.973e+01 delta 1.833e+00 f 5.365e+05 |g| 4.948e+02 CG  27
+cg reaches trust region boundary
+iter 96 act 1.038e+02 pre 1.057e+02 delta 1.972e+00 f 5.364e+05 |g| 1.411e+03 CG  26
+cg reaches trust region boundary
+iter 97 act 8.768e+01 pre 8.998e+01 delta 1.972e+00 f 5.363e+05 |g| 1.318e+03 CG  26
+iter 98 act 5.704e+00 pre 5.708e+00 delta 1.972e+00 f 5.362e+05 |g| 7.591e+03 CG   1
+cg reaches trust region boundary
+iter 99 act 9.625e+01 pre 9.737e+01 delta 2.107e+00 f 5.362e+05 |g| 3.456e+02 CG  28
+cg reaches trust region boundary
+iter 100 act 9.079e+01 pre 9.246e+01 delta 2.208e+00 f 5.361e+05 |g| 3.918e+02 CG  29
+cg reaches trust region boundary
+iter 101 act 9.177e+01 pre 9.264e+01 delta 2.322e+00 f 5.360e+05 |g| 3.756e+02 CG  30
+cg reaches trust region boundary
+iter 102 act 8.966e+01 pre 9.040e+01 delta 2.453e+00 f 5.359e+05 |g| 3.541e+02 CG  31
+cg reaches trust region boundary
+iter 103 act 8.553e+01 pre 8.604e+01 delta 2.565e+00 f 5.358e+05 |g| 3.270e+02 CG  32
+cg reaches trust region boundary
+iter 104 act 8.036e+01 pre 8.108e+01 delta 2.605e+00 f 5.357e+05 |g| 1.084e+03 CG  36
+cg reaches trust region boundary
+iter 105 act 7.771e+01 pre 7.816e+01 delta 2.716e+00 f 5.356e+05 |g| 3.297e+02 CG  38
+cg reaches trust region boundary
+iter 106 act 6.587e+01 pre 6.671e+01 delta 2.716e+00 f 5.355e+05 |g| 2.689e+02 CG  40
+cg reaches trust region boundary
+iter 107 act 6.209e+01 pre 6.257e+01 delta 2.772e+00 f 5.355e+05 |g| 3.207e+02 CG  43
+cg reaches trust region boundary
+iter 108 act 5.123e+01 pre 5.200e+01 delta 2.802e+00 f 5.354e+05 |g| 2.152e+02 CG  47
+cg reaches trust region boundary
+iter 109 act 4.165e+01 pre 4.249e+01 delta 2.802e+00 f 5.354e+05 |g| 1.769e+02 CG  51
+cg reaches trust region boundary
+iter 110 act 3.464e+01 pre 3.459e+01 delta 2.834e+00 f 5.353e+05 |g| 1.957e+02 CG  59
+cg reaches trust region boundary
+iter 111 act 2.310e+01 pre 2.448e+01 delta 2.834e+00 f 5.353e+05 |g| 1.295e+02 CG  69
+cg reaches trust region boundary
+iter 112 act 1.663e+01 pre 1.688e+01 delta 2.834e+00 f 5.353e+05 |g| 1.650e+02 CG  90
+iter 113 act 6.219e+00 pre 6.190e+00 delta 2.834e+00 f 5.353e+05 |g| 5.347e+01 CG 180
+[LinearSVC_fit:fit] 10249.7s peak RSS 8.19 GiB
+[LinearSVC_fit:save_model] 0.1s peak RSS 1.39 GiB

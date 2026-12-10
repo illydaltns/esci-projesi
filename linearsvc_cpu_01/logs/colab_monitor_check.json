@@ -1,0 +1,31 @@
+{
+  "extra": {
+    "command": "colab_monitor_check",
+    "python": "3.12.3",
+    "status": "ok",
+    "os_peak_working_set_mib": 390.171875,
+    "sampled_peak_rss_mib": 390.171875,
+    "min_system_available_mib": 11237.94140625,
+    "seconds_total": 1.1029233070000828
+  },
+  "timings": [
+    {
+      "command": "colab_monitor_check",
+      "stage": "linux_probe",
+      "seconds": 1.102187997000101,
+      "rss_before_mib": 390.15234375,
+      "rss_after_mib": 390.171875,
+      "sampled_peak_rss_mib": 390.171875,
+      "min_system_available_mib": 11237.94140625
+    }
+  ],
+  "checks": [
+    {
+      "command": "colab_monitor_check",
+      "check": "Linux RAM sampler and original floor active",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "matrices": []
+}
