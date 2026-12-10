@@ -1,0 +1,60 @@
+{
+  "model": "SGD-hinge-1e-06",
+  "params": {
+    "alpha": 1e-06,
+    "average": false,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "epsilon": 0.1,
+    "eta0": 0.01,
+    "fit_intercept": true,
+    "l1_ratio": 0.15,
+    "learning_rate": "optimal",
+    "loss": "hinge",
+    "max_iter": 30,
+    "n_iter_no_change": 5,
+    "n_jobs": 1,
+    "penalty": "l2",
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "tol": 0.001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "class_weights": {
+    "E": 0.35874609058729084,
+    "S": 1.2713545048701298,
+    "C": 12.023556843478929,
+    "I": 2.917319333209164
+  },
+  "plan_sha256": "2eb3b462bdca6511efa1cc5efff1f343c6dbeb686d6804abf5410341f3be0f43",
+  "model_sha256": "64c3f218654a31289bd379b9c7c1b60f129a5b08cdfb02459250f47c8b5cb198",
+  "predictions_sha256": "34cb5e9f935f102c795a62a3248b174befb91c82a7c67fe45b9525fd369e6f93",
+  "fit_seconds": 164.93555030000005,
+  "train_rows": 1253047,
+  "validation_rows": 140016,
+  "n_iter": 30,
+  "warnings": [
+    {
+      "category": "ConvergenceWarning",
+      "message": "Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit."
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.6213075648497315,
+    "macro_f1": 0.3887780632535849,
+    "weighted_f1": 0.6252233794945327,
+    "c_precision": 0.13511518015357354,
+    "c_recall": 0.29775463716238204,
+    "c_f1": 0.18588115794819707,
+    "e_recall": 0.7632710290008969,
+    "e_f1": 0.768695652173913,
+    "c_to_e_count": 1466,
+    "c_to_e": 0.4770582492678165,
+    "e_to_c_count": 3873,
+    "e_to_c": 0.03992906997123622,
+    "c_correct_count": 915
+  }
+}

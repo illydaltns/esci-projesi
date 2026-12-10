@@ -1,0 +1,7 @@
+model,validation_rows,unique_ids,identity_matches,predictions_valid,metrics_match,model_replay_verified
+FULL-EXP6,140016,True,True,True,True,True
+SGD-log_loss-1e-06,140016,True,True,True,True,
+SGD-log_loss-1e-04,140016,True,True,True,True,
+SGD-hinge-1e-06,140016,True,True,True,True,
+SGD-hinge-1e-05,140016,True,True,True,True,
+SGD-hinge-1e-04,140016,True,True,True,True,

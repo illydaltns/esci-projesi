@@ -267,3 +267,20 @@ if ($LASTEXITCODE -ne 0) { throw 'Sonuç doğrulaması başarısız' }
 ```
 
 Bir kesintiden sonra eksik modeli aynı `train --model` komutuyla çalıştırın. Karşılaştırma tabloları ve yerel adayların çalışma çıktıları `reports/11_models/` altındadır. [Aşama 11 raporu](reports/11_daha_guclu_modeller_raporu.md) · [Sonuç tablosu](reports/11_models/metrics.csv)
+
+
+### Aşama 12 — SGD hiperparametre optimizasyonu
+
+Sorgu, başlık, marka ve ürün özellikleri (bullet) için Aşama 10’da doğrulanmış FULL-EXP6 blokları kullanılır. Beş yeni ayar eğitim kümesinin tamamında denenir. Altıncı ayar olan FULL-EXP6’nın arşiv tahminleri doğrulanarak kullanılır. [Deney planı](reports/12_sgd/plan.json) · [Sonuç raporu](reports/12_sgd/rapor.md)
+
+Proje kökünden, Aşama 10’daki Python 3.12.1 ortamı, hazırlanmış Parquet girdileri ve doğrulanmış `data/cache_10/full/` bloklarıyla çalıştırın.
+
+```powershell
+$py = './data/.venv-3121/Scripts/python.exe'
+& $py -B scripts/run_stage12_sgd.py plan
+if ($LASTEXITCODE -ne 0) { throw 'Deney planı doğrulanamadı' }
+& $py -B scripts/run_stage12_sgd.py run
+if ($LASTEXITCODE -ne 0) { throw 'Deney veya sonuç doğrulaması kesildi' }
+```
+
+Kesinti sonrası aynı `run` komutu tamamlanmış adayların model ve tahmin dosyalarını denetler, eksik adaydan devam eder. Eğitim yapmadan kontrolleri, metrikleri ve seçimi yeniden üretmek için `& $py -B scripts/run_stage12_sgd.py summarize` komutunu kullanın. 13. aşama için model ve tahmin dosyasının yolu, tahmin sütunu ve dosya özetleri [seçim kaydında](reports/12_sgd/selected.json) yer alır. Resmî test 14. aşamada değerlendirilir.

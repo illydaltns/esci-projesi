@@ -10,3 +10,7 @@
 /scripts/run_stage11_linearsvc.py text eol=lf
 /scripts/run_feature_pilot.py text eol=lf
 /scripts/esci_features.py text eol=lf
+
+
+/reports/12_sgd/**/validation_predictions.csv -text
+/reports/12_sgd/plan.json -text
