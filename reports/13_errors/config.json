@@ -1,0 +1,22 @@
+{
+  "stage": "13 detailed error analysis",
+  "selected": "FULL-EXP6",
+  "baseline": "FULL-EXP1",
+  "predictions": "reports/10_full/validation_predictions.csv",
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "bootstrap_unit": "query_group",
+  "query_groups": 7489,
+  "cue_regex": "\\b(?:for|compatible|fits|replacement|refill|accessor(?:y|ies)|case|cover|charger|adapter|holder|mount|stand|strap|band|cable|filter|parts?)\\b",
+  "token_pattern": "(?u)\\b\\w\\w+\\b",
+  "official_test_used": false,
+  "group_errors": {
+    "groups": 7489,
+    "groups_with_c": 1041,
+    "groups_for_50pct_errors": 1539,
+    "groups_for_80pct_errors": 3232,
+    "groups_all_correct": 1210,
+    "groups_all_wrong": 90
+  },
+  "rows": 140016
+}

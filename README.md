@@ -6,7 +6,7 @@ Amazon Shopping Queries Dataset (ESCI) ile sorgu–ürün eşleşmelerini Exact 
 
 ## Güncel durum
 
-Veri keşfi, veri hazırlama, Dummy/SGD pilotu, sınıf ağırlığı ve tokenizasyon kontrolleri ile tam train sorgu+başlık baseline'ı tamamlandı. Aşama 07'de [deney protokolü](docs/deney_protokolu.md) ve hamdan veri hazırlama script'i eklendi. Ana özellik deneyleri, alternatif modeller ve nihai test değerlendirmesi ileriki aşamalarda yapılacak.
+Veri keşfi, veri hazırlama, Dummy/SGD pilotu, sınıf ağırlığı ve tokenizasyon kontrolleri ile tam train sorgu+başlık baseline'ı tamamlandı. Aşama 07'de [deney protokolü](docs/deney_protokolu.md) ve hamdan veri hazırlama script'i eklendi. Aşama 09–10'da sekiz alan koşulu tam veride tamamlandı, Aşama 11'de alternatif modeller, Aşama 12'de SGD ayar araması yapıldı ve FULL-EXP6 (sorgu + başlık + marka + bullet, doğrulama Macro-F1 0,4099) seçildi. Aşama 13'te ayrıntılı hata analizi yapıldı. Aşama 14'te seçilen model resmî testte bir kez değerlendirildi: Macro-F1 0,4044 (referans 0,3922; fark +1,22 puan, %95 GA [1,02; 1,42]). Aşama 15'te akademik makale yazıldı.
 
 ### Araştırma soruları
 
@@ -284,3 +284,32 @@ if ($LASTEXITCODE -ne 0) { throw 'Deney veya sonuç doğrulaması kesildi' }
 ```
 
 Kesinti sonrası aynı `run` komutu tamamlanmış adayların model ve tahmin dosyalarını denetler, eksik adaydan devam eder. Eğitim yapmadan kontrolleri, metrikleri ve seçimi yeniden üretmek için `& $py -B scripts/run_stage12_sgd.py summarize` komutunu kullanın. 13. aşama için model ve tahmin dosyasının yolu, tahmin sütunu ve dosya özetleri [seçim kaydında](reports/12_sgd/selected.json) yer alır. Resmî test 14. aşamada değerlendirilir.
+
+### Aşama 13 — Ayrıntılı hata analizi
+
+Seçilen FULL-EXP6 modelinin doğrulama hataları FULL-EXP1 ile karşılaştırılır: sınıf ve karışıklık tabloları, FULL-EXP1 → FULL-EXP6 geçişleri, 2³ tasarımında alan ana etkileri ve etkileşimleri (sorgu grubu bootstrap'i, 2.000 tekrar), hata dilimleri ve 80 örneğin elle incelenmesi. Model eğitilmez, resmî test okunmaz. [Aşama 13 raporu](reports/13_ayrintili_hata_analizi_raporu.md)
+
+Betik `reports/10_full/validation_predictions.csv` tahminlerini ve `data/processed/` altındaki ham ürün sütunlarını (başlık, marka, doluluk bayrakları) okur; çıktıları `reports/13_errors/` altına yazar. Temizlenmiş metin sütunlarını kullanmadığı için Python 3.12 ve 3.13 ile aynı sonucu verir. Süre yaklaşık 1 dakikadır.
+
+```powershell
+./.venv/Scripts/python.exe -B scripts/stage13_error_analysis.py
+```
+
+`samples_annotated.csv` dosyasındaki kategoriler elle atanmıştır; betik bu dosyayı yeniden üretmez.
+
+### Aşama 14 — Nihai test
+
+Seçilen FULL-EXP6 ve referans FULL-EXP1, kayıtlı sözlükler, IDF değerleri ve model katsayılarıyla resmî test bölümünde (425.762 eşleşme) bir kez değerlendirilir. Hiçbir şey yeniden eğitilmez. [Aşama 14 raporu](reports/14_nihai_test_raporu.md) · [Sonuçlar](reports/14_test/)
+
+```powershell
+./.venv/Scripts/python.exe -B scripts/stage14_test_evaluation.py verify --data-dir data/processed
+./.venv/Scripts/python.exe -B scripts/stage14_test_evaluation.py evaluate --data-dir data/processed
+```
+
+- `verify`, doğrulama bloklarının SHA-256 özetlerini 10. aşama kayıtlarıyla karşılaştırır ve iki modelin doğrulama tahminlerini arşivle 0 farkla yeniden üretmesini bekler. Python 3.13 ile hazırlanmış veri kopyasının bullet bloğu 10. aşamada farklı bulunduğundan bu kopyayla kontrolün başarısız olması beklenir; Python 3.12.1 ile hazırlanmış veri kullanın.
+- `evaluate`, yalnızca `verify` aynı veri klasörüyle geçtiyse çalışır ve `reports/14_test/test_predictions.csv` varsa yeniden çalışmayı reddeder. Test sonuçları kayıtlıdır; yeniden çalıştırmak gerekmez.
+- Süre bu makinede yaklaşık 4,5 dakikadır.
+
+### Aşama 15 — Akademik makale
+
+Makale [reports/15_akademik_makale.md](reports/15_akademik_makale.md) dosyasındadır. Yazar adları eklenmelidir.

@@ -1,0 +1,64 @@
+{
+  "stage": "14 official test evaluation",
+  "evaluated_once": true,
+  "models": {
+    "FULL-EXP1": {
+      "path": "reports/09_full/models/FULL-EXP1.npz",
+      "sha256": "32c270fc371e98e4fd1950a68a5d98838a2458e3e9ef18fe69939e2634a98a56",
+      "fields": [
+        "title"
+      ]
+    },
+    "FULL-EXP6": {
+      "path": "reports/10_full/models/FULL-EXP6.npz",
+      "sha256": "47bdd29b876ba0d4f195490da54e5a5126e72be689a0b9ae11ede2a585675eeb",
+      "fields": [
+        "title",
+        "brand",
+        "bullet"
+      ]
+    }
+  },
+  "vocabularies": {
+    "title": {
+      "vocabulary_sha256": "e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5",
+      "idf_sha256": "5cd8089047003060ac090b86b339eb65687d95ad7d283b3d4cfd049ca18f18ac",
+      "size": 50000
+    },
+    "brand": {
+      "vocabulary_sha256": "bc734b2a756c9a0842727c856d7b7c81615a9573390804c1ad994c780952131b",
+      "idf_sha256": "fcd358565cf141bfe269a8e6d3534291b3b817baf2b582a96cd111c97dc9154f",
+      "size": 10000
+    },
+    "bullet": {
+      "vocabulary_sha256": "26a1bd65aac87d483437fe97e300a210230b9db86e54ac60b7dea9ae31500bff",
+      "idf_sha256": "1a41889a58d7c84facbc988a958ba1b8b35dfb34d0be3b6f6acfd9ad1e5072fc",
+      "size": 30000
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.0",
+    "data_dir": "C:\\Users\\zeysi\\esci-calisma\\prep3121",
+    "matches_sha256": "3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b",
+    "products_sha256": "0e5993dfbd16bbd43c8fda0d8e5bf4ee3b11ca4f29949e99ae6ebb23736ea5d1"
+  },
+  "test_rows": 425762,
+  "test_query_groups": 22458,
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "query_group"
+  },
+  "transform_predict_seconds": 161.7,
+  "class_distribution": {
+    "E": 277348,
+    "S": 95054,
+    "C": 10922,
+    "I": 42438
+  }
+}

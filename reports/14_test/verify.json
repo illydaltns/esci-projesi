@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.0",
+    "data_dir": "C:\\Users\\zeysi\\esci-calisma\\prep3121",
+    "matches_sha256": "3cd36d2c0fa5fb8eb7ffde22160763c423c77de25e428cf07ab0b9b9d537959b",
+    "products_sha256": "0e5993dfbd16bbd43c8fda0d8e5bf4ee3b11ca4f29949e99ae6ebb23736ea5d1"
+  },
+  "vocabularies": {
+    "title": {
+      "vocabulary_sha256": "e202890a9e35e65b9deb9e23db07358dc907e5cb9a3acd1060b500323d8b59c5",
+      "idf_sha256": "5cd8089047003060ac090b86b339eb65687d95ad7d283b3d4cfd049ca18f18ac",
+      "size": 50000
+    },
+    "brand": {
+      "vocabulary_sha256": "bc734b2a756c9a0842727c856d7b7c81615a9573390804c1ad994c780952131b",
+      "idf_sha256": "fcd358565cf141bfe269a8e6d3534291b3b817baf2b582a96cd111c97dc9154f",
+      "size": 10000
+    },
+    "bullet": {
+      "vocabulary_sha256": "26a1bd65aac87d483437fe97e300a210230b9db86e54ac60b7dea9ae31500bff",
+      "idf_sha256": "1a41889a58d7c84facbc988a958ba1b8b35dfb34d0be3b6f6acfd9ad1e5072fc",
+      "size": 30000
+    }
+  },
+  "models": {
+    "FULL-EXP1": {
+      "path": "reports/09_full/models/FULL-EXP1.npz",
+      "sha256": "32c270fc371e98e4fd1950a68a5d98838a2458e3e9ef18fe69939e2634a98a56",
+      "fields": [
+        "title"
+      ]
+    },
+    "FULL-EXP6": {
+      "path": "reports/10_full/models/FULL-EXP6.npz",
+      "sha256": "47bdd29b876ba0d4f195490da54e5a5126e72be689a0b9ae11ede2a585675eeb",
+      "fields": [
+        "title",
+        "brand",
+        "bullet"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "check": "validation title block SHA-256 equals stage 10 record",
+      "passed": true,
+      "value": "99fb7cbb19dc16237bc6a14dbda1931646b79a3395cb8dd68153cf12902fce3b"
+    },
+    {
+      "check": "validation brand block SHA-256 equals stage 10 record",
+      "passed": true,
+      "value": "e1c28dba5a1c27a5e572af4ac430ea1e0e1ef600d9507451ab2ca41695391858"
+    },
+    {
+      "check": "validation bullet block SHA-256 equals stage 10 record",
+      "passed": true,
+      "value": "96c97d07081aec3451da3531eacdc314179eddcd5dd039f3ca7a0e16a3a94dce"
+    },
+    {
+      "check": "FULL-EXP1 validation predictions equal archive (0 differences)",
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check": "FULL-EXP6 validation predictions equal archive (0 differences)",
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check": "validation labels equal archive",
+      "passed": true,
+      "value": ""
+    }
+  ],
+  "seconds": 55.8
+}
