@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bu ürün aramaya uygun mu? · ESCI demosu</title>
+<style>
+  :root {
+    --bg: #f4f5f8; --card: #ffffff; --ink: #1b2130; --muted: #626b7c; --line: #e3e6ec; --soft: #f7f8fa;
+    --accent: #3157d5; --accent-soft: #eaf0ff;
+    --E: #23845a; --E-soft: #e6f4ed; --S: #3157d5; --S-soft: #eaf0ff;
+    --C: #c26a12; --C-soft: #fdf0e1; --I: #7b8291; --I-soft: #eff0f3;
+    --good: #23845a; --bad: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .step { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+          background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; flex: none; }
+  .lead { color: var(--muted); font-size: 17px; margin: 0 0 26px; max-width: 720px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+  .muted { color: var(--muted); font-size: 14px; }
+
+  /* the four answers */
+  .classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .classes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cls { border-radius: 10px; padding: 14px; border: 1px solid transparent; }
+  .cls b { display: block; font-size: 16px; }
+  .cls .letter { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px;
+                 color: #fff; font-weight: 700; font-size: 14px; margin-right: 6px; vertical-align: -6px; }
+  .cls p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .cls .ex { margin-top: 8px; font-size: 13px; color: var(--ink); }
+  .example-query { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+
+  /* form */
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 5px; }
+  label:first-of-type { margin-top: 0; }
+  label .opt { font-weight: 400; color: var(--muted); }
+  .hint { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  input, textarea { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line);
+                    border-radius: 8px; background: #fff; color: var(--ink); }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+  .more { margin-top: 14px; }
+  .more summary { cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 600; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; }
+  .go { margin-top: 18px; width: 100%; padding: 12px; font-size: 16px; font-weight: 700; color: #fff;
+        background: var(--accent); border: 0; }
+  .go:hover { filter: brightness(1.08); }
+  .go:disabled { opacity: .6; cursor: wait; }
+
+  /* try-it list */
+  .tries { display: grid; gap: 8px; }
+  .try { text-align: left; width: 100%; padding: 10px 12px; background: var(--soft); border: 1px solid var(--line);
+         display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .try:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .try .q { font-weight: 600; font-size: 14px; }
+  .try .t { font-size: 13px; color: var(--muted); grid-column: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .try .tag { grid-row: 1 / span 2; grid-column: 2; font-size: 12px; color: var(--muted); text-align: right; }
+  .group-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 6px; }
+  .group-title:first-child { margin-top: 0; }
+
+  /* result */
+  #result[hidden] { display: none; }
+  .verdict { border-radius: 12px; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  .verdict .big { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
+                  color: #fff; font-size: 32px; font-weight: 800; }
+  .verdict h3 { margin: 0; font-size: 22px; }
+  .verdict p { margin: 4px 0 0; }
+  .pair { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .pair b { color: var(--ink); font-weight: 600; }
+  .check { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+  .check.ok { background: var(--E-soft); color: #1b6646; }
+  .check.no { background: #fbeae8; color: #9b2c20; }
+  .bars { margin-top: 18px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; font-size: 14px; margin: 7px 0; }
+  .track { background: #edeff3; border-radius: 6px; height: 14px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px; transition: width .4s ease; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 6px; }
+  @media (max-width: 700px) { .why { grid-template-columns: 1fr; } }
+  .why h4 { margin: 0 0 8px; font-size: 15px; }
+  .why ul { list-style: none; margin: 0; padding: 0; }
+  .why li { padding: 8px 10px; border-radius: 8px; background: var(--soft); margin-bottom: 6px; font-size: 14px; }
+  .why li .w { font-weight: 700; }
+  .why .plus h4 { color: var(--good); } .why .minus h4 { color: var(--bad); }
+  .compare { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+  .chip { display: inline-block; padding: 3px 12px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 14px; }
+  details.tech summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  pre { white-space: pre-wrap; word-break: break-word; background: var(--soft); padding: 12px; border-radius: 8px; font-size: 13px; }
+  .error { background: #fbeae8; color: #9b2c20; padding: 12px 14px; border-radius: 10px; font-weight: 600; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 28px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bu ürün, bu aramaya uygun mu?</h1>
+  <p class="lead">Amazon'da bir müşteri arama yapar, Amazon da ona ürünler gösterir. Eğittiğimiz yapay zekâ modeli,
+    gösterilen ürünün aramaya ne kadar uyduğunu dört cevaptan biriyle tahmin eder. Aşağıda bir arama ve bir ürün yazıp
+    modeli kendiniz deneyebilirsiniz.</p>
+
+  <section class="card">
+    <h2><span class="step">1</span> Modelin verebileceği dört cevap</h2>
+    <p class="example-query">Örnek: müşteri <b>“iphone 13 kılıf”</b> diye arıyor ve şu ürünlerden biri gösteriliyor.</p>
+    <div class="classes" id="classes"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2><span class="step">2</span> Arama ve ürünü yazın</h2>
+      <form id="form">
+        <label for="query">Müşterinin aradığı şey</label>
+        <input id="query" required placeholder="örn. iphone 13 case" autocomplete="off">
+        <label for="title">Gösterilen ürünün adı</label>
+        <input id="title" required placeholder="örn. Tempered Glass Screen Protector for iPhone 13" autocomplete="off">
+        <p class="hint">Model İngilizce Amazon verisiyle eğitildi; İngilizce yazın.</p>
+        <details class="more" id="more">
+          <summary>+ Marka ve ürün özellikleri ekle (isteğe bağlı)</summary>
+          <label for="brand" style="margin-top:12px">Marka <span class="opt">(isteğe bağlı)</span></label>
+          <input id="brand" placeholder="örn. Spigen" autocomplete="off">
+          <label for="bullet">Ürün özellikleri <span class="opt">(isteğe bağlı)</span></label>
+          <textarea id="bullet" placeholder="Ürün sayfasındaki madde işaretli açıklamalar"></textarea>
+          <p class="hint">Bu bilgiler modelin daha iyi karar vermesine yardım eder.</p>
+        </details>
+        <button class="go" id="go" type="submit">Modele sor →</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">↯</span> Ya da bir örneğe tıklayın</h2>
+      <div class="tries" id="tries"></div>
+    </section>
+  </div>
+
+  <section class="card" id="result" hidden>
+    <h2><span class="step">3</span> Modelin cevabı</h2>
+    <div id="result-body"></div>
+  </section>
+
+  <footer>
+    Model: TF-IDF kelime özellikleri + doğrusal sınıflandırıcı (SGD), 1,25 milyon Amazon arama–ürün eşleşmesiyle eğitildi.
+    Resmî test setinde (425.762 eşleşme) doğruluk %61,8, Macro-F1 0,404. Model en çok “Complement” ürünleri “Exact” sanarak yanılır.
+    Arayüzün tahminleri, 140.016 doğrulama örneğinde arşivlenmiş sonuçlarla birebir aynıdır (<code>app/verify_demo.py</code>).
+  </footer>
+</main>
+
+<script>
+const LABELS = ["E", "S", "C", "I"];
+const INFO = {
+  E: {name: "Tam eşleşme", en: "Exact", say: "tam olarak aranan şey", desc: "Müşterinin aradığı ürünün ta kendisi.", ex: "Spigen iPhone 13 kılıfı"},
+  S: {name: "Benzeri", en: "Substitute", say: "aranan şeyin benzeri, yerine geçebilir", desc: "Tam aranan değil ama onun yerine kullanılabilir.", ex: "iPhone 12 kılıfı"},
+  C: {name: "Tamamlayıcı", en: "Complement", say: "aranan şeyle birlikte kullanılan bir ürün", desc: "Aranan şey değil, onunla birlikte kullanılır.", ex: "iPhone 13 ekran koruyucu"},
+  I: {name: "Alakasız", en: "Irrelevant", say: "aramayla alakasız", desc: "Aramayla bir ilgisi yok.", ex: "Yapışmaz kızartma tavası"},
+};
+// Hand-written demo pairs (not from the dataset): the expected answer is our own judgement.
+const HANDMADE = [
+  {query: "iphone 13 case", title: "Spigen Tough Armor Case for iPhone 13", expect: "E"},
+  {query: "iphone 13 case", title: "OtterBox Defender Case for iPhone 12", expect: "S"},
+  {query: "iphone 13 case", title: "Tempered Glass Screen Protector for iPhone 13", expect: "C"},
+  {query: "iphone 13 case", title: "Non-Stick Frying Pan 10 inch", expect: "I"},
+];
+const FIELD = {title: "ürün adında", brand: "markada", bullet: "ürün özelliklerinde"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let current = null;  // expected answer of the clicked example, if any
+
+$("classes").innerHTML = LABELS.map(l => `
+  <div class="cls" style="background:${css("--" + l + "-soft")}">
+    <b><span class="letter" style="background:${css("--" + l)}">${l}</span>${INFO[l].name}</b>
+    <p>${INFO[l].desc}</p>
+    <div class="ex">→ ${INFO[l].ex}</div>
+  </div>`).join("");
+
+function tryButton(ex, tag) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "try";
+  b.innerHTML = `<span class="q">${esc(ex.query)}</span><span class="t">${esc(ex.title)}</span><span class="tag">${tag}</span>`;
+  b.onclick = () => {
+    for (const k of ["query", "title", "brand", "bullet"]) $(k).value = ex[k] || "";
+    $("more").open = Boolean(ex.brand || ex.bullet);
+    current = ex.expect;
+    run();
+  };
+  return b;
+}
+
+function group(title) {
+  const d = document.createElement("div"); d.className = "group-title"; d.textContent = title; $("tries").appendChild(d);
+}
+
+group("Basit örnekler (elle yazıldı)");
+HANDMADE.forEach(ex => $("tries").appendChild(tryButton(ex, `doğrusu: ${INFO[ex.expect].name}`)));
+fetch("/examples").then(r => r.json()).then(list => {
+  if (!list.length) return;
+  group("Gerçek Amazon verisinden");
+  list.forEach(ex => $("tries").appendChild(
+    tryButton({...ex, expect: ex.label}, `doğrusu: ${INFO[ex.label].name}`)));
+});
+
+$("form").addEventListener("submit", e => { e.preventDefault(); run(); });
+for (const k of ["query", "title", "brand", "bullet"]) $(k).addEventListener("input", () => { current = null; });
+
+async function run() {
+  $("go").disabled = true; $("go").textContent = "Düşünüyor…";
+  try {
+    const body = Object.fromEntries(["query", "title", "brand", "bullet"].map(k => [k, $(k).value]));
+    const r = await fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || r.statusText);
+    render(data, body);
+  } catch (err) {
+    $("result-body").innerHTML = `<div class="error">${esc(err.message)}</div>`;
+    $("result").hidden = false;
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Modele sor →";
+    $("result").scrollIntoView({behavior: "smooth", block: "start"});
+  }
+}
+
+function confidence(p) {
+  const sorted = LABELS.map(l => p[l]).sort((a, b) => b - a);
+  const top = sorted[0], gap = top - sorted[1];
+  if (top >= 0.6 && gap >= 0.25) return "Model bu cevaptan oldukça emin.";
+  if (top >= 0.45 && gap >= 0.12) return "Model bu cevaba yatkın ama tamamen emin değil.";
+  return "Model kararsız: ikinci en olası cevap da yakın.";
+}
+
+function plain(c) {
+  // Turn one feature contribution into a sentence a non-specialist can read.
+  const w = `<span class="w">“${esc(c.term)}”</span>`;
+  const where = FIELD[c.field];
+  switch (c.part) {
+    case "sorgu": return `${w} aramada geçiyor`;
+    case "başlık": case "ürün": return `${w} ${where} geçiyor`;
+    case "sorgu∩başlık": case "sorgu∩ürün": return `${w} hem aramada hem ${where} geçiyor`;
+    case "|sorgu−başlık|": case "|sorgu−ürün|": return `${w} kelimesinin aramadaki ve ${where}ki ağırlığı farklı`;
+    case "alan dolu": return c.field === "brand" ? "Marka bilgisi girilmiş" : "Ürün özellikleri girilmiş";
+    default: return `${w} (${esc(c.part)})`;
+  }
+}
+
+function render(data, body) {
+  const m = data.models["FULL-EXP6"], ref = data.models["FULL-EXP1"];
+  const l = m.label, p = m.probabilities;
+  let h = `<p class="pair">Arama: <b>${esc(body.query)}</b> &nbsp;·&nbsp; Ürün: <b>${esc(body.title)}</b></p>
+    <div class="verdict" style="background:${css("--" + l + "-soft")}">
+      <div class="big" style="background:${css("--" + l)}">${l}</div>
+      <div><h3>${INFO[l].name} <span class="muted">(${INFO[l].en})</span></h3>
+        <p>Model bu ürünün <b>${INFO[l].say}</b> olduğunu düşünüyor.</p>
+        <p class="muted">${confidence(p)}</p></div>
+    </div>`;
+  if (current) {
+    h += current === l
+      ? `<div class="check ok">✓ Doğru bildi. Beklenen cevap da “${INFO[current].name}”.</div>`
+      : `<div class="check no">✗ Yanıldı. Doğru cevap “${INFO[current].name}” olmalıydı. ${
+          current === "C" && l === "E" ? "Bu, modelin en sık yaptığı hata: tamamlayıcı ürünleri aranan ürünün kendisi sanıyor." :
+          current === "S" && l === "E" ? "Model kelimeler çok benzediği için küçük farkı (ör. model numarası) kaçırıyor." : ""}</div>`;
+  }
+  h += `<div class="bars"><div class="muted" style="margin-bottom:4px">Modelin her cevaba verdiği olasılık</div>`;
+  for (const k of [...LABELS].sort((a, b) => p[b] - p[a])) {
+    h += `<div class="bar"><span>${k} · ${INFO[k].name}</span>
+      <div class="track"><div class="fill" style="width:${(p[k] * 100).toFixed(1)}%;background:${css("--" + k)}"></div></div>
+      <span class="num">%${(p[k] * 100).toFixed(0)}</span></div>`;
+  }
+  h += `</div>`;
+
+  const plus = m.contributions.filter(c => c.value > 0).slice(0, 4);
+  const minus = m.contributions.filter(c => c.value < 0).slice(0, 4);
+  const list = arr => arr.length ? `<ul>${arr.map(c => `<li>${plain(c)}</li>`).join("")}</ul>` : `<p class="muted">Belirgin bir ipucu yok.</p>`;
+  h += `<div class="card" style="margin:20px 0 0;background:var(--soft)">
+      <h4 style="margin:0 0 4px">Model neye bakarak karar verdi?</h4>
+      <p class="muted" style="margin:0 0 12px">Model kelimelere bakar. Aşağıda “${INFO[l].name}” kararını en çok etkileyen ipuçları var.</p>
+      <div class="why"><div class="plus"><h4>▲ Bu cevabı destekleyenler</h4>${list(plus)}</div>
+      <div class="minus"><h4>▼ Bu cevaba karşı olanlar</h4>${list(minus)}</div></div></div>`;
+
+  h += `<div class="card" style="margin:20px 0 0">
+      <h4 style="margin:0 0 8px">Sadece ürün adına bakan basit model ne derdi?</h4>
+      <div class="compare"><span class="chip" style="background:${css("--" + ref.label)}">${ref.label} · ${INFO[ref.label].name}</span>
+      <span class="muted">${ref.label === l ? "Aynı cevabı veriyor." :
+        "Farklı cevap veriyor: marka ve ürün özellikleri ana modelin kararını değiştirmiş."}
+        Ana modelimiz marka ve ürün özelliklerini de kullanır; testte basit modelden daha iyi sonuç verdi.</span></div></div>`;
+
+  const c = data.cleaned;
+  const rows = m.contributions.map(x => `${x.value >= 0 ? "+" : ""}${x.value.toFixed(3)}  ${x.field} / ${x.part} / ${x.term || "—"}`).join("\n");
+  h += `<details class="tech" style="margin-top:18px"><summary>Teknik ayrıntılar</summary>
+      <p class="muted">Ana model FULL-EXP6 (ürün adı + marka + özellikler), basit model FULL-EXP1 (yalnız ürün adı).
+      Olasılıklar sınıf skorlarından hesaplanır (sklearn <code>predict_proba</code> ile aynı); sınıf dengesi için ağırlıklandırıldığından
+      gerçek olasılık gibi yorumlanmamalıdır. Katkı = özellik değeri × model katsayısı. Tahmin süresi ${data.milliseconds} ms.</p>
+      <pre>Modelin gördüğü temizlenmiş metin
+arama:       ${esc(c.query)}
+ürün adı:    ${esc(c.product_title_clean)}
+marka:       ${esc(c.product_brand_clean || "(boş)")}
+özellikler:  ${esc(c.product_bullet_point_clean || "(boş)")}
+
+En büyük katkılar (sınıf ${l})
+${esc(rows)}</pre></details>`;
+
+  $("result-body").innerHTML = h;
+  $("result").hidden = false;
+}
+</script>
+</body>
+</html>

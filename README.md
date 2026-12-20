@@ -50,6 +50,7 @@ esci-projesi/
 │   ├── 01–06 aşama raporları ve deney config'leri
 │   ├── tables/                   # Kontroller, metrikler ve tahminler
 │   └── figures/                  # EDA ve karışıklık matrisleri
+├── app/                          # Canlı tahmin demosu (server.py, index.html, verify_demo.py)
 ├── requirements.txt
 └── README.md
 ```
@@ -313,3 +314,21 @@ Seçilen FULL-EXP6 ve referans FULL-EXP1, kayıtlı sözlükler, IDF değerleri 
 ### Aşama 15 — Akademik makale
 
 Makale [reports/15_akademik_makale.md](reports/15_akademik_makale.md) dosyasındadır. Yazar adları eklenmelidir.
+
+### Canlı tahmin demosu
+
+[app/](app/) klasöründe, yerel tarayıcıda çalışan bir tahmin arayüzü var. Kullanıcı bir sorgu, ürün başlığı, marka ve bullet metni girer; arayüz FULL-EXP6 ile FULL-EXP1'in E/S/C/I tahminlerini, sınıf olasılıklarını ve kararı en çok etkileyen özellikleri gösterir. Hiçbir şey eğitilmez: vektörleştiriciler ve modeller 14. aşamanın kullandığı fonksiyonlarla kayıtlı sözlük, IDF ve katsayılardan kurulur. Girdi, `prepare_data.clean_text` ile veri hazırlamadaki gibi temizlenir. Ek paket gerekmez, sunucu Python standart kütüphanesiyle yazılmıştır.
+
+```powershell
+./.venv/Scripts/python.exe -B app/server.py
+```
+
+Ardından `http://127.0.0.1:8501` adresini açın. Model yaklaşık 10 saniyede yüklenir; tek tahmin milisaniyeler sürer.
+
+- **Tutarlılık kontrolü:** `app/verify_demo.py`, ham Amazon dosyalarından başlayıp arayüzün işlem hattıyla 140.016 doğrulama örneğini yeniden tahmin eder ve `reports/10_full/validation_predictions.csv` ile karşılaştırır. Python 3.12.16 ile iki modelde de 0 fark bulundu. Betik ayrıca arayüzdeki tek tıklık örnekleri (`app/examples.json`) üretir. Süre yaklaşık 1 dakikadır.
+- **Olasılıklar:** One-vs-rest skorlarına sigmoid uygulanıp toplamı 1'e normalize edilir. Bu, sklearn `predict_proba` ile aynıdır. Dengeli sınıf ağırlıkları nedeniyle olasılıklar kalibre değildir.
+- **Katkı tablosu:** Doğrusal modelin tahmin edilen sınıf skoru terimlere ayrılır (özellik değeri × katsayı, sabit terim hariç). Doğrusal modelde bu ayrıştırma tamdır; her özellik için alan (başlık/marka/bullet), blok (sorgu, ürün, kesişim, fark, alan dolu) ve terim gösterilir.
+
+### Sunum
+
+[sunum/](sunum/) klasöründe 12 sahnelik, kaydırmalı bir web sunumu var. `sunum/dist/index.html` dosyasına çift tıklamak yeterli; internet gerekmez. Tuşlar ve geliştirme adımları [sunum/README.md](sunum/README.md) dosyasında.

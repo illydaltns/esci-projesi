@@ -1,0 +1,84 @@
+:root {
+  --bg0: #0e0f11; --bg1: #16181c; --ink: #ece9e4; --mut: #9a968f; --dim: #5f5c57;
+  --line: rgba(236, 233, 228, 0.12); --grid: rgba(236, 233, 228, 0.055);
+  --E: #4fc3a1; --S: #7d9cff; --C: #f0a43a; --I: #7a7f88;
+  --accent: #f0a43a;
+  --head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; background: #08090a; color: var(--ink); font-family: var(--body); }
+
+/* Fixed 1280x720 stage, scaled to fit the window (letterboxed) */
+#stage {
+  position: fixed; left: 50%; top: 50%; width: 1280px; height: 720px; overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  background:
+    radial-gradient(ellipse 70% 60% at 72% 50%, rgba(240, 164, 58, 0.045), transparent 70%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+#steps .step { height: 100vh; }
+
+#progress { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--accent); z-index: 5; }
+
+/* Left column: text only */
+#text { position: absolute; left: 72px; top: 0; width: 400px; height: 720px; display: flex; align-items: center; }
+#text-inner { width: 100%; visibility: hidden; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin: 0 0 22px; }
+.kicker .n { color: var(--mut); margin-right: 10px; }
+#text h1 { font: 600 42px/1.1 var(--head); letter-spacing: -0.015em; margin: 0 0 20px; }
+#text p { font: 400 19px/1.5 var(--body); color: #c9c5bf; margin: 0; }
+#text .q { font: 400 15px/1.5 var(--mono); color: var(--mut); margin: 0 0 18px; }
+
+/* Right column: visuals */
+#viz { position: absolute; left: 520px; top: 60px; width: 720px; height: 600px; }
+.viz { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+.viz svg { position: absolute; inset: 0; width: 720px; height: 600px; overflow: visible; }
+.viz canvas { position: absolute; inset: 0; width: 720px; height: 600px; }
+.viz .fail { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono); color: var(--dim); }
+
+/* SVG vocabulary */
+.grid line { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--line); stroke-width: 1; fill: none; }
+.mono { font-family: var(--mono); }
+.t-lbl { font: 400 13px var(--mono); fill: var(--mut); }
+.t-sm { font: 400 11px var(--mono); fill: var(--dim); letter-spacing: 0.04em; }
+.t-val { font: 500 14px var(--mono); fill: var(--ink); }
+.t-big { font: 500 64px var(--mono); fill: var(--ink); letter-spacing: -0.02em; }
+.t-mid { font: 500 30px var(--mono); fill: var(--ink); }
+.t-head { font: 500 15px var(--body); fill: var(--ink); }
+.t-body { font: 400 14px var(--body); fill: #c9c5bf; }
+.leader { stroke: var(--dim); stroke-width: 1; fill: none; }
+.glow { filter: drop-shadow(0 0 6px currentColor); }
+
+/* Interactive toggles (scene 5) */
+.toggles { position: absolute; left: 0; top: 0; display: flex; gap: 10px; }
+.toggle {
+  font: 500 13px var(--mono); color: var(--mut); background: transparent; border: 1px solid var(--line);
+  border-radius: 4px; padding: 9px 14px; cursor: pointer; letter-spacing: 0.04em;
+}
+.toggle .k { color: var(--dim); margin-right: 8px; }
+.toggle[aria-pressed="true"] { color: var(--bg0); background: var(--ink); border-color: var(--ink); }
+.toggle[aria-pressed="true"] .k { color: var(--bg0); opacity: 0.6; }
+.toggle.fixed { cursor: default; border-style: dashed; }
+
+/* Section dots + hint + notes */
+#dots { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 5; }
+#dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid var(--dim); background: transparent; cursor: pointer; }
+#dots button.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px rgba(240, 164, 58, 0.6); }
+#hint { position: absolute; left: 72px; bottom: 18px; font: 11px var(--mono); color: var(--dim); letter-spacing: 0.04em; }
+#notes {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 18px 72px 22px;
+  background: rgba(10, 11, 13, 0.96); border-top: 1px solid var(--line);
+  font: 15px/1.55 var(--body); color: #d9d5cf;
+}
+#notes b { font: 500 11px var(--mono); color: var(--accent); letter-spacing: 0.16em; display: block; margin-bottom: 6px; }
+
+/* road-map strip above the kicker: which of the 15 stages this scene covers */
+.strip { display: flex; gap: 4px; margin: 0 0 26px; }
+.strip span { font: 500 9px/18px var(--mono); width: 22px; text-align: center; border: 1px solid var(--line); color: var(--dim); border-radius: 2px; }
+.strip span.past { background: rgba(236, 233, 228, 0.08); color: var(--mut); }
+.strip span.on { background: var(--accent); border-color: var(--accent); color: var(--bg0); }

@@ -8,3 +8,4 @@ __pycache__/
 *.log
 *.parquet
 .vscode/
+node_modules/
