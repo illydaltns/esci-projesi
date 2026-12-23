@@ -41,7 +41,7 @@ export const goals = {
       ["RQ1", "Ek ürün bilgileri sınıflandırmayı iyileştiriyor mu?", "cevap: aşama 10 ve 14"],
       ["RQ2", "Marka, açıklama ve özelliklerden hangisi daha çok katkı sağlıyor?", "cevap: aşama 10 ve 13"],
       ["RQ3", "Ek bilgiler “tamamlayıcı → tam eşleşme” karışıklığını azaltıyor mu?", "cevap: aşama 13 ve 14"],
-      ["RQ4", "Daha güçlü algoritmalar fark yaratıyor mu?", "cevap: aşama 11 ve 12"],
+      ["RQ4", "Farklı algoritmalar fark yaratıyor mu?", "cevap: aşama 11 ve 12"],
     ];
     this.rows = qs.map(([k, q, a], i) => {
       const y = 30 + i * 118;
@@ -52,7 +52,7 @@ export const goals = {
       txt(g, 90, y + 66, a, { class: "t-sm" });
       return g;
     });
-    this.note = txt(svg, 0, 540, "hipotezler deneyler başlamadan önce deney protokolüne yazıldı (aşama 07)", { class: "t-sm" });
+    this.note = txt(svg, 0, 540, "Ana alan deneylerinden önce protokolü yazdık (aşama 07).", { class: "t-sm" });
   },
   enter() { fadeIn([...this.rows, this.note], { stagger: 0.12 }); },
 };
@@ -126,8 +126,8 @@ export const inspect = {
 /* 02 — cleaning and leak-free split */
 export const split = {
   id: "bolme", kicker: "Aşama 02 · Hazırlama", stages: [2],
-  title: "Sızıntısız bir bölme",
-  line: "Aynı sorgu hem eğitimde hem sınavda olursa model ezberler. Bu yüzden sorgu gruplarına göre böldük.",
+  title: "Eğitim ve doğrulamada ortak sorgu yok",
+  line: "Model ve ayar seçiminde test puanlarını kullanmadık. Son karşılaştırmayı 14. aşamada yaptık.",
   build(div) {
     const svg = svgRoot(div);
     txt(svg, 0, 16, "SORGU GRUBU · YAZIMI FARKLI AMA AYNI SORGU", { class: "t-sm" });
@@ -144,14 +144,14 @@ export const split = {
     txt(this.grp, 306, 102, "iphone 13 case", { class: "t-val", style: "fill:#f0a43a" });
     txt(this.grp, 292, 140, "normalize → tek grup", { class: "t-sm" });
     el("path", { d: "M526 97 H560", class: "leader" }, this.grp);
-    txt(this.grp, 568, 92, "hep aynı", { class: "t-lbl" });
-    txt(this.grp, 568, 110, "bölümde", { class: "t-lbl" });
+    txt(this.grp, 568, 92, "eğitim ya da", { class: "t-lbl" });
+    txt(this.grp, 568, 110, "doğrulama", { class: "t-lbl" });
 
     const sp = DATA.splits, total = DATA.pairs, W = 712, y = 220, colX = [0, 240, 480];
     const parts = [
       { n: sp.train.rows, q: sp.train.queries, label: "eğitim", color: "#c9c5bf", op: 0.55 },
       { n: sp.validation.rows, q: sp.validation.queries, label: "doğrulama · model seçimi", color: "#c9c5bf", op: 0.85 },
-      { n: sp.test.rows, q: sp.test.queries, label: "resmî test · kilitli", color: "#f0a43a", op: 0.85 },
+      { n: sp.test.rows, q: sp.test.queries, label: "resmî test", color: "#f0a43a", op: 0.85 },
     ];
     txt(svg, 0, y - 16, "BÖLÜMLER", { class: "t-sm" });
     let x = 0;
@@ -167,7 +167,7 @@ export const split = {
       txt(g, colX[i], y + 116, `${int(p.q)} sorgu`, { class: "t-sm" });
       this.labels.push(g); x += w;
     });
-    this.dec = decision(svg, 420, "Doğrulama = eğitim gruplarının %10'u (sabit tohum 42). Test en sona kadar açılmadı.",
+    this.dec = decision(svg, 420, "Doğrulama için resmî eğitim gruplarının yaklaşık %10’unu ayırdık.",
       "Açıklama ve özelliklerdeki HTML etiketleri temizlendi.");
   },
   enter() {
@@ -182,8 +182,8 @@ export const split = {
 /* 03 — first pilot: accuracy is misleading */
 export const baseline = {
   id: "pilot", kicker: "Aşama 03 · İlk model", stages: [3],
-  title: "Yüksek doğruluk, işe yaramaz model",
-  line: "Her şeye “E” diyen sistem %69 doğruluk aldı ama tek bir tamamlayıcı bulamadı.",
+  title: "%69 doğruluk nasıl yanıltır?",
+  line: "3.073 tamamlayıcıdan hep E diyen kural 0, ilk SGD modeli 17 tane buldu. Macro-F1 dört sınıfın F1 puanına eşit ağırlık verir.",
   build(div) {
     const svg = svgRoot(div);
     this.head = txt(svg, 0, 16, `PİLOT · ${int(PILOT.groups)} SORGU GRUBU · ${int(PILOT.rows)} EĞİTİM SATIRI · DOĞRULAMA SETİNDE ÖLÇÜLDÜ`, { class: "t-sm" });
@@ -222,7 +222,7 @@ export const baseline = {
 export const tuneSmall = {
   id: "agirlik", kicker: "Aşama 04–05 · Pilot ayarları", stages: [4, 5],
   title: "İki küçük ayar, iki karar",
-  line: "Nadir sınıfın hatasını daha pahalı yaptık. Kelime bölme kuralında fark küçük çıktı; sade olanda kaldık.",
+  line: "Nadir sınıfların hatalarına daha çok ağırlık verdik. Bulduğumuz tamamlayıcı sayısı 17’den 226’ya çıktı.",
   build(div) {
     const svg = svgRoot(div);
     txt(svg, 0, 16, "04 · SINIF AĞIRLIĞI  (ağırlıksız → dengeli)", { class: "t-sm", style: "fill:#f0a43a" });
@@ -246,8 +246,8 @@ export const tuneSmall = {
     });
     txt(svg, 0, 236, "05 · KELİME BÖLME KURALI", { class: "t-sm", style: "fill:#f0a43a" });
     const tk = [
-      ["A · en az 2 harfli kelimeler", TOKENS.A],
-      ["B · tek harfler de dahil", TOKENS.B],
+      ["A · en az iki karakter", TOKENS.A],
+      ["B · tek harf ve rakamlar dahil", TOKENS.B],
     ];
     this.tok = tk.map(([l, t], i) => {
       const y = 270 + i * 40;
@@ -257,8 +257,8 @@ export const tuneSmall = {
       txt(g, 530, y, `C F1 ${dec(t.cF1, 4)}`, { class: "t-val" });
       return g;
     });
-    this.dec = decision(svg, 420, "Dengeli sınıf ağırlığı: C'nin hatası ~12 kat pahalı (doğruluk düşse de).",
-      "Token kuralı A: B'nin farkı +0,003, C F1 ise düşük. Ayarlar sonraki deneylerde sabit.");
+    this.dec = decision(svg, 420, "Pilot ağırlıkları  C 1 → 11,58   E 1 → 0,36   •   C, E’nin 32 katı.",
+      "B ile Macro-F1 +0,003, C F1 düştü. A ile devam ettik.");
   },
   enter() { fadeIn([...this.rows, ...this.tok], { stagger: 0.09 }); fadeIn([this.dec], { delay: 1.1 }); },
 };
@@ -267,7 +267,7 @@ export const tuneSmall = {
 export const scale = {
   id: "tamveri", kicker: "Aşama 06 · Tam veri", stages: [6],
   title: "Veriyi 13,5 kat büyüttük",
-  line: "Pilottan tam eğitim verisine geçince model tamamlayıcıları dört kattan fazla sıklıkla bulmaya başladı.",
+  line: "Aynı 3.073 tamamlayıcının önce 226’sını, tam eğitimden sonra 986’sını bulduk.",
   build(div) {
     const svg = svgRoot(div);
     const P = SCALE.pilot, F = SCALE.full;
@@ -293,7 +293,7 @@ export const scale = {
       this.bars.push(hbar(g, { x: 0, y: y + 42, v: b, w: (b / m) * 540, text: f(b), color: "#f0a43a", op: 0.9 }));
       return g;
     });
-    this.dec = decision(svg, 420, "Bundan sonraki bütün deneyler tam eğitim verisinde (1.253.047 satır) yapılacak.");
+    this.dec = decision(svg, 420, "Sırada ek ürün bilgileri var. Önce pilot, sonra tam eğitim.");
   },
   enter() {
     fadeIn([this.legend, ...this.groups], { stagger: 0.1 });
@@ -306,7 +306,7 @@ export const scale = {
 export const protocol = {
   id: "protokol", kicker: "Aşama 07–08 · Altyapı", stages: [7, 8],
   title: "Önce kurallar, sonra deneyler",
-  line: "Deney matrisini ve hipotezleri önceden yazdık; özellik altyapısını küçük bir pilotta sınadık.",
+  line: "7. aşamada ana deneyleri planladık. 8. aşamada beş seçeneği küçük bir eğitim grubunda sınadık. Sorgu ve başlık her deneyde var.",
   build(div) {
     const svg = svgRoot(div);
     txt(svg, 0, 16, "07 · DENEY MATRİSİ (2 × 2 × 2)", { class: "t-sm", style: "fill:#f0a43a" });
@@ -321,7 +321,7 @@ export const protocol = {
       txt(g, x + 10, y + 72, "ad + …", { class: "t-sm" });
       return g;
     });
-    this.key = txt(svg, 0, 236, "M marka · A açıklama · Ö özellikler", { class: "t-sm" });
+    this.legend = txt(svg, 0, 236, "M marka · A açıklama · Ö özellikler", { class: "t-sm" });
 
     const X = 360;
     txt(svg, X, 16, "08 · ÖZELLİK PİLOTU · MACRO-F1", { class: "t-sm", style: "fill:#f0a43a" });
@@ -330,13 +330,13 @@ export const protocol = {
       x: X + 110, lx: X, y: 40 + i * 34, label: p.label, v: p.macroF1, w: ((p.macroF1 - lo) / (hi - lo)) * BW,
       text: dec(p.macroF1, 4), color: i === 0 ? "#7a7f88" : "#c9c5bf",
     }));
-    this.axisNote = txt(svg, X, 222, "eksen 0,315'ten başlar · farklar 0,01'in altında", { class: "t-sm" });
+    this.axisNote = txt(svg, X, 222, "Eksen 0,315’ten başlar", { class: "t-sm" });
     this.check = txt(svg, 0, 300, "Altyapı testi: eski referansın 140.016 tahmini 0 farkla yeniden üretildi.", { class: "t-lbl", style: "fill:#4fc3a1" });
     this.dec = decision(svg, 420, "Pilottaki farklar küçük ve kararsız: hüküm vermek yerine",
       "sekiz koşulun hepsi tam veride çalıştırılacak.");
   },
   enter() {
-    fadeIn([...this.cells, this.key], { stagger: 0.05 });
+    fadeIn([...this.cells, this.legend], { stagger: 0.05 });
     fadeIn(this.pil.map((b) => b.g), { delay: 0.4 });
     growX(this.pil.map((b) => b.r), this.pil.map((b) => b.w), { delay: 0.5 });
     fadeIn([this.axisNote, this.check, this.dec], { delay: 1.2, stagger: 0.25 });
@@ -347,7 +347,7 @@ export const protocol = {
 export const memory = {
   id: "bellek", kicker: "Aşama 09 · Tam veri deneyleri", stages: [9],
   title: "Bellek duvarı",
-  line: "Tam veride TF-IDF'i öğrenmek ~9 GiB isteyecekti; bilgisayarda yalnızca ~6 GiB boş bellek vardı.",
+  line: "Doğrudan yöntem için yaklaşık 9 GiB gerektiğini tahmin ettik. Başlangıçta 6,26 GiB boş RAM vardı.",
   build(div) {
     const svg = svgRoot(div);
     const X0 = 12, W = 630, max = 10, x = (v) => X0 + (v / max) * W;
@@ -365,23 +365,23 @@ export const memory = {
       return { g, r, w: x(v) };
     });
     const xa = x(MEMORY.available);
-    this.line = el("g", {}, svg);
-    el("line", { x1: xa, y1: 36, x2: xa, y2: 250, stroke: "#f0a43a", "stroke-dasharray": "4 4" }, this.line);
-    txt(this.line, xa + 6, 262, `kullanılabilir RAM ≈ ${dec(MEMORY.available, 1)} GiB`, { class: "t-sm", style: "fill:#f0a43a" });
+    this.ramMarker = el("g", {}, svg);
+    el("line", { x1: xa, y1: 36, x2: xa, y2: 250, stroke: "#f0a43a", "stroke-dasharray": "4 4" }, this.ramMarker);
+    txt(this.ramMarker, xa + 6, 262, `kullanılabilir RAM ≈ ${dec(MEMORY.available, 1)} GiB`, { class: "t-sm", style: "fill:#f0a43a" });
     el("line", { x1: X0, y1: 280, x2: W, y2: 280, class: "axis" }, svg);
     for (let v = 0; v <= max; v += 2) txt(svg, x(v), 298, `${v}`, { class: "t-sm", "text-anchor": "middle" });
     txt(svg, X0 + W + 22, 298, "GiB", { class: "t-sm" });
     this.how = [
-      txt(svg, 0, 340, "kelime sayımları parça parça diske yazıldı → birleştirildi → sözlük ve IDF hesaplandı", { class: "t-lbl" }),
-      txt(svg, 0, 366, "sonuç scikit-learn ile birebir aynı · ilk tam veri modeli eski sonuçla 0 farkla tekrarlandı", { class: "t-lbl", style: "fill:#4fc3a1" }),
+      txt(svg, 0, 340, "Terimleri diskte saydık ve birleştirdik. Ardından IDF hesapladık.", { class: "t-lbl" }),
+      txt(svg, 0, 366, "Kontrol örneklerinde sözlük ve IDF değerleri aynı çıktı.", { class: "t-lbl", style: "fill:#4fc3a1" }),
     ];
-    this.dec = decision(svg, 420, "Bellek sorunu, sonucu değiştirmeyen bir yöntemle çözüldü;",
+    this.dec = decision(svg, 420, "Sayım işlemini diske taşıdık. Böylece",
       "sekiz alan deneyi aynı bilgisayarda tam veride çalıştırılabildi.");
   },
   enter() {
     fadeIn(this.bars.map((b) => b.g), { stagger: 0.2 });
     growX(this.bars.map((b) => b.r), this.bars.map((b) => b.w), { delay: 0.2, stagger: 0.5, d: 1.1 });
-    fadeIn([this.line], { delay: 0.6 });
+    fadeIn([this.ramMarker], { delay: 0.6 });
     fadeIn([...this.how, this.dec], { delay: 1.6, stagger: 0.25 });
   },
 };
@@ -389,8 +389,8 @@ export const memory = {
 /* 11–12 — stronger models and the SGD search */
 export const models = {
   id: "modeller", kicker: "Aşama 11–12 · Model ve ayar", stages: [11, 12],
-  title: "Daha güçlü model, daha iyi sonuç demek değil",
-  line: "Üç farklı algoritma ve altı ayar denedik; başlangıçtaki SGD ayarı en iyisi kaldı.",
+  title: "Üç alternatif de SGD’nin gerisinde kaldı",
+  line: "Doğrulamada dört modeli ve altı SGD ayarını karşılaştırdık. Seçilen ayar 17 turda tamamlandı. Hinge (10⁻⁶) ise 30 turda yakınsamadı.",
   build(div) {
     const svg = svgRoot(div);
     txt(svg, 0, 16, "11 · ALGORİTMALAR · MACRO-F1 (DOĞRULAMA) · EĞİTİM SÜRESİ", { class: "t-sm", style: "fill:#f0a43a" });
@@ -399,7 +399,7 @@ export const models = {
         x: 260, lx: 0, y: 36 + i * 34, label: m.label, v: m.macroF1, w: (m.macroF1 / 0.45) * 280, text: dec(m.macroF1, 3),
         color: i === 0 ? "#f0a43a" : "#c9c5bf", op: i === 0 ? 0.95 : 0.45,
       });
-      const s = m.fit >= 3600 ? `${int(Math.round(m.fit))} sn (≈${dec(m.fit / 3600, 1)} saat)` : `${int(Math.round(m.fit))} sn`;
+      const s = m.fit >= 3600 ? `${int(Math.round(m.fit))} sn` : `${int(Math.round(m.fit))} sn`;
       txt(b.g, 712, 36 + i * 34 + 12, s, { class: "t-sm", "text-anchor": "end" });
       return b;
     });
@@ -420,10 +420,10 @@ export const models = {
         this.cells.push(g);
       });
     });
-    const hi = TUNING.find((u) => u.acc);
+    const hi = TUNING.find((u) => u.loss === "log_loss" && u.alpha === "1e-4");
     this.note = txt(svg, 0, 392, `α = 1e-4: doğruluk ${pct(hi.acc)} ama Macro-F1 ${dec(hi.macroF1, 3)} ve C → E ${pct(hi.cToE)}`, { class: "t-sm" });
     this.dec = decision(svg, 420, "Seçilen model FULL-EXP6: TF-IDF + SGD (log-loss, α = 1e-5),",
-      "ürün adı + marka + özellik maddeleri. Doğrulama Macro-F1 0,4099.");
+      "Sorgu + başlık + marka + kısa özellikler. Macro-F1 0,4099.");
   },
   enter() {
     fadeIn(this.m.map((b) => b.g), { stagger: 0.08 });
@@ -437,13 +437,14 @@ export const models = {
 export const demo = {
   id: "demo", kicker: "Aşama 15 · Çıktılar", stages: [15],
   title: "Makale ve canlı demo",
-  line: "Modeli herkesin deneyebileceği bir arayüze koyduk; arayüzün tahminleri arşivle birebir aynı.",
+  line: "EXP6 burada C, EXP1 ise E diyor. Bu yüzdeler kalibre edilmiş güven ölçüleri değildir. Canlı uygulama ayrıca hangi kelimelerin skoru artırıp azalttığını gösteriyor.",
   build(div) {
     const svg = svgRoot(div);
+    div.insertAdjacentHTML("beforeend", '<a class="live" target="_blank" rel="noopener" href="http://127.0.0.1:8501/">Canlı demoyu aç ↗</a><span class="local">Yerel sunucu açıkken çalışır</span>');
     const p = PAIRS.protector;
     const card = el("g", {}, svg);
     el("rect", { x: 0, y: 0, width: 712, height: 330, rx: 8, fill: "rgba(236,233,228,0.03)", stroke: "rgba(236,233,228,0.14)" }, card);
-    txt(card, 24, 32, "CANLI DEMO · app/", { class: "t-sm" });
+    txt(card, 24, 32, "ÖNCEDEN HESAPLANMIŞ ÖRNEK", { class: "t-sm" });
     txt(card, 24, 64, "müşterinin aradığı", { class: "t-sm" });
     txt(card, 24, 86, p.query, { class: "t-val" });
     txt(card, 24, 118, "gösterilen ürün", { class: "t-sm" });
@@ -451,7 +452,7 @@ export const demo = {
     const l = p.exp6.label;
     el("rect", { x: 24, y: 166, width: 190, height: 40, rx: 6, fill: CLASS[l].color }, card);
     txt(card, 40, 192, `${l} · ${CLASS[l].name}`, { class: "t-val", style: "fill:#0e0f11" });
-    txt(card, 232, 192, `ürün adına bakan basit model: ${p.exp1.label} · ${CLASS[p.exp1.label].name}`, { class: "t-sm" });
+    txt(card, 232, 192, `EXP1 (sorgu + başlık) → ${p.exp1.label} · ${CLASS[p.exp1.label].name}`, { class: "t-sm" });
     this.card = card;
     this.bars = ["C", "E", "I", "S"].map((k, i) => hbar(svg, {
       x: 150, lx: 24, y: 228 + i * 24, label: `${k} ${CLASS[k].name}`, v: p.exp6.probabilities[k],
@@ -460,7 +461,7 @@ export const demo = {
     const items = [
       ["Akademik makale", "dört araştırma sorusu, yöntem, sonuçlar ve sınırlar · reports/15"],
       ["Canlı demo", "140.016 doğrulama örneğinde arşivle 0 fark · app/"],
-      ["Tekrar üretilebilir arşiv", "her aşamanın betiği, ayarları ve tahminleri repo'da"],
+      ["Tekrar üretilebilir arşiv", "Deney betikleri, ayarlar ve tahminler proje deposunda."],
     ];
     this.items = items.map(([h, b], i) => {
       const g = el("g", {}, svg);
@@ -481,8 +482,8 @@ export const demo = {
 export const closing = {
   id: "kapanis", kicker: "Cevap",
   pre: QUESTION,
-  title: "Çoğu zaman evet; ama kelimelere bakıyor, anlamı bilmiyor.",
-  line: "Tamamlayıcı ürünlerin yarısını hâlâ aranan ürün sanıyor.",
+  title: "Ek bilgiler yardımcı oldu, ama tamamlayıcıları ayırmak hâlâ zor.",
+  line: "Dört sınıfın ortalaması yükseldi, toplam doğruluk düştü. Testte 10.922 tamamlayıcının 3.121’ini bulduk, 5.741’ini tam eşleşme sandık.",
   build(div) {
     const svg = svgRoot(div);
     const d = TEST.diff;

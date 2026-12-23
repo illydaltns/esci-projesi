@@ -331,4 +331,4 @@ Ardından `http://127.0.0.1:8501` adresini açın. Model yaklaşık 10 saniyede 
 
 ### Sunum
 
-[sunum/](sunum/) klasöründe 12 sahnelik, kaydırmalı bir web sunumu var. `sunum/dist/index.html` dosyasına çift tıklamak yeterli; internet gerekmez. Tuşlar ve geliştirme adımları [sunum/README.md](sunum/README.md) dosyasında.
+[sunum/](sunum/) klasöründe 22 sahnelik, kaydırmalı bir web sunumu var. `sunum/dist/index.html` dosyasına çift tıklamak yeterli; internet gerekmez. TF-IDF 7, deneyler 13, gelişim 14 ve demo 19. sahnededir. Tuşlar ve geliştirme adımları [sunum/README.md](sunum/README.md) dosyasında.

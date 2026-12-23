@@ -1,9 +1,9 @@
 import { gsap } from "gsap";
 import {
-  CLASS, CUE, DATA, ERROR_EXAMPLE, ERROR_TYPES, EXPERIMENTS, MODEL, ORDER, QUESTION, REPO, SELECTED, TEAM, TEST,
+  PILOT, WEIGHTS, CLASS, CUE, DATA, EXPERIMENTS, MODEL, ORDER, QUESTION, SELECTED, TEAM, TEST,
 } from "./data.js";
 import PAIRS from "./demo_pairs.json";
-import { D, RM, declutter, dec, el, grid, int, pct, svgRoot, txt } from "./util.js";
+import { D, RM, dec, el, int, pct, svgRoot, txt } from "./util.js";
 
 const fadeIn = (nodes, o = {}) =>
   gsap.fromTo(nodes, { opacity: 0, y: o.y ?? 8 }, { opacity: 1, y: 0, duration: D(o.d ?? 0.5), stagger: D(o.stagger ?? 0.06), delay: D(o.delay ?? 0), ease: "power2.out" });
@@ -17,7 +17,7 @@ function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) 
 const opening = {
   id: "acilis", kicker: "Açılış",
   title: "Aradığın şey mi,<br>yanında satılan mı?",
-  line: QUESTION,
+  line: QUESTION + "<br><br>Veri Madenciliği · Amazon ESCI<br>E-ticarette ürün ilgililiği sınıflandırması<br><br>" + TEAM.join("<br>"),
   build(div) {
     const DOTS = 1800, COLS = 60, CELL = 10, X0 = 60, Y0 = 130;
     const per = DATA.pairs / DOTS;
@@ -90,101 +90,42 @@ const opening = {
   },
 };
 
-/* 02 ─ Everyday: a search box and four results, one per answer */
-const everyday = {
-  id: "gunluk", kicker: "Günlük hayatta",
-  title: "Her aramada bir karar",
-  line: "“iphone 13 kılıf” yazdığınızda gelen her ürün için bir sistem şunu tahmin ediyor: bu ürün aramaya ne kadar uyuyor?",
-  build(div) {
-    const svg = svgRoot(div);
-    grid(svg, 0, 0, 720, 600);
-    const box = el("g", {}, svg);
-    el("rect", { x: 40, y: 34, width: 640, height: 52, rx: 6, fill: "#1b1e23", stroke: "rgba(236,233,228,0.18)" }, box);
-    el("circle", { cx: 70, cy: 60, r: 8, fill: "none", stroke: "#9a968f", "stroke-width": 1.5 }, box);
-    el("path", { d: "M76 66 L82 72", stroke: "#9a968f", "stroke-width": 1.5 }, box);
-    this.q = txt(box, 96, 66, "", { class: "t-val", style: "font-size:17px" });
-    this.caret = el("rect", { x: 96, y: 48, width: 2, height: 22, fill: "#f0a43a" }, box);
-    const rows = [
-      { k: "E", t: "Rugged Armor Case for iPhone 13, Black" },
-      { k: "S", t: "Clear Shockproof Case for iPhone 12" },
-      { k: "C", t: "Tempered Glass Screen Protector for iPhone 13" },
-      { k: "I", t: "Non-Stick Frying Pan, 10 inch" },
-    ];
-    this.rows = rows.map((r, i) => {
-      const y = 120 + i * 104;
-      const g = el("g", {}, svg);
-      el("rect", { x: 40, y, width: 640, height: 88, rx: 6, fill: "rgba(236,233,228,0.025)", stroke: "rgba(236,233,228,0.08)" }, g);
-      el("rect", { x: 56, y: y + 14, width: 60, height: 60, rx: 4, fill: "rgba(236,233,228,0.06)" }, g);
-      txt(g, 134, y + 38, r.t, { class: "t-head" });
-      txt(g, 134, y + 62, `sonuç ${i + 1}`, { class: "t-sm" });
-      const tag = el("g", {}, g);
-      el("rect", { x: 540, y: y + 28, width: 124, height: 32, rx: 16, fill: "none", stroke: CLASS[r.k].color }, tag);
-      txt(tag, 556, y + 49, r.k, { class: "t-val", fill: CLASS[r.k].color, style: `fill:${CLASS[r.k].color}` });
-      txt(tag, 576, y + 49, CLASS[r.k].name, { class: "t-lbl", style: `fill:${CLASS[r.k].color}` });
-      return { g, tag };
-    });
-    this.note = txt(svg, 40, 562, "temsilî arama sonuçları · ürün adları örnek olarak yazıldı", { class: "t-sm" });
-  },
-  enter() {
-    const s = "iphone 13 kılıf", o = { n: 0 };
-    gsap.set(this.rows.map((r) => r.tag), { opacity: 0 });
-    gsap.to(o, {
-      n: s.length, duration: D(0.9), ease: "none", roundProps: "n",
-      onUpdate: () => { this.q.textContent = s.slice(0, o.n); this.caret.setAttribute("x", 98 + this.q.getComputedTextLength()); },
-    });
-    fadeIn(this.rows.map((r) => r.g), { delay: 0.9, stagger: 0.12 });
-    fadeIn(this.rows.map((r) => r.tag), { delay: 1.6, stagger: 0.28, y: 0 });
-    fadeIn([this.note], { delay: 2.4 });
-  },
-  tick(t) { this.caret.setAttribute("opacity", RM ? 1 : (Math.sin(t * 6) > 0 ? 1 : 0.15)); },
-};
+// Responsive content inside the scaled stage, using the same transition timing as SVG.
+function panel(meta, html) {
+  return { ...meta,
+    build(div) { this.div = div; div.innerHTML = '<section class="sheet">'+html+'</section>'; },
+    enter() {
+      fadeIn(this.div.querySelectorAll(".sheet > *"), { stagger: 0.14 });
+      gsap.fromTo(this.div.querySelectorAll(".meter i"), {scaleX:0}, {scaleX:1, transformOrigin:"left", duration:D(.65), stagger:D(.14), delay:D(.25)});
+    }
+  };
+}
 
-/* 03 ─ Data: class distribution and the query-group split */
-const data = {
-  id: "veri", kicker: "Veri",
-  title: "1,8 milyon etiketli eşleşme",
-  line: "Amazon'un yayımladığı ESCI veri seti: her arama–ürün çiftine insanlar dört etiketten birini verdi.",
-  build(div) {
-    const svg = svgRoot(div);
-    const X = 40, W = 640;
-    const bar = (y, parts, title, total) => {
-      txt(svg, X, y - 18, title, { class: "t-sm" });
-      let x = X;
-      const rects = [], widths = [], labels = [];
-      const colX = [X, X + 165, X + 330, X + 495];
-      parts.forEach((p, i) => {
-        const w = (p.n / total) * W;
-        const r = el("rect", { x, y, width: w, height: 34, fill: p.color, opacity: p.op ?? 0.9 }, svg);
-        rects.push(r); widths.push(w);
-        const cx = x + w / 2;
-        const g = el("g", {}, svg);
-        el("path", { d: `M${cx} ${y + 38} V${y + 52} H${colX[i] + 6} V${y + 62}`, class: "leader" }, g);
-        const t1 = txt(g, colX[i], y + 82, p.label, { class: "t-lbl", style: `fill:${p.color}` });
-        txt(g, colX[i], y + 104, int(p.n), { class: "t-val" });
-        txt(g, colX[i], y + 124, pct(p.n / total), { class: "t-sm" });
-        if (p.sub) txt(g, colX[i], y + 142, p.sub, { class: "t-sm" });
-        labels.push(g); x += w;
-      });
-      return { rects, widths, labels };
-    };
-    this.a = bar(70, ["E", "S", "I", "C"].map((k) => ({ n: DATA.classes[k], color: CLASS[k].color, label: `${k} · ${CLASS[k].name}` })),
-      `SINIF DAĞILIMI · ${int(DATA.pairs)} EŞLEŞME`, DATA.pairs);
-    const sp = DATA.splits;
-    this.b = bar(330, [
-      { n: sp.train.rows, color: "#c9c5bf", op: 0.55, label: "eğitim", sub: `${int(sp.train.queries)} sorgu` },
-      { n: sp.validation.rows, color: "#c9c5bf", op: 0.8, label: "doğrulama", sub: `${int(sp.validation.queries)} sorgu` },
-      { n: sp.test.rows, color: "#f0a43a", op: 0.85, label: "test · bir kez açıldı", sub: `${int(sp.test.queries)} sorgu` },
-    ], "BÖLÜMLER · AYNI SORGU İKİ BÖLÜME BİRDEN DÜŞMEZ", DATA.pairs);
-    this.src = txt(svg, X, 560, "Kaynak: Amazon Shopping Queries Dataset (ESCI), ABD pazarı, “large” sürüm", { class: "t-sm" });
-  },
-  enter() {
-    growX(this.a.rects, this.a.widths, { stagger: 0.18 });
-    fadeIn(this.a.labels, { delay: 0.6, stagger: 0.1 });
-    growX(this.b.rects, this.b.widths, { delay: 1.0, stagger: 0.18 });
-    fadeIn(this.b.labels, { delay: 1.5, stagger: 0.1 });
-    fadeIn([this.src], { delay: 1.9 });
-  },
-};
+const everyday = panel({
+  id:"gunluk", kicker:"Problem", title:"Aynı ürün, farklı ihtiyaç",
+  line:"Sorgu, müşterinin arama kutusuna yazdığı metin. Başlık, satıcının ilanda kullandığı ürün adı. Her çifte bir etiket veriyoruz."
+}, `<small>ÖRNEK SORGU</small><strong>Kırmızı kablosuz fare</strong>
+${["Kırmızı kablosuz fare","Mavi kablosuz fare","Fare altlığı","Tava"].map((t,i)=>{
+  const k=ORDER[i];
+  return `<div class="pair"><b style="color:${CLASS[k].color}">${k}</b><span>${t}</span><em style="color:${CLASS[k].color}">${CLASS[k].name}</em></div>`;
+}).join("")}
+<aside>Müşteri “fare altlığı” ararsa aynı altlık bu kez tam eşleşme olur.</aside>`);
+
+const steps = [
+  ["Hep E diyen kural", PILOT.dummy], ["İlk SGD · pilot", PILOT.sgd],
+  ["Dengeli SGD · pilot", WEIGHTS.balanced], ["Tam eğitim · EXP1", EXPERIMENTS[0]],
+  ["Ek bilgiler · EXP6", EXPERIMENTS[5]]
+];
+export const growth = panel({
+  id:"gelisim", kicker:"Doğrulama · 140.016 eşleşme", stages:[3,4,6,10],
+  title:"3.073 tamamlayıcı ürünün kaçını bulduk?",
+  line:"En büyük artış tam eğitim verisine geçince geldi. Marka ve kısa özellikleri eklediğimizde 18 tamamlayıcı daha bulduk."
+}, `<small>İLK MODELDEN SON MODELE GELİŞİM</small>
+<div class="grow head"><span>Yöntem</span><span>Doğru C</span><span>Yakalama</span><span>Doğruluk</span><span>Macro-F1</span></div>
+${steps.map(([name,m])=>`<div class="grow"><span>${name}</span><b>${int(Math.round(m.cRecall*3073))}</b><span>${pct(m.cRecall,2)}</span><span>${pct(m.acc,2)}</span><span>${dec(m.macroF1,4)}</span>
+<div class="meter"><i style="width:${100*m.cRecall}%"></i></div></div>`).join("")}
+<small>Çubuklar 0 ile 3.073 arasındaki doğru C sayısını gösterir.</small>
+<aside>92.928 → 1.253.047 eğitim örneği &nbsp; · &nbsp; 760 ek doğru</aside>`);
 
 /* 04 ─ Concept: TF-IDF vectors of a real query and title (values from the trained vectorizer) */
 const concept = {
@@ -200,7 +141,7 @@ const concept = {
     txt(svg, 380, 30, "ÜRÜN ADI", { class: "t-sm" });
     const words = pair.title.split(" "), cut = Math.ceil(words.length / 2);
     txt(svg, 380, 52, words.slice(0, cut).join(" "), { class: "t-val" });
-    txt(svg, 380, 70, words.slice(cut).join(" "), { class: "t-val" });
+    txt(svg, 380, 76, words.slice(cut).join(" "), { class: "t-val" });
     const shared = new Set(pair.terms.query.map((t) => t[0]).filter((w) => pair.terms.title.some((u) => u[0] === w)));
     const column = (terms, xl, xb, withIdf) => terms.map(([w, v, idf], i) => {
       const y = Y0 + i * RH;
@@ -221,7 +162,7 @@ const concept = {
     const dot = pair.terms.query.reduce((s, [w, v]) => s + v * (pair.terms.title.find((u) => u[0] === w)?.[1] ?? 0), 0);
     this.formula = [
       txt(svg, 20, 520, "ağırlık = (1 + log tf) × idf  ·  her vektörün uzunluğu 1'e ölçeklenir", { class: "t-lbl" }),
-      txt(svg, 20, 548, `ortak kelimelerin katkısı  Σ q·t = ${dec(dot, 3)}   (0 = hiç ortak yok, 1 = aynı metin)`, { class: "t-lbl", style: "fill:#f0a43a" }),
+      txt(svg, 20, 548, `Metin benzerliği  Σ q·t = ${dec(dot, 3)}   (1 = aynı normalize vektör)`, { class: "t-lbl", style: "fill:#f0a43a" }),
       txt(svg, 20, 576, "değerler eğitilmiş modelin sözlüğünden · ürün adı sözlüğü 50.000 terim", { class: "t-sm" }),
     ];
   },
@@ -241,12 +182,12 @@ const concept = {
 const interactive = {
   id: "etkilesim", kicker: "Deney",
   title: "Hangi ürün bilgisi işe yarıyor?",
-  line: "Alanları açıp kapatın (1, 2, 3): her kombinasyon, ayrı eğitilmiş gerçek bir modelin sonucu.",
+  line: "1, 2, 3 ile alanları değiştirin. 0 ile EXP1’e, 6 ile EXP6’ya dönün.<br><br>EXP6 ve EXP8 çok yakın. EXP7 doğrulukta (%65,73) ve C F1’de (0,2421) önde.<br><br>Kısa özellikler Macro-F1’e ortalama 0,53 puan ekledi.",
   build(div) {
     this.state = { brand: 1, desc: 0, bullet: 1 };
     const bar = document.createElement("div");
     bar.className = "toggles";
-    bar.innerHTML = `<button class="toggle fixed" aria-pressed="true" tabindex="-1">ürün adı · hep açık</button>` +
+    bar.innerHTML = `<button class="toggle fixed" aria-pressed="true" tabindex="-1">Sorgu + başlık</button>` +
       [["brand", "1", "marka"], ["desc", "2", "açıklama"], ["bullet", "3", "özellikler"]]
         .map(([k, n, l]) => `<button class="toggle" data-k="${k}"><span class="k">${n}</span>${l}</button>`).join("");
     div.appendChild(bar);
@@ -269,8 +210,8 @@ const interactive = {
       txt(svg, this.x(v), Y + 24, dec(v, 3), { class: "t-sm", "text-anchor": "middle" });
     }
     txt(svg, X0, 540, "sekiz deney · doğrulama seti 140.016 eşleşme · eksen 0,395'ten başlar", { class: "t-sm" });
-    txt(svg, X0, 560, "M marka · A açıklama · Ö özellikler (ürün adı her deneyde var)", { class: "t-sm" });
-    const name = (e) => [e.brand && "M", e.desc && "A", e.bullet && "Ö"].filter(Boolean).join("+") || "yalnız ad";
+    txt(svg, X0, 560, "M marka · A açıklama · Ö özellikler (sorgu ve başlık sabit)", { class: "t-sm" });
+    const name = (e) => [e.brand && "M", e.desc && "A", e.bullet && "Ö"].filter(Boolean).join("+") || "EXP1";
     // labels sit in evenly spaced slots (in value order) above the axis; diagonal leaders never cross
     const sorted = [...EXPERIMENTS].sort((a, b) => a.macroF1 - b.macroF1);
     const slot = (i) => X0 + 40 + i * ((X1 - X0 - 80) / (sorted.length - 1));
@@ -290,7 +231,7 @@ const interactive = {
     return EXPERIMENTS.find((e) => e.brand === s.brand && e.desc === s.desc && e.bullet === s.bullet);
   },
   flip(k) { this.state[k] = this.state[k] ? 0 : 1; this.update(); },
-  key(k) { const m = { 1: "brand", 2: "desc", 3: "bullet" }[k]; if (m) this.flip(m); },
+  key(k) { if (k === "0" || k === "6") { const on = Number(k === "6"); this.state = {brand:on, desc:0, bullet:on}; this.update(); return; } const m = { 1: "brand", 2: "desc", 3: "bullet" }[k]; if (m) this.flip(m); },
   update(first = false) {
     const e = this.current();
     this.buttons.forEach((b) => b.setAttribute("aria-pressed", String(Boolean(this.state[b.dataset.k]))));
@@ -298,8 +239,8 @@ const interactive = {
       m: e.macroF1, c: e.cF1, a: e.acc, duration: D(first ? 1.0 : 0.5), ease: "power2.out",
       onUpdate: () => {
         this.big.textContent = dec(this.view.m, 4);
-        this.cf1.textContent = dec(this.view.c, 3);
-        this.acc.textContent = pct(this.view.a);
+        this.cf1.textContent = dec(this.view.c, 4);
+        this.acc.textContent = pct(this.view.a, 2);
       },
     });
     this.idTxt.textContent = e.id + (e.id === SELECTED ? " · seçilen model" : "");
@@ -308,7 +249,7 @@ const interactive = {
       p.c.setAttribute("fill", on ? "#f0a43a" : "#0e0f11");
       p.c.setAttribute("stroke", on ? "#f0a43a" : "#c9c5bf");
       p.c.setAttribute("r", on ? 7 : 5);
-      p.t.style.fill = on ? "#f0a43a" : "";
+      p.t.style.fontWeight = on ? "700" : "400"; if (on) p.g.parentNode.append(p.g); p.t.style.fill = on ? "#f0a43a" : "";
     });
   },
   enter() {
@@ -323,7 +264,7 @@ const interactive = {
 const architecture = {
   id: "mimari", kicker: "Model mimarisi",
   title: "Doğrusal bir model, 1,28 milyon ağırlık",
-  line: "Her sınıf için bir skor hesaplanır; en yüksek skor tahmin olur.",
+  line: "320.002 özellik × 4 sınıf = 1.280.008 katsayı. Ayrıca dört sabit terim var. En yüksek skoru alan sınıfı seçiyoruz.",
   build(div) {
     const svg = svgRoot(div);
     const steps = [
@@ -369,192 +310,38 @@ const architecture = {
   },
 };
 
-/* 07 ─ Training and selection: eight experiments on validation, test kept locked */
-const training = {
-  id: "egitim", kicker: "Eğitim ve seçim",
-  title: "Sekiz deney, tek seçim",
-  line: "Model doğrulama setinde seçildi; test seti bu sırada kilitli kaldı.",
-  build(div) {
-    const svg = svgRoot(div);
-    const lo = 0.39, hi = 0.412, X0 = 290, X1 = 640;
-    const x = (v) => X0 + ((v - lo) / (hi - lo)) * (X1 - X0);
-    txt(svg, 0, 24, "MACRO-F1 · DOĞRULAMA SETİ · EKSEN 0,390'DAN BAŞLAR", { class: "t-sm" });
-    const name = (e) => "ad" + (e.brand ? " + marka" : "") + (e.desc ? " + açıklama" : "") + (e.bullet ? " + özellik" : "");
-    this.rows = EXPERIMENTS.map((e, i) => {
-      const y = 50 + i * 46;
-      const sel = e.id === SELECTED;
-      const g = el("g", {}, svg);
-      txt(g, 0, y + 19, name(e), { class: "t-lbl", style: sel ? "fill:#f0a43a" : "" });
-      const r = el("rect", { x: X0, y: y + 6, width: x(e.macroF1) - X0, height: 18, fill: sel ? "#f0a43a" : "#c9c5bf", opacity: sel ? 0.95 : 0.35 }, g);
-      const v = txt(g, x(e.macroF1) + 8, y + 20, dec(e.macroF1, 4) + (sel ? "  seçilen" : ""), { class: "t-sm", style: sel ? "fill:#f0a43a" : "" });
-      return { g, r, w: x(e.macroF1) - X0, v };
-    });
-    const yA = 50 + 8 * 46 + 8;
-    el("line", { x1: X0, y1: yA, x2: X1, y2: yA, class: "axis" }, svg);
-    for (let v = 0.39; v <= 0.4101; v += 0.005) {
-      el("line", { x1: x(v), y1: yA, x2: x(v), y2: yA + 5, class: "axis" }, svg);
-      txt(svg, x(v), yA + 20, dec(v, 3), { class: "t-sm", "text-anchor": "middle" });
-    }
-    this.facts = [
-      txt(svg, 0, 500, "EĞİTİM", { class: "t-sm" }),
-      txt(svg, 0, 524, `SGD · log-loss · L2 (α = 1e-5) · ${MODEL.iterations} tur · ${int(DATA.splits.train.rows)} eğitim satırı`, { class: "t-lbl" }),
-      txt(svg, 0, 548, `dengeli sınıf ağırlıkları: C × ${dec(MODEL.classWeights.C, 1)} · I × ${dec(MODEL.classWeights.I, 1)} · S × ${dec(MODEL.classWeights.S, 1)} · E × ${dec(MODEL.classWeights.E, 2)}`, { class: "t-lbl" }),
-      txt(svg, 0, 576, "kayıp eğrisi kaydedilmedi; bu yüzden burada gösterilmiyor", { class: "t-sm" }),
-    ];
-  },
-  enter() {
-    fadeIn(this.rows.map((r) => r.g), { stagger: 0.06 });
-    growX(this.rows.map((r) => r.r), this.rows.map((r) => r.w), { delay: 0.2, stagger: 0.06 });
-    fadeIn(this.facts, { delay: 1.0, stagger: 0.12 });
-  },
-};
+const errors = panel({
+  id:"hata", kicker:"Hata analizi", title:"Tamamlayıcılar ne zaman karışıyor?",
+  line:"Başlıkta “for”, “compatible” veya “case” gibi ifadeler varsa model tamamlayıcı ürünleri daha sık tanıyor. Bu ilişki tek başına neden göstermez."
+}, `<small>DOĞRULAMA · 3.073 GERÇEK TAMAMLAYICI</small>
+<strong>%52,81 → %48,45</strong>
+<p>Tam eşleşme sanılan ürün sayısı EXP1’de 1.623, EXP6’da 1.489.</p>
+<small>EXP6 · TAMAMLAYICILARI YAKALAMA ORANI</small>
+${[[CUE.withCue,"İpucu var",CUE.nWith],[CUE.withoutCue,"İpucu yok",CUE.nWithout]].map(([rate,t,n])=>`<div class="cue">${t} · ${int(n)} ürün <b>${pct(rate)}</b><div class="meter"><i style="width:${100*rate}%"></i></div></div>`).join("")}
+<aside>40 yanlış C → E tahminini elle inceledik. 17’sinde uyumluluk ifadesi vardı, 12’sinde eşlikçi ürünü tanımak zordu. 7’si gündelik bilgi gerektiriyordu, 4 etiket tartışmalıydı.</aside>`);
 
-/* 08 ─ Results on the official test set */
-const results = {
-  id: "sonuc", kicker: "Sonuçlar · resmî test",
-  title: "Testte Macro-F1: 0,404",
-  line: "Hep “E” diyen bir sistem daha yüksek doğruluk alırdı. Bu yüzden her sınıfı eşit sayan Macro-F1'e bakıyoruz.",
-  build(div) {
-    const svg = svgRoot(div);
-    const X = 110, Y = 70, C = 78;
-    txt(svg, X + 2 * C, 26, "TAHMİN", { class: "t-sm", "text-anchor": "middle" });
-    const g0 = el("g", { transform: `translate(30 ${Y + 2 * C}) rotate(-90)` }, svg);
-    txt(g0, 0, 0, "GERÇEK", { class: "t-sm", "text-anchor": "middle" });
-    this.cells = [];
-    ORDER.forEach((k, j) => txt(svg, X + j * C + C / 2, Y - 14, k, { class: "t-val", "text-anchor": "middle", style: `fill:${CLASS[k].color}` }));
-    ORDER.forEach((t, i) => {
-      const row = TEST.confusion[t], tot = ORDER.reduce((s, p) => s + row[p], 0);
-      txt(svg, X - 16, Y + i * C + C / 2 + 5, t, { class: "t-val", "text-anchor": "end", style: `fill:${CLASS[t].color}` });
-      ORDER.forEach((p, j) => {
-        const share = row[p] / tot;
-        const g = el("g", {}, svg);
-        el("rect", { x: X + j * C + 1, y: Y + i * C + 1, width: C - 2, height: C - 2, fill: "#f0a43a", opacity: 0.06 + 0.8 * share }, g);
-        if (i === j) el("rect", { x: X + j * C + 1, y: Y + i * C + 1, width: C - 2, height: C - 2, fill: "none", stroke: "#ece9e4", "stroke-width": 1 }, g);
-        txt(g, X + j * C + C / 2, Y + i * C + C / 2 + 5, pct(share, 0), { class: "t-val", "text-anchor": "middle", style: share > 0.45 ? "fill:#0e0f11" : "" });
-        this.cells.push(g);
-      });
-    });
-    txt(svg, X, Y + 4 * C + 22, "satır yüzdeleri (her satır = %100)", { class: "t-sm" });
-    // read-outs
-    const R = 470;
-    this.read = [
-      [txt(svg, R, 90, "DOĞRULUK", { class: "t-sm" }), txt(svg, R, 128, pct(TEST.exp6.acc), { class: "t-mid" })],
-      [txt(svg, R, 180, "MACRO-F1", { class: "t-sm" }), txt(svg, R, 218, dec(TEST.exp6.macroF1, 3), { class: "t-mid", style: "fill:#f0a43a" })],
-      [txt(svg, R, 270, "HEP “E” DESEYDİK", { class: "t-sm" }),
-       txt(svg, R, 296, `doğruluk ${pct(TEST.alwaysE.acc)}`, { class: "t-lbl" }),
-       txt(svg, R, 318, `Macro-F1 ${dec(TEST.alwaysE.macroF1, 3)}`, { class: "t-lbl" })],
-      [txt(svg, R, 370, "REFERANSA GÖRE (YALNIZ AD)", { class: "t-sm" }),
-       txt(svg, R, 396, `Macro-F1 +${dec(TEST.diff.macroF1[0] * 100, 2)} puan`, { class: "t-lbl", style: "fill:#4fc3a1" }),
-       txt(svg, R, 418, `%95 GA [${dec(TEST.diff.macroF1[1] * 100, 2)}; ${dec(TEST.diff.macroF1[2] * 100, 2)}]`, { class: "t-sm" })],
-    ].flat();
-    // per-class F1
-    const yF = 460;
-    txt(svg, X, yF - 14, `SINIF BAZINDA F1 · ${int(TEST.n)} TEST EŞLEŞMESİ`, { class: "t-sm" });
-    this.f1 = ORDER.map((k, i) => {
-      const y = yF + i * 26;
-      const g = el("g", {}, svg);
-      txt(g, X, y + 12, `${k} ${CLASS[k].name}`, { class: "t-lbl", style: `fill:${CLASS[k].color}` });
-      const r = el("rect", { x: X + 150, y: y + 2, width: TEST.exp6.f1[k] * 300, height: 12, fill: CLASS[k].color, opacity: 0.85 }, g);
-      txt(g, X + 158 + TEST.exp6.f1[k] * 300, y + 13, dec(TEST.exp6.f1[k], 3), { class: "t-sm" });
-      return { g, r, w: TEST.exp6.f1[k] * 300 };
-    });
-  },
-  enter() {
-    fadeIn(this.cells, { stagger: 0.03, y: 0 });
-    fadeIn(this.read, { delay: 0.6, stagger: 0.08 });
-    fadeIn(this.f1.map((f) => f.g), { delay: 0.9, stagger: 0.08 });
-    growX(this.f1.map((f) => f.r), this.f1.map((f) => f.w), { delay: 1.0 });
-  },
-};
+const results = panel({
+  id:"sonuc", kicker:"Aşama 14 · Resmî test", stages:[14], title:"Dört sınıfın ortalaması arttı, doğruluk düştü",
+  line:"425.762 çiftte toplam 3.003 daha az doğru cevap verdik. Tamamlayıcıları tam eşleşme sanma hatası 380 azaldı, doğru tanınan tamamlayıcı sayısı ise 28 arttı."
+}, `<small>TEST · EXP1 SORGU + BAŞLIK &nbsp; / &nbsp; EXP6 AYRICA MARKA + ÖZELLİKLER</small>
+<div class="compare head"><span>Ölçü</span><span>EXP1</span><span>EXP6</span><span>Fark (puan)</span></div>
+${[["Macro-F1","macroF1"],["Doğruluk","acc"],["C → E hatası","cToE"],["C yakalama","cRecall"],["C F1","cF1"]].map(([name,k])=>{
+ const x=TEST.exp1[k], y=TEST.exp6[k], fmt=k.endsWith("F1")?v=>dec(v,4):v=>pct(v,2);
+ return `<div class="compare"><span>${name}</span><span>${fmt(x)}</span><span>${fmt(y)}</span><b>${y>x?"+":""}${dec(100*(y-x),2)}</b></div>`;
+}).join("")}
+<p>Macro-F1 farkı için %95 güven aralığı +1,02 ile +1,42 puan.</p>
+<div class="matrix"><div><small>EXP6 · GERÇEK ↓ &nbsp; TAHMİN →</small>
+<table><thead><tr><th></th>${ORDER.map(k=>`<th>${k}</th>`).join("")}</tr></thead>
+<tbody>${ORDER.map(k=>`<tr><th>${k}</th>${ORDER.map(t=>`<td class="${t===k?'match':''}">${pct(TEST.confusion[k][t]/TEST.support[k],0)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<div><b>10.922 gerçek C</b><p>C → E &nbsp; 6.121 → 5.741<br>Doğru C &nbsp; 3.093 → 3.121</p>
+<small>Satır yüzdeleri yuvarlandı. Toplam %99 veya %101 olabilir.</small></div></div>
+<small>Karşılaştırma için hep E diyen kuralın doğruluğu ${pct(TEST.alwaysE.acc)}, Macro-F1’i ${dec(TEST.alwaysE.macroF1)}.</small>`);
 
-/* 09 ─ Where it fails */
-const errors = {
-  id: "hata", kicker: "Model nerede yanılıyor",
-  title: "Tamamlayıcıların yarısı “aranan ürün” sanılıyor",
-  line: "Model, ürün adındaki “for”, “compatible”, “case” gibi kelimelere yaslanıyor; anlamı bilmiyor.",
-  build(div) {
-    const svg = svgRoot(div);
-    this.a = [
-      txt(svg, 0, 24, "C → E HATASI · TEST", { class: "t-sm" }),
-      txt(svg, 0, 100, pct(TEST.exp6.cToE), { class: "t-big", style: "fill:#f0a43a" }),
-      txt(svg, 0, 136, `${int(TEST.support.C)} tamamlayıcının ${int(TEST.exp6.cToECount)}'i “tam eşleşme” sanıldı`, { class: "t-lbl" }),
-    ];
-    // cue words vs C recall (validation)
-    const X = 400;
-    txt(svg, X, 24, "C'Yİ DOĞRU BULMA ORANI · DOĞRULAMA", { class: "t-sm" });
-    this.cue = [["ürün adında ipucu kelimesi var", CUE.withCue], ["ipucu kelimesi yok", CUE.withoutCue]].map(([l, v], i) => {
-      const y = 46 + i * 44;
-      const g = el("g", {}, svg);
-      txt(g, X, y + 10, l, { class: "t-lbl" });
-      const r = el("rect", { x: X, y: y + 18, width: v * 500, height: 12, fill: i ? "#7a7f88" : "#f0a43a" }, g);
-      txt(g, X + v * 500 + 8, y + 29, pct(v), { class: "t-val" });
-      return { g, r, w: v * 500 };
-    });
-    // 40 hand-checked errors
-    const Y = 190;
-    txt(svg, 0, Y, "ELLE İNCELENEN 40 C → E HATASI", { class: "t-sm" });
-    this.types = ERROR_TYPES.map((t, i) => {
-      const y = Y + 18 + i * 40;
-      const g = el("g", {}, svg);
-      txt(g, 0, y + 16, t.label, { class: "t-lbl" });
-      const r = el("rect", { x: 290, y: y + 5, width: t.n * 20, height: 14, fill: "#c9c5bf", opacity: 0.6 }, g);
-      txt(g, 298 + t.n * 20, y + 17, String(t.n), { class: "t-val" });
-      return { g, r, w: t.n * 20 };
-    });
-    // example
-    const yE = 400;
-    const card = el("g", {}, svg);
-    el("rect", { x: 0, y: yE, width: 700, height: 130, rx: 6, fill: "rgba(236,233,228,0.03)", stroke: "rgba(236,233,228,0.14)" }, card);
-    txt(card, 22, yE + 30, "ÖRNEK · DOĞRULAMA SETİNDEN", { class: "t-sm" });
-    txt(card, 22, yE + 60, `arama:   ${ERROR_EXAMPLE.query}`, { class: "t-val" });
-    txt(card, 22, yE + 88, `ürün:    ${ERROR_EXAMPLE.title}`, { class: "t-val" });
-    txt(card, 22, yE + 114, "gerçek", { class: "t-sm" });
-    txt(card, 80, yE + 114, `C ${CLASS.C.name}`, { class: "t-lbl", style: `fill:${CLASS.C.color}` });
-    txt(card, 220, yE + 114, "model", { class: "t-sm" });
-    txt(card, 270, yE + 114, `E ${CLASS.E.name}`, { class: "t-lbl", style: `fill:${CLASS.E.color}` });
-    this.card = card;
-    this.note = txt(svg, 0, 566, `ek alanlar C → E'yi ${dec(-TEST.diff.cToE[0] * 100, 2)} puan azalttı (%95 GA ${dec(-TEST.diff.cToE[2] * 100, 2)}–${dec(-TEST.diff.cToE[1] * 100, 2)}); sorun sürüyor`, { class: "t-sm" });
-  },
-  enter() {
-    fadeIn(this.a, { stagger: 0.1 });
-    fadeIn(this.cue.map((c) => c.g), { delay: 0.4 });
-    growX(this.cue.map((c) => c.r), this.cue.map((c) => c.w), { delay: 0.5, stagger: 0.2 });
-    fadeIn(this.types.map((t) => t.g), { delay: 0.9, stagger: 0.08 });
-    growX(this.types.map((t) => t.r), this.types.map((t) => t.w), { delay: 1.0, stagger: 0.08 });
-    fadeIn([this.card, this.note], { delay: 1.5, stagger: 0.2 });
-  },
-};
-
-/* 10 ─ Mandatory scientific caveats */
-const caveats = {
-  id: "uyari", kicker: "Bilimsel uyarı",
-  title: "Bu model neyi bilmiyor?",
-  line: "Sonuçlar bu veriyle ve bu modelle sınırlıdır.",
-  build(div) {
-    const svg = svgRoot(div);
-    el("rect", { x: 0, y: 0, width: 712, height: 590, rx: 4, fill: "rgba(240,164,58,0.03)", stroke: "#f0a43a", "stroke-opacity": 0.55 }, svg);
-    txt(svg, 24, 34, "SINIRLAR VE DİKKAT EDİLMESİ GEREKENLER", { class: "t-sm", style: "fill:#f0a43a" });
-    const items = [
-      ["Anlam yok", "Kelimeleri sayar; kelime sırasını ve bağlamı görmez."],
-      ["Tek pazar, tek dil", "Yalnız ABD ve İngilizce; başka pazara genellenemez."],
-      ["Etiketler kusursuz değil", "İncelenen 40 hatanın 4'ünde etiket tartışmalı."],
-      ["Olasılıklar kalibre değil", "Sınıf ağırlıkları nedeniyle güven skoru gibi okunmamalı."],
-      ["Doğruluk yanıltıcı", `Hep “E” diyen sistem: ${pct(TEST.alwaysE.acc)} · model: ${pct(TEST.exp6.acc)}.`],
-      ["Yeni ürünler", "Ek alanların C kazancı yalnız eğitimde görülmüş ürünlerde çıktı."],
-      ["İnsan denetimi", "Sıralama kararlarında sürekli ölçüm ve insan kontrolü gerekir."],
-    ];
-    this.items = items.map(([h, b], i) => {
-      const y = 70 + i * 72;
-      const g = el("g", {}, svg);
-      txt(g, 24, y + 20, String(i + 1).padStart(2, "0"), { class: "t-lbl", style: "fill:#f0a43a" });
-      txt(g, 70, y + 20, h, { class: "t-head" });
-      txt(g, 70, y + 44, b, { class: "t-body" });
-      if (i < items.length - 1) el("line", { x1: 24, y1: y + 60, x2: 688, y2: y + 60, stroke: "rgba(236,233,228,0.07)" }, g);
-      return g;
-    });
-  },
-  enter() { fadeIn(this.items, { stagger: 0.1 }); },
-};
+const caveats = panel({id:"uyari", kicker:"Sınırlar",title:"Bu sonuçlar neyi göstermiyor?",
+  line:"Modelin farklı pazarlarda, dillerde veya gerçek bir alışveriş sitesinde aynı başarıyı göstereceğini henüz bilmiyoruz."
+}, `<small>01 &nbsp; DİL VE BAĞLAM</small><p>Model komşu kelimelerin sırasını kısmen kullanıyor. Uzun bağlamı ve arama niyetini çözmekte zorlanıyor.</p>
+<small>02 &nbsp; YENİ ÜRÜNLER</small><p>Doğrulamada C yakalama oranı yalnızca eğitimde görülen ürünlerde arttı. Yeni ürünlerde %31,7’den %31,1’e indi.</p>
+<small>03 &nbsp; GÜVEN VE ETİKETLER</small><p>Model skorları kalibre edilmedi. Elle incelediğimiz 40 hatadan 4’ünde veri etiketinin kendisi tartışmalıydı.</p>`);
 
 /* 11 ─ Uses and next steps */
 const next = {
@@ -592,32 +379,4 @@ const next = {
   enter() { fadeIn(this.a, { stagger: 0.1 }); fadeIn(this.b, { delay: 0.5, stagger: 0.1 }); },
 };
 
-/* 12 ─ Closing: the question returns with its answer */
-const closing = {
-  id: "kapanis", kicker: "Cevap",
-  pre: QUESTION,
-  title: "Çoğu zaman evet; ama kelimelere bakıyor, anlamı bilmiyor.",
-  line: "Tamamlayıcı ürünlerin yarısını hâlâ aranan ürün sanıyor.",
-  build(div) {
-    const svg = svgRoot(div);
-    this.nums = [
-      txt(svg, 40, 120, "TEST MACRO-F1", { class: "t-sm" }),
-      txt(svg, 40, 164, dec(TEST.exp6.macroF1, 3), { class: "t-mid", style: "fill:#f0a43a" }),
-      txt(svg, 260, 120, "C → E", { class: "t-sm" }),
-      txt(svg, 260, 164, pct(TEST.exp6.cToE), { class: "t-mid" }),
-      txt(svg, 480, 120, "EĞİTİM VERİSİ", { class: "t-sm" }),
-      txt(svg, 480, 164, "1,25 M", { class: "t-mid" }),
-    ];
-    el("line", { x1: 40, y1: 230, x2: 680, y2: 230, stroke: "rgba(236,233,228,0.12)" }, svg);
-    this.team = TEAM.map((n, i) => txt(svg, 40, 300 + i * 44, n, { class: "t-head", style: "font-size:26px;font-family:var(--head)" }));
-    this.repo = txt(svg, 40, 460, REPO, { class: "t-lbl" });
-    this.q = txt(svg, 40, 540, "Sorular?", { class: "t-head", style: "font-size:40px;font-family:var(--head);fill:#f0a43a" });
-  },
-  enter() {
-    fadeIn(this.nums, { stagger: 0.06 });
-    fadeIn(this.team, { delay: 0.5, stagger: 0.12 });
-    fadeIn([this.repo, this.q], { delay: 1.0, stagger: 0.2 });
-  },
-};
-
-export { opening, everyday, data, concept, interactive, architecture, training, results, errors, caveats, next, closing };
+export { opening, everyday, concept, interactive, architecture, results, errors, caveats, next };

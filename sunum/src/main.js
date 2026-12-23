@@ -23,7 +23,7 @@ const $ = (id) => document.getElementById(id);
 const stage = $("stage"), textEl = $("text-inner"), vizRoot = $("viz"), notesEl = $("notes");
 const N = SCENES.length;
 let current = -1, target = 0, navTween = null, textTl = null, vizTl = null;
-window.__deck = { errors: [], current: () => current, count: N };   // read by the screenshot script
+window.__deck = { errors: [], current: () => current, count: N, ids: SCENES.map(s => s.id) };   // read by the screenshot script
 
 function report(where, err) {
   window.__deck.errors.push(`${where}: ${err && err.message ? err.message : err}`);
@@ -126,6 +126,7 @@ function go(i) {
 addEventListener("keydown", (e) => {
   if (e.target.closest && e.target.closest("input, textarea")) return;
   const k = e.key;
+  if (e.target.closest?.("a,button") && k === "Enter") return;
   if (k === "ArrowDown" || k === " " || k === "PageDown") { e.preventDefault(); go(target + 1); }
   else if (k === "ArrowUp" || k === "PageUp") { e.preventDefault(); go(target - 1); }
   else if (k === "Home") { e.preventDefault(); go(0); }
@@ -135,7 +136,7 @@ addEventListener("keydown", (e) => {
   else if (k === "f" || k === "F") {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen().catch(() => {});
-  } else if (SCENES[current] && SCENES[current].key) {
+  } else if (SCENES[current] && typeof SCENES[current].key === "function") {
     safe(() => SCENES[current].key(k), `key ${SCENES[current].id}`);
   }
 });

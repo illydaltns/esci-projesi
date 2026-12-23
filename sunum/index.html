@@ -16,5 +16,11 @@
   </div>
   <main id="steps"></main>
   <script type="module" src="/src/main.js"></script>
+  <script>
+    // Only the unbuilt entry loads main.js separately. The offline build inlines it.
+    if (location.protocol === "file:" && document.querySelector('script[src="/src/main.js"]')) {
+      location.replace("./dist/index.html");
+    }
+  </script>
 </body>
 </html>
